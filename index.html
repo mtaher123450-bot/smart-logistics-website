@@ -737,8 +737,39 @@ const GUIDE_COPY={
     speaking:'🔊 مرشد سمارت بيتكلم دلوقتي…'
   }
 };
-let guideTopic='',activeGuideUtterance=null;
+let guideTopic='',activeGuideUtterance=null,guideVoices=[];
 function guideCurrentText(){const copy=GUIDE_COPY[currentLang];return guideTopic?copy.responses[guideTopic]:copy.greeting;}
+function refreshGuideVoices(){
+  const voices=window.speechSynthesis.getVoices();
+  if(voices.length)guideVoices=voices;
+}
+function chooseGuideVoice(targetLang){
+  refreshGuideVoices();
+  const language=targetLang.toLowerCase().split('-')[0];
+  const matches=guideVoices.filter(voice=>(voice.lang||'').toLowerCase().startsWith(language));
+  const exact=matches.filter(voice=>(voice.lang||'').toLowerCase()===targetLang.toLowerCase());
+  const candidates=exact.length?exact:matches;
+  const quality=voice=>{
+    const label=(voice.name+' '+voice.voiceURI).toLowerCase();
+    return (/(natural|neural|online|premium)/i.test(label)?100:0)+(voice.localService===false?20:0)+(voice.default?1:0);
+  };
+  candidates.sort((a,b)=>quality(b)-quality(a));
+  return candidates[0]||null;
+}
+function guideSpeechText(){
+  const text=guideCurrentText();
+  if(currentLang==='ar')return text
+    .replace(/\bACID\b/gi,'إيه سي آي دي')
+    .replace(/\bCargoX\b/gi,'كارجو إكس')
+    .replace(/\bFCL\b/gi,'إف سي إل')
+    .replace(/\bLCL\b/gi,'إل سي إل')
+    .replace(/2016/g,'ألفين وستاشر');
+  return text.replace(/\bACID\b/gi,'A C I D').replace(/\bCargoX\b/gi,'Cargo X').replace(/\bB\/L\b/gi,'bill of lading');
+}
+if('speechSynthesis' in window){
+  refreshGuideVoices();
+  window.speechSynthesis.addEventListener('voiceschanged',refreshGuideVoices);
+}
 function renderGuide(){
   const copy=GUIDE_COPY[currentLang],panel=document.getElementById('guidePanel');
   panel.dir=currentLang==='ar'?'rtl':'ltr';
@@ -774,11 +805,11 @@ function speakGuide(){
     status.textContent=copy.unsupported;return;
   }
   status.textContent=copy.speaking;
-  const utterance=new SpeechSynthesisUtterance(guideCurrentText());
+  const utterance=new SpeechSynthesisUtterance(guideSpeechText());
   const targetLang=currentLang==='ar'?'ar-EG':'en-US';
-  const voices=window.speechSynthesis.getVoices();
-  utterance.voice=voices.find(voice=>voice.lang.toLowerCase()===targetLang.toLowerCase())||voices.find(voice=>voice.lang.toLowerCase().startsWith(currentLang))||null;
-  utterance.lang=targetLang;utterance.rate=.92;utterance.pitch=1.04;utterance.volume=1;
+  utterance.voice=chooseGuideVoice(targetLang);
+  utterance.lang=utterance.voice&&utterance.voice.lang?utterance.voice.lang:targetLang;
+  utterance.rate=currentLang==='ar' ? 0.9 : 0.95;utterance.pitch=1;utterance.volume=1;
   activeGuideUtterance=utterance;
   utterance.onstart=()=>{if(activeGuideUtterance!==utterance)return;setGuideTalking(true);status.textContent=copy.speaking;};
   utterance.onend=()=>{if(activeGuideUtterance!==utterance)return;activeGuideUtterance=null;setGuideTalking(false);status.textContent='';};
