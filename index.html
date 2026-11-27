@@ -197,6 +197,25 @@ body[dir=rtl] .leaflet-popup-content{direction:rtl;text-align:right}.leaflet-con
 .about-fact{background:#fff;border:1px solid #d7e5ee;border-radius:10px;padding:9px 14px;min-width:132px}
 .about-fact strong{display:block;color:#087eae;font-size:19px;line-height:1.25}
 .about-fact small{display:block;color:#667d8e;font-size:10px}
+.about-gallery{margin-top:28px}
+.gallery-head{text-align:center;margin-bottom:14px}
+.gallery-head h3{margin:6px 0;font-size:clamp(20px,2.5vw,28px);color:#122b42}
+.gallery-head p{margin:0;color:#667d8e;font-size:12.5px}
+.cargo-gallery{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:180px;gap:10px}
+.cargo-shot{margin:0;position:relative;overflow:hidden;border-radius:13px;border:1px solid #d0dfe8;background:#dfeaf1;cursor:zoom-in;box-shadow:0 10px 28px #08213b12}
+.cargo-shot:nth-child(1){grid-column:span 6;grid-row:span 2}
+.cargo-shot:nth-child(2),.cargo-shot:nth-child(3){grid-column:span 3}
+.cargo-shot:nth-child(4),.cargo-shot:nth-child(5){grid-column:span 3}
+.cargo-shot:nth-child(6){grid-column:span 6}
+.cargo-shot img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .55s var(--ease),filter .55s var(--ease)}
+.cargo-shot:hover img{transform:scale(1.035);filter:saturate(1.08)}
+.cargo-shot figcaption{position:absolute;inset-inline:8px;bottom:8px;padding:7px 9px;border-radius:8px;background:#031426d9;color:#fff;font-size:11px;font-weight:800;backdrop-filter:blur(6px)}
+.gallery-lightbox{position:fixed;inset:0;z-index:1400;display:none;place-items:center;padding:24px;background:#010913eb;backdrop-filter:blur(10px)}
+.gallery-lightbox.open{display:grid}
+.gallery-lightbox figure{position:relative;width:min(1100px,100%);margin:0}
+.gallery-lightbox img{display:block;width:100%;max-height:78vh;object-fit:contain;border-radius:14px;box-shadow:0 24px 70px #000}
+.gallery-lightbox figcaption{color:#fff;text-align:center;margin-top:10px;font-size:13px;font-weight:800}
+.gallery-lightbox-close{position:absolute;top:-42px;inset-inline-end:0;width:34px;height:34px;border-radius:50%;border:1px solid #3c6d91;background:#08233b;color:#fff;font-size:18px;cursor:pointer}
 .svg-defs{position:absolute;width:0;height:0;overflow:hidden}
 .about-stage{position:relative;min-height:320px;border-radius:18px;background:radial-gradient(ellipse at 50% 46%,#155180 0,#0a2b4a 42%,#06172b 78%);display:flex;align-items:flex-end;justify-content:center;overflow:hidden;border:1px solid #27739b;box-shadow:0 20px 50px #08213b2b}
 .about-stage:before,.about-stage:after{content:"";position:absolute;border:1px solid #66dbf32b;border-radius:50%;width:300px;height:300px;top:-105px;left:50%;transform:translateX(-50%)}
@@ -258,7 +277,7 @@ body[dir=rtl] .leaflet-popup-content{direction:rtl;text-align:right}.leaflet-con
 @media(prefers-reduced-motion:reduce){.about-agent:before,.about-agent:after,.about-agent svg,.about-agent.talking svg,.guide-launch-avatar svg,.guide-launch-avatar.talking .crystal-mark,.guide-avatar svg,.guide-avatar.talking .crystal-mark,.about-stage.talking{animation:none}}
 @media(prefers-reduced-motion:reduce){.reveal,.reveal.in,.reveal.reveal-left,.reveal.reveal-right{opacity:1;transform:none;filter:none;transition:none}.sec-head.reveal.in>.kicker,.sec-head.reveal.in>h2,.sec-head.reveal.in>p,.hero-trust.in .trust-pill,.hero-modes.in .mode-btn,.srv-card.in .srv-icon,.srv-card.in h3,.srv-card.in small,.kpi-card.in .kpi-val,.kpi-card.in>strong,.kpi-card.in>p,.pain-card.in .pain-top,.pain-card.in .pain-bot,.gw-item.in .gw-dot,.gw-item.in>div,.cert-badge.in i,.cert-badge.in span,.c-card.in>div,.c-card.in>button,.c-card.in>.srv-tag,.faq-item.in .faq-q,.about-copy.reveal.in>h2,.about-copy.reveal.in>p,.about-copy.reveal.in>.about-facts,.about-copy.reveal.in>button{animation:none!important;opacity:1;transform:none}}
 @media(max-width:1050px){.hero-inner,.srv-detail,.tools-grid,.quote-grid,.map-layout{grid-template-columns:1fr}.tms-grid{grid-template-columns:minmax(0,1fr)}.gw-row,.strength-grid,.service-grid{grid-template-columns:repeat(2,1fr)}.pain-grid{grid-template-columns:1fr}.foot-grid{grid-template-columns:1fr 1fr}.fleet-panel{max-height:none;display:grid;grid-template-columns:1fr 1fr}.fleet-head,.any-port-banner{grid-column:1/-1}}
-@media(max-width:720px){.wrap{width:calc(100% - 24px)}.topbar{display:none}.nav{display:none;position:absolute;top:72px;left:0;right:0;background:#03172c;padding:15px 18px;flex-direction:column;align-items:flex-start;border-bottom:1px solid #1b527c}.nav.open{display:flex}.mobile-portal{display:inline-flex;margin-top:6px}.menu{display:inline-flex}.head-actions>.btn{display:none}.gw-row,.strength-grid,.service-grid,.foot-grid,.fields,.q-row,.calc-results,.inco-split,.form-actions,.fleet-panel,.tms-body{grid-template-columns:1fr}.calc-inputs{grid-template-columns:1fr 1fr}.field.full{grid-column:auto}#real-world-map{height:360px}.wa-float span{display:none}.wa-float{padding:11px}}
+@media(max-width:720px){.wrap{width:calc(100% - 24px)}.topbar{display:none}.nav{display:none;position:absolute;top:72px;left:0;right:0;background:#03172c;padding:15px 18px;flex-direction:column;align-items:flex-start;border-bottom:1px solid #1b527c}.nav.open{display:flex}.mobile-portal{display:inline-flex;margin-top:6px}.menu{display:inline-flex}.head-actions>.btn{display:none}.gw-row,.strength-grid,.service-grid,.foot-grid,.fields,.q-row,.calc-results,.inco-split,.form-actions,.fleet-panel,.tms-body{grid-template-columns:1fr}.calc-inputs{grid-template-columns:1fr 1fr}.field.full{grid-column:auto}#real-world-map{height:360px}.wa-float span{display:none}.wa-float{padding:11px}.cargo-gallery{grid-template-columns:1fr 1fr;grid-auto-rows:150px}.cargo-shot:nth-child(n){grid-column:span 1;grid-row:span 1}.cargo-shot:nth-child(1),.cargo-shot:nth-child(6){grid-column:span 2}.cargo-shot figcaption{font-size:10px}}
 </style>
 </head>
 <body>
@@ -354,6 +373,21 @@ body[dir=rtl] .leaflet-popup-content{direction:rtl;text-align:right}.leaflet-con
       <div class="about-agent" aria-hidden="true"><svg class="crystal-mark" viewBox="0 0 240 280" focusable="false"><use href="#sls-crystal-mark"></use></svg></div>
       <div class="about-caption"><strong><i class="about-status-dot"></i><span data-en="SLS LOGISTICS GUIDE · READY TO HELP" data-ar="مرشد سمارت اللوجستي · جاهز لمساعدتك">SLS LOGISTICS GUIDE · READY TO HELP</span></strong><span data-en="Ask me about shipping, customs, or routes" data-ar="اسألني عن الشحن أو الجمارك أو المسارات">Ask me about shipping, customs, or routes</span></div>
     </div>
+  </div>
+  <div class="wrap about-gallery reveal">
+    <div class="gallery-head">
+      <div class="kicker" data-en="ILLUSTRATIVE FREIGHT IMAGERY" data-ar="صور شحن توضيحية">ILLUSTRATIVE FREIGHT IMAGERY</div>
+      <h3 data-en="Global Shipping & Cargo Operations" data-ar="عمليات الشحن والحاويات العالمية">Global Shipping & Cargo Operations</h3>
+      <p data-en="Licensed stock photography for visual context. These images do not depict claimed company-owned shipments." data-ar="صور مخزونية مرخصة للسياق البصري فقط، ولا تدّعي أنها صور لشحنات الشركة الفعلية.">Licensed stock photography for visual context. These images do not depict claimed company-owned shipments.</p>
+    </div>
+    <div class="cargo-gallery" id="cargoGallery" data-stagger="90">
+      <figure class="cargo-shot reveal"><img src="https://images.unsplash.com/photo-1578575437130-527eed3abbec?auto=format&amp;fit=crop&amp;w=1400&amp;q=82" alt="Cargo containers and a freight vessel at a commercial port" loading="lazy"><figcaption data-en="Ocean freight & container operations" data-ar="الشحن البحري وتشغيل الحاويات">Ocean freight & container operations</figcaption></figure>
+      <figure class="cargo-shot reveal"><img src="https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?auto=format&amp;fit=crop&amp;w=900&amp;q=82" alt="Shipping containers beside port infrastructure" loading="lazy"><figcaption data-en="Port-side handling" data-ar="التعامل داخل الموانئ">Port-side handling</figcaption></figure>
+      <figure class="cargo-shot reveal"><img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&amp;fit=crop&amp;w=900&amp;q=82" alt="Modern logistics warehouse and cargo handling" loading="lazy"><figcaption data-en="Warehousing & inland logistics" data-ar="التخزين والنقل الداخلي">Warehousing & inland logistics</figcaption></figure>
+      <figure class="cargo-shot reveal"><img src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&amp;fit=crop&amp;w=900&amp;q=82" alt="Freight aircraft flying over a route" loading="lazy"><figcaption data-en="Air cargo routes" data-ar="الممرات الجوية للشحن">Air cargo routes</figcaption></figure>
+      <figure class="cargo-shot reveal"><img src="https://images.unsplash.com/photo-1565793298595-6a879b1d9492?auto=format&amp;fit=crop&amp;w=900&amp;q=82" alt="Industrial cargo and logistics facility" loading="lazy"><figcaption data-en="Industrial project cargo" data-ar="شحنات المشروعات الصناعية">Industrial project cargo</figcaption></figure>
+      <figure class="cargo-shot reveal"><img src="https://images.unsplash.com/photo-1519003722824-194d4455a60c?auto=format&amp;fit=crop&amp;w=1400&amp;q=82" alt="Truck transporting cargo on an international route" loading="lazy"><figcaption data-en="Regional land transport" data-ar="النقل البري الإقليمي">Regional land transport</figcaption></figure>
+    </div>
   </div></section>
 
   <section class="strength-sec" id="strength"><div class="wrap">
@@ -435,6 +469,8 @@ body[dir=rtl] .leaflet-popup-content{direction:rtl;text-align:right}.leaflet-con
 </main>
 
 <footer class="footer"><div class="wrap"><div class="foot-grid" data-stagger="80"><div class="foot-col reveal"><a class="brand" href="#home" style="margin-bottom:8px"><span class="logo">S↗</span><span><strong>SMART LOGISTICS</strong><small>LOGISTICS SOLUTIONS</small></span></a><p data-en="Sea, air, and land freight with customs coordination through our overseas agent network." data-ar="شحن بحري وجوي وبري مع تنسيق التخليص عبر شبكة وكلائنا بالخارج.">Sea, air, and land freight with customs coordination through our overseas agent network.</p></div><div class="foot-col reveal"><h4 data-en="SERVICES" data-ar="الخدمات">SERVICES</h4><a href="#services" data-en="Sea Freight" data-ar="الشحن البحري">Sea Freight</a><a href="#services" data-en="Air Freight" data-ar="الشحن الجوي">Air Freight</a><a href="#services" data-en="Customs & ACID" data-ar="الجمارك وACID">Customs & ACID</a></div><div class="foot-col reveal"><h4 data-en="TOOLS" data-ar="الأدوات">TOOLS</h4><a href="#tools" data-en="CBM Calculator" data-ar="حاسبة CBM">CBM Calculator</a><a href="#tracking" data-en="Tracking Demo" data-ar="عرض التتبع التجريبي">Tracking Demo</a><a href="#world-map" data-en="Global Network" data-ar="الشبكة العالمية">Global Network</a></div><div class="foot-col reveal"><h4 data-en="CONTACT" data-ar="تواصل">CONTACT</h4><p id="footEmail">info@smartlogistics-eg.com</p><p id="footPhone">+20 100 000 0000</p></div></div><div class="foot-bottom">© 2026 SMART LOGISTICS SOLUTIONS · CONNECT · SHIP · DELIVER WORLDWIDE</div></div></footer>
+
+<div class="gallery-lightbox" id="galleryLightbox" role="dialog" aria-modal="true" aria-label="Cargo image preview" aria-hidden="true"><figure><button type="button" class="gallery-lightbox-close" id="galleryLightboxClose" aria-label="Close image preview">×</button><img id="galleryLightboxImage" src="" alt=""><figcaption id="galleryLightboxCaption"></figcaption></figure></div>
 
 <a class="wa-float" id="waFloat" href="https://wa.me/201000000000" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.59 5.95L0 24l6.32-1.66a11.85 11.85 0 0 0 5.74 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42zM12.07 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.75.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 6.99 2.9a9.83 9.83 0 0 1 2.9 6.99c0 5.45-4.44 9.89-9.89 9.89zm5.42-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37s-1.04 1.02-1.04 2.48 1.06 2.88 1.21 3.08c.15.2 2.09 3.19 5.06 4.47.71.31 1.26.49 1.69.63.71.23 1.35.2 1.86.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/></svg><span data-en="WhatsApp Ops Desk" data-ar="واتساب العمليات">WhatsApp Ops Desk</span></a>
 
@@ -925,9 +961,27 @@ function closePortal(){document.getElementById('portalModal').classList.remove('
 document.getElementById('openPortal').onclick=openPortal;document.getElementById('openPortalMobile').onclick=openPortal;
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=closePortal);
 document.getElementById('portalModal').onclick=e=>{if(e.target.id==='portalModal')closePortal();};
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closePortal();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closePortal();closeGalleryLightbox();}});
 document.getElementById('portalForm').onsubmit=e=>{e.preventDefault();document.getElementById('portalMsg').textContent=currentLang==='ar'?'بوابة تجريبية — اربطها بنظام الشركة للتفعيل.':'Demo portal — connect backend to enable accounts.';};
 document.getElementById('copyEmail').onclick=()=>{navigator.clipboard?.writeText(SITE_CONFIG.email);document.getElementById('copyEmail').textContent=currentLang==='ar'?'تم النسخ ✓':'Copied ✓';setTimeout(()=>document.getElementById('copyEmail').textContent=currentLang==='ar'?'نسخ':'Copy',1500);};
+
+const galleryLightbox=document.getElementById('galleryLightbox');
+function closeGalleryLightbox(){galleryLightbox.classList.remove('open');galleryLightbox.setAttribute('aria-hidden','true');document.getElementById('galleryLightboxImage').src='';}
+document.querySelectorAll('.cargo-shot').forEach(shot=>{
+  shot.setAttribute('tabindex','0');
+  shot.setAttribute('role','button');
+  const open=()=>{
+    const image=shot.querySelector('img'),caption=shot.querySelector('figcaption');
+    document.getElementById('galleryLightboxImage').src=image.src;
+    document.getElementById('galleryLightboxImage').alt=image.alt;
+    document.getElementById('galleryLightboxCaption').textContent=caption.textContent;
+    galleryLightbox.classList.add('open');galleryLightbox.setAttribute('aria-hidden','false');
+  };
+  shot.addEventListener('click',open);
+  shot.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();open();}});
+});
+document.getElementById('galleryLightboxClose').addEventListener('click',closeGalleryLightbox);
+galleryLightbox.addEventListener('click',event=>{if(event.target===galleryLightbox)closeGalleryLightbox();});
 
 let subMode='wa';
 document.querySelectorAll('#request button[type="submit"]').forEach(b=>b.addEventListener('click',()=>{subMode=b.dataset.mode||'wa';}));
