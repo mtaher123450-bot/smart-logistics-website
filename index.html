@@ -17,10 +17,26 @@ body[dir=rtl]{font-family:"Cairo",sans-serif}
 a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}
 .wrap{width:min(1260px,calc(100% - 36px));margin:auto}
 .scroll-bar{position:fixed;top:0;inset-inline-start:0;height:3px;width:0;z-index:1300;background:linear-gradient(90deg,var(--cyan),var(--orange));pointer-events:none;transition:width .08s linear}
-.reveal{opacity:0;transform:translateY(24px);transition:opacity .6s var(--ease),transform .6s var(--ease);transition-delay:var(--d,0ms)}
+.reveal{opacity:0;filter:blur(4px);transform:translateY(24px);transition:opacity .6s var(--ease),filter .6s var(--ease),transform .6s var(--ease);transition-delay:var(--d,0ms)}
 .reveal.reveal-left{transform:translateX(-24px)}[dir=rtl] .reveal.reveal-left{transform:translateX(24px)}
 .reveal.reveal-right{transform:translateX(24px)}[dir=rtl] .reveal.reveal-right{transform:translateX(-24px)}
-.reveal.in{opacity:1;transform:none}
+.reveal.in{opacity:1;filter:blur(0);transform:none}
+.sec-head.reveal.in>.kicker{animation:contentBuild .4s var(--ease) .05s both}
+.sec-head.reveal.in>h2{animation:contentBuild .48s var(--ease) .13s both}
+.sec-head.reveal.in>p{animation:contentBuild .45s var(--ease) .23s both}
+.hero-trust.in .trust-pill,.hero-modes.in .mode-btn{animation:contentBuild .4s var(--ease) both}
+.hero-trust.in .trust-pill:nth-child(1),.hero-modes.in .mode-btn:nth-child(1){animation-delay:calc(var(--d,0ms) + 60ms)}
+.hero-trust.in .trust-pill:nth-child(2),.hero-modes.in .mode-btn:nth-child(2){animation-delay:calc(var(--d,0ms) + 160ms)}
+.hero-trust.in .trust-pill:nth-child(3),.hero-modes.in .mode-btn:nth-child(3){animation-delay:calc(var(--d,0ms) + 260ms)}
+.srv-card.in .srv-icon,.kpi-card.in .kpi-val,.pain-card.in .pain-top,.gw-item.in .gw-dot,.cert-badge.in i,.c-card.in>div{animation:contentBuild .42s var(--ease) both;animation-delay:calc(var(--d,0ms) + 50ms)}
+.srv-card.in h3,.kpi-card.in>strong,.gw-item.in>div,.cert-badge.in span,.c-card.in>button,.c-card.in>.srv-tag{animation:contentBuild .42s var(--ease) both;animation-delay:calc(var(--d,0ms) + 150ms)}
+.srv-card.in small,.kpi-card.in>p,.pain-card.in .pain-bot{animation:contentBuild .42s var(--ease) both;animation-delay:calc(var(--d,0ms) + 250ms)}
+.faq-item.in .faq-q{animation:contentBuild .42s var(--ease) calc(var(--d,0ms) + 80ms) both}
+.about-copy.reveal.in>h2{animation:contentBuild .46s var(--ease) .12s both}
+.about-copy.reveal.in>p{animation:contentBuild .46s var(--ease) .22s both}
+.about-copy.reveal.in>.about-facts{animation:contentBuild .46s var(--ease) .32s both}
+.about-copy.reveal.in>button{animation:contentBuild .46s var(--ease) .42s both}
+@keyframes contentBuild{from{opacity:0;transform:translateY(8px) scale(.985)}to{opacity:1;transform:none}}
 @keyframes swapFade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}.swap-anim{animation:swapFade .35s var(--ease) both}
 @keyframes pulseGlow{0%,100%{box-shadow:0 0 0 0 #16d38a66}50%{box-shadow:0 0 0 6px #16d38a00}}
 .topbar{background:#010913;border-bottom:1px solid #ffffff14;font-size:11px;color:#b8cfe2;position:relative;z-index:1100}
@@ -72,8 +88,8 @@ h1{font-size:clamp(32px,4.5vw,56px);line-height:1.06;letter-spacing:-1px;margin:
 
 /* Smart Tracking System (iMac Showcase + Accordion) */
 .tms-sec{padding:64px 0;background:linear-gradient(155deg,#eef3f8,#e1eaf2);color:#132438}.tms-sec .kicker{color:#0770d8}.tms-sec .kicker:before{background:#0770d8}
-.tms-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:center}
-.imac-frame{background:#0c131c;border:10px solid #19222e;border-radius:16px;box-shadow:0 24px 60px #07192e3d;overflow:hidden;position:relative}
+.tms-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:32px;align-items:center}
+.imac-frame{min-width:0;max-width:100%;background:#0c131c;border:10px solid #19222e;border-radius:16px;box-shadow:0 24px 60px #07192e3d;overflow:hidden;position:relative}
 .imac-cam{width:7px;height:7px;border-radius:50%;background:#324357;position:absolute;top:4px;left:50%;transform:translateX(-50%);z-index:5}
 .imac-chin{height:26px;background:linear-gradient(180deg,#e4e9ef,#c1cad5);display:grid;place-items:center}.imac-chin span{width:12px;height:12px;border-radius:50%;background:#1e2b3a;opacity:.8}
 .imac-stand{width:108px;height:40px;margin:0 auto;background:linear-gradient(180deg,#8d99a8,#d4dce4);clip-path:polygon(14% 0,86% 0,100% 100%,0 100%)}.imac-foot{width:184px;height:8px;margin:0 auto;background:linear-gradient(180deg,#e3e9f0,#9ca8b7);border-radius:99px}
@@ -135,8 +151,8 @@ h1{font-size:clamp(32px,4.5vw,56px);line-height:1.06;letter-spacing:-1px;margin:
 .world-coverage-strip{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:12px auto 0}.cov-chip{background:#061e36;border:1px solid #1a4f78;padding:5px 11px;border-radius:99px;font-size:11px;font-weight:700;color:#cde4f7;display:inline-flex;align-items:center;gap:6px}.cov-chip i{width:6px;height:6px;border-radius:50%;background:var(--ok)}
 .map-toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}.pill-group{display:flex;gap:7px;flex-wrap:wrap}
 .map-pill{background:#061e36;border:1px solid #1a4f78;color:#c2d7e8;padding:6px 12px;border-radius:99px;font-size:11px;font-weight:800;cursor:pointer}.map-pill.active{background:linear-gradient(110deg,#16cfff,#0785f8);border-color:transparent;color:#02101f}.map-pill.orange.active{background:linear-gradient(110deg,#ff8b00,#ff6600);color:#fff}
-.map-layout{display:grid;grid-template-columns:1fr 315px;gap:13px;align-items:stretch}
-.map-shell{position:relative;border-radius:16px;overflow:hidden;border:1px solid #1e5784;background:#041525;box-shadow:0 20px 50px #0008}
+.map-layout{display:grid;grid-template-columns:minmax(0,1fr) 315px;gap:13px;align-items:stretch;min-width:0}
+.map-shell{position:relative;min-width:0;border-radius:16px;overflow:hidden;border:1px solid #1e5784;background:#041525;box-shadow:0 20px 50px #0008}
 #real-world-map{height:485px;width:100%;background:#041525;position:relative;isolation:isolate;z-index:1;direction:ltr}
 body[dir=rtl] .leaflet-popup-content{direction:rtl;text-align:right}.leaflet-container{font-family:"DM Sans","Cairo",sans-serif;background:#041525}.leaflet-control-attribution{font-size:9px!important;background:#031324cc!important;color:#9bb6ca!important}.leaflet-bar a{background:#062038!important;color:#fff!important;border-color:#1e537d!important}.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:#051a30f2;color:#eef7ff;border:1px solid #266492}
 .sea-dash{stroke-dasharray:8 10;animation:dashFlow 18s linear infinite}@keyframes dashFlow{to{stroke-dashoffset:-360}}
@@ -240,7 +256,8 @@ body[dir=rtl] .leaflet-popup-content{direction:rtl;text-align:right}.leaflet-con
 @keyframes crystalPulse{to{opacity:.3;filter:drop-shadow(0 0 9px #a5f8ff)}}
 @keyframes guideSpeakingGlow{from{box-shadow:0 20px 50px #08213b2b,0 0 0 0 #20c6ec35}to{box-shadow:0 20px 50px #08213b2b,0 0 0 5px #20c6ec45}}
 @media(prefers-reduced-motion:reduce){.about-agent:before,.about-agent:after,.about-agent svg,.about-agent.talking svg,.guide-launch-avatar svg,.guide-launch-avatar.talking .crystal-mark,.guide-avatar svg,.guide-avatar.talking .crystal-mark,.about-stage.talking{animation:none}}
-@media(max-width:1050px){.hero-inner,.srv-detail,.tools-grid,.quote-grid,.map-layout,.tms-grid{grid-template-columns:1fr}.gw-row,.strength-grid,.service-grid{grid-template-columns:repeat(2,1fr)}.pain-grid{grid-template-columns:1fr}.foot-grid{grid-template-columns:1fr 1fr}.fleet-panel{max-height:none;display:grid;grid-template-columns:1fr 1fr}.fleet-head,.any-port-banner{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){.reveal,.reveal.in,.reveal.reveal-left,.reveal.reveal-right{opacity:1;transform:none;filter:none;transition:none}.sec-head.reveal.in>.kicker,.sec-head.reveal.in>h2,.sec-head.reveal.in>p,.hero-trust.in .trust-pill,.hero-modes.in .mode-btn,.srv-card.in .srv-icon,.srv-card.in h3,.srv-card.in small,.kpi-card.in .kpi-val,.kpi-card.in>strong,.kpi-card.in>p,.pain-card.in .pain-top,.pain-card.in .pain-bot,.gw-item.in .gw-dot,.gw-item.in>div,.cert-badge.in i,.cert-badge.in span,.c-card.in>div,.c-card.in>button,.c-card.in>.srv-tag,.faq-item.in .faq-q,.about-copy.reveal.in>h2,.about-copy.reveal.in>p,.about-copy.reveal.in>.about-facts,.about-copy.reveal.in>button{animation:none!important;opacity:1;transform:none}}
+@media(max-width:1050px){.hero-inner,.srv-detail,.tools-grid,.quote-grid,.map-layout{grid-template-columns:1fr}.tms-grid{grid-template-columns:minmax(0,1fr)}.gw-row,.strength-grid,.service-grid{grid-template-columns:repeat(2,1fr)}.pain-grid{grid-template-columns:1fr}.foot-grid{grid-template-columns:1fr 1fr}.fleet-panel{max-height:none;display:grid;grid-template-columns:1fr 1fr}.fleet-head,.any-port-banner{grid-column:1/-1}}
 @media(max-width:720px){.wrap{width:calc(100% - 24px)}.topbar{display:none}.nav{display:none;position:absolute;top:72px;left:0;right:0;background:#03172c;padding:15px 18px;flex-direction:column;align-items:flex-start;border-bottom:1px solid #1b527c}.nav.open{display:flex}.mobile-portal{display:inline-flex;margin-top:6px}.menu{display:inline-flex}.head-actions>.btn{display:none}.gw-row,.strength-grid,.service-grid,.foot-grid,.fields,.q-row,.calc-results,.inco-split,.form-actions,.fleet-panel,.tms-body{grid-template-columns:1fr}.calc-inputs{grid-template-columns:1fr 1fr}.field.full{grid-column:auto}#real-world-map{height:360px}.wa-float span{display:none}.wa-float{padding:11px}}
 </style>
 </head>
@@ -323,7 +340,7 @@ body[dir=rtl] .leaflet-popup-content{direction:rtl;text-align:right}.leaflet-con
   <section class="gateways"><div class="wrap gw-row" id="gwRow" data-stagger="75"></div></section>
 
   <section class="about-sec" id="about"><div class="wrap about-grid">
-    <div class="about-copy">
+    <div class="about-copy reveal">
       <div class="kicker" data-en="ABOUT SMART LOGISTICS · EST. 2016" data-ar="عن سمارت لوجيستيكس · منذ 2016">ABOUT SMART LOGISTICS · EST. 2016</div>
       <h2 data-en="A dependable logistics partner, from origin to destination." data-ar="شريكك اللوجستي الموثوق، من بلد المنشأ حتى وجهة الوصول.">A dependable logistics partner, from origin to destination.</h2>
       <p data-en="Since 2016, SMART LOGISTICS has coordinated sea, air, land, and customs services for businesses in Egypt. Our team works with overseas agents to coordinate routes, documents, and delivery details—with availability confirmed for every shipment." data-ar="منذ 2016، تنسق سمارت لوجيستيكس خدمات الشحن البحري والجوي والبري والتخليص للشركات في مصر. يعمل فريقنا مع وكلاء بالخارج لتنسيق المسارات والمستندات والتسليم، مع تأكيد التغطية لكل شحنة.">Since 2016, SMART LOGISTICS has coordinated sea, air, land, and customs services for businesses in Egypt. Our team works with overseas agents to coordinate routes, documents, and delivery details—with availability confirmed for every shipment.</p>
@@ -333,7 +350,7 @@ body[dir=rtl] .leaflet-popup-content{direction:rtl;text-align:right}.leaflet-con
       </div>
       <button type="button" class="btn blue" id="aboutGuideOpen" data-en="Talk to your SLS guide →" data-ar="اتكلم مع مرشد سمارت ←">Talk to your SLS guide →</button>
     </div>
-    <div class="about-stage" id="aboutStage" aria-label="SMART Logistics crystal guide">
+    <div class="about-stage reveal" id="aboutStage" aria-label="SMART Logistics crystal guide">
       <div class="about-agent" aria-hidden="true"><svg class="crystal-mark" viewBox="0 0 240 280" focusable="false"><use href="#sls-crystal-mark"></use></svg></div>
       <div class="about-caption"><strong><i class="about-status-dot"></i><span data-en="SLS LOGISTICS GUIDE · READY TO HELP" data-ar="مرشد سمارت اللوجستي · جاهز لمساعدتك">SLS LOGISTICS GUIDE · READY TO HELP</span></strong><span data-en="Ask me about shipping, customs, or routes" data-ar="اسألني عن الشحن أو الجمارك أو المسارات">Ask me about shipping, customs, or routes</span></div>
     </div>
@@ -621,7 +638,7 @@ const FLEET=[
   {id:'afr',t:'sea',v:'MV Cape Star',rEn:'Jebel Ali → East Africa → Durban',rAr:'جبل علي ← شرق أفريقيا ← ديربان',sEn:'19.3 kn',sAr:'19.3 عقدة',cEn:'Africa Hub',cAr:'أفريقيا',sf:.016,off:.35,p:[[25,55.1],[21.5,59.8],[12.5,52],[-4,39.7],[-12,42.5],[-25,35.5],[-29.9,31]]},
   {id:'air',t:'air',v:'Flight MS-402 / KL',rEn:'Cairo (CAI) ↔ Dubai & Amsterdam',rAr:'القاهرة ↔ دبي وأمستردام',sEn:'850 km/h',sAr:'850 كم/س',cEn:'Air Express',cAr:'جوي سريع',sf:.045,off:.15,p:buildArc([25.2,55.3],[30.1,31.4],2.5,14).concat(buildArc([30.1,31.4],[52.3,4.8],4,18))}
 ];
-let gMap=null,pMarks={},fRun=[],selRoute='gulf',following=false,mFilter='all';
+let gMap=null,mapResizeObserver=null,pMarks={},fRun=[],selRoute='gulf',following=false,mFilter='all';
 window.setPortInQuote=(n,o)=>{document.getElementById(o?'quoteOrigin':'quoteDest').value=n;location.href='#quote';};
 function refreshMapPopups(){
   PORTS.forEach(p=>{const m=pMarks[p.id];if(!m)return;const t=currentLang==='ar'?p.ar:p.en,s=t.replace(/'/g,"\\'");m.setPopupContent('<strong>'+t+'</strong><br><span style="color:#9cc2db;font-size:11px">'+(currentLang==='ar'?'التغطية تؤكد حسب خط السير':'Route availability confirmed per shipment')+'</span><div class="pop-actions"><button type="button" class="pop-btn" onclick="setPortInQuote(\''+s+'\',true)">'+(currentLang==='ar'?'شحن من هنا':'Ship From')+'</button><button type="button" class="pop-btn" onclick="setPortInQuote(\''+s+'\',false)">'+(currentLang==='ar'?'شحن إلى هنا':'Ship To')+'</button></div>');});
@@ -645,7 +662,7 @@ function selectRoute(id,fly=true,keep=false){
 (function(){
   if(!window.L)return;
   try{
-    gMap=L.map('real-world-map',{scrollWheelZoom:false,minZoom:2,maxZoom:12,worldCopyJump:true}).setView([22,18],2);
+    gMap=L.map('real-world-map',{scrollWheelZoom:false,minZoom:0,maxZoom:12,worldCopyJump:true}).setView([22,18],2);
     const sat=L.layerGroup([L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{attribution:'Esri',maxZoom:18}),L.tileLayer('https://services.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}',{maxZoom:18,opacity:.85})]).addTo(gMap);
     const dark=L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',{subdomains:'abcd',maxZoom:18,attribution:'CARTO'});
     const atlas=L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',{subdomains:'abcd',maxZoom:18,attribution:'CARTO'});
@@ -660,9 +677,15 @@ function selectRoute(id,fly=true,keep=false){
       const segs=[];let tot=0;for(let i=0;i<it.p.length-1;i++){const a=it.p[i],d=it.p[i+1],dx=(d[1]-a[1])*Math.cos(((a[0]+d[0])/2)*Math.PI/180),dy=d[0]-a[0],l=Math.hypot(dx,dy);segs.push({a,d,l,ang:Math.atan2(dx,dy)*180/Math.PI,st:tot});tot+=l;}
       return{...it,b,tr,m,segs,tot,pr:it.off,pos:it.p[0]};
     });
+    const routePoints=[];FLEET.forEach(route=>route.p.forEach(point=>routePoints.push(point)));
+    const routeBounds=L.latLngBounds(routePoints);
+    gMap.fitBounds(routeBounds,{padding:[28,28],maxZoom:2});
+    const refreshMapSize=()=>gMap.invalidateSize({pan:false,debounceMoveend:true});
+    if('ResizeObserver' in window){mapResizeObserver=new ResizeObserver(refreshMapSize);mapResizeObserver.observe(document.getElementById('real-world-map'));}
+    else window.addEventListener('resize',refreshMapSize,{passive:true});
     refreshMapPopups();renderFleetPanel();selectRoute('gulf',false,false);
     document.getElementById('followBtn').onclick=()=>{following=!following;updateFollowBtn();if(following){const f=fRun.find(x=>x.id===selRoute);if(f)gMap.flyTo(f.pos,5,{duration:.8});}};
-    document.getElementById('resetViewBtn').onclick=()=>{following=false;updateFollowBtn();gMap.flyTo([22,18],2,{duration:1});};
+    document.getElementById('resetViewBtn').onclick=()=>{following=false;updateFollowBtn();gMap.flyToBounds(routeBounds,{padding:[28,28],maxZoom:2,duration:1});};
     gMap.on('dragstart',()=>{if(following){following=false;updateFollowBtn();}});
     document.querySelectorAll('#modeFilters .map-pill').forEach(b=>b.onclick=()=>{document.querySelectorAll('#modeFilters .map-pill').forEach(x=>x.classList.remove('active'));b.classList.add('active');mFilter=b.dataset.filter;fRun.forEach(f=>{const sh=mFilter==='all'||f.t===mFilter;[f.b,f.tr,f.m].forEach(l=>{if(sh){if(!gMap.hasLayer(l))l.addTo(gMap);}else if(gMap.hasLayer(l))gMap.removeLayer(l);});});renderFleetPanel();});
     let last=performance.now();
@@ -714,7 +737,7 @@ const GUIDE_COPY={
     speaking:'🔊 مرشد سمارت بيتكلم دلوقتي…'
   }
 };
-let guideTopic='';
+let guideTopic='',activeGuideUtterance=null;
 function guideCurrentText(){const copy=GUIDE_COPY[currentLang];return guideTopic?copy.responses[guideTopic]:copy.greeting;}
 function renderGuide(){
   const copy=GUIDE_COPY[currentLang],panel=document.getElementById('guidePanel');
@@ -740,7 +763,8 @@ function setGuideTalking(talking){
   document.getElementById('aboutStage').classList.toggle('talking',talking);
 }
 function stopGuideVoice(){
-  if('speechSynthesis' in window)window.speechSynthesis.cancel();
+  if('speechSynthesis' in window&&(activeGuideUtterance||window.speechSynthesis.speaking||window.speechSynthesis.pending))window.speechSynthesis.cancel();
+  activeGuideUtterance=null;
   setGuideTalking(false);
 }
 function speakGuide(){
@@ -755,15 +779,18 @@ function speakGuide(){
   const voices=window.speechSynthesis.getVoices();
   utterance.voice=voices.find(voice=>voice.lang.toLowerCase()===targetLang.toLowerCase())||voices.find(voice=>voice.lang.toLowerCase().startsWith(currentLang))||null;
   utterance.lang=targetLang;utterance.rate=.92;utterance.pitch=1.04;utterance.volume=1;
-  utterance.onstart=()=>{setGuideTalking(true);status.textContent=copy.speaking;};
-  utterance.onend=()=>{setGuideTalking(false);status.textContent='';};
+  activeGuideUtterance=utterance;
+  utterance.onstart=()=>{if(activeGuideUtterance!==utterance)return;setGuideTalking(true);status.textContent=copy.speaking;};
+  utterance.onend=()=>{if(activeGuideUtterance!==utterance)return;activeGuideUtterance=null;setGuideTalking(false);status.textContent='';};
   utterance.onerror=event=>{
+    if(activeGuideUtterance!==utterance)return;
+    activeGuideUtterance=null;
     setGuideTalking(false);
     status.textContent=event.error==='canceled'||event.error==='interrupted'?'':copy.playbackError;
   };
   setGuideTalking(true);
-  try{window.speechSynthesis.resume();window.speechSynthesis.speak(utterance);}
-  catch(error){setGuideTalking(false);status.textContent=copy.playbackError;}
+  try{if(window.speechSynthesis.paused)window.speechSynthesis.resume();window.speechSynthesis.speak(utterance);}
+  catch(error){activeGuideUtterance=null;setGuideTalking(false);status.textContent=copy.playbackError;}
 }
 function openGuide(){
   guideTopic='';renderGuide();
@@ -810,8 +837,27 @@ document.getElementById('lang').onclick=()=>{
 };
 
 let revObs=null;
-function observeReveals(root){if(revObs)root.querySelectorAll('.reveal:not(.in)').forEach(el=>revObs.observe(el));}
+function prepareRevealDelays(root){
+  if(!root)return;
+  const containers=[];
+  if(root.matches&&root.matches('[data-stagger]'))containers.push(root);
+  if(root.querySelectorAll)Array.prototype.forEach.call(root.querySelectorAll('[data-stagger]'),el=>containers.push(el));
+  containers.forEach(container=>{
+    const gap=Math.max(0,Number(container.dataset.stagger)||0);
+    Array.prototype.forEach.call(container.children,(child,index)=>{
+      if(child.classList.contains('reveal')&&!child.style.getPropertyValue('--d'))child.style.setProperty('--d',(index*gap)+'ms');
+    });
+  });
+}
+function observeReveals(root){
+  if(!root)return;
+  prepareRevealDelays(root);
+  if(!revObs)return;
+  if(root.matches&&root.matches('.reveal:not(.in)'))revObs.observe(root);
+  root.querySelectorAll('.reveal:not(.in)').forEach(el=>revObs.observe(el));
+}
 function initRevealSystem(){
+  prepareRevealDelays(document);
   if(!('IntersectionObserver' in window)){document.querySelectorAll('.reveal').forEach(el=>el.classList.add('in'));return;}
   revObs=new IntersectionObserver((entries,obs)=>{
     entries.forEach(en=>{
