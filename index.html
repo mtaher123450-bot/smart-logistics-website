@@ -1,0 +1,602 @@
+``html
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="SMART LOGISTICS SOLUTIONS — Sea, Air, Land Freight, Nafeza/ACID Customs Clearance & Delivery to All World Ports.">
+<title>SMART LOGISTICS SOLUTIONS | Connect • Ship • Deliver Worldwide</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700;800;900&family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#020f1e;--card:#071f36;--blue:#0785f8;--cyan:#18cfff;--orange:#ff7900;--white:#f7fbff;--muted:#a9c1d6;--line:#143f66;--ok:#16d38a;--ease:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--navy);color:var(--white);font-family:"DM Sans",Arial,sans-serif;overflow-x:hidden}
+body[dir=rtl]{font-family:"Cairo",sans-serif}
+a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}
+.wrap{width:min(1260px,calc(100% - 36px));margin:auto}
+.scroll-bar{position:fixed;top:0;inset-inline-start:0;height:3px;width:0;z-index:1300;background:linear-gradient(90deg,var(--cyan),var(--orange));pointer-events:none;transition:width .08s linear}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .6s var(--ease),transform .6s var(--ease);transition-delay:var(--d,0ms)}
+.reveal.reveal-left{transform:translateX(-24px)}[dir=rtl] .reveal.reveal-left{transform:translateX(24px)}
+.reveal.reveal-right{transform:translateX(24px)}[dir=rtl] .reveal.reveal-right{transform:translateX(-24px)}
+.reveal.in{opacity:1;transform:none}
+@keyframes swapFade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}.swap-anim{animation:swapFade .35s var(--ease) both}
+@keyframes pulseGlow{0%,100%{box-shadow:0 0 0 0 #16d38a66}50%{box-shadow:0 0 0 6px #16d38a00}}
+.topbar{background:#010913;border-bottom:1px solid #ffffff14;font-size:11px;color:#b8cfe2;position:relative;z-index:1100}
+.topbar-in{display:flex;align-items:center;justify-content:space-between;min-height:36px;gap:12px;flex-wrap:wrap;padding:4px 0}
+.top-left{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.live-pill{display:inline-flex;align-items:center;gap:6px;color:#bdf5de;font-weight:700}
+.live-pill i{width:7px;height:7px;border-radius:50%;background:var(--ok);animation:pulseGlow 2s infinite}
+.portal-btn{background:#18cfff18;border:1px solid #18cfff4d;color:var(--cyan);padding:4px 12px;border-radius:20px;font-size:11px;font-weight:700;cursor:pointer}.portal-btn:hover{background:var(--cyan);color:#02101f}.mobile-portal{display:none}
+header{position:sticky;top:0;z-index:1100;height:72px;background:#020f1ee6;backdrop-filter:blur(12px);border-bottom:1px solid #ffffff1a}
+.head{height:100%;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:10px}
+.logo{width:40px;height:40px;border:2px solid var(--cyan);border-radius:50%;display:grid;place-items:center;font-size:18px;font-weight:900;position:relative;background:radial-gradient(circle at 30% 30%,#0e3e6a,#03162b);flex-shrink:0}
+.logo:after{content:"";position:absolute;width:13px;height:5px;background:var(--orange);right:-4px;top:4px;transform:rotate(-35deg);border-radius:2px}
+.brand strong{font-size:15px;line-height:1.05;display:block}.brand small{font-size:9px;letter-spacing:1.5px;color:#8db3cf;display:block;margin-top:2px}
+.nav{display:flex;align-items:center;gap:14px;font-size:12px;font-weight:700}.nav a{color:#deecf7;transition:.2s}.nav a:hover{color:var(--cyan)}
+.head-actions{display:flex;align-items:center;gap:8px}
+.lang,.menu{background:#ffffff0d;color:#fff;border:1px solid #ffffff30;border-radius:24px;padding:7px 12px;cursor:pointer;font-size:12px;font-weight:700}.menu{display:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;background:linear-gradient(110deg,#ff8b00,#ff6600);color:#fff;border:0;border-radius:30px;padding:11px 18px;font-size:12px;font-weight:900;box-shadow:0 8px 20px #ff780044;cursor:pointer;transition:.25s var(--ease);white-space:nowrap}
+.btn:hover{transform:translateY(-2px)}.btn.blue{background:linear-gradient(110deg,#16cfff,#087ff5);box-shadow:0 8px 20px #008cff44}.btn.wa{background:linear-gradient(110deg,#25d366,#128c7e)}.btn.ghost{background:#061a30b5;border:1px solid #ffffff4d;box-shadow:none}.btn.sm{padding:8px 14px;font-size:11px}
+.kicker{font-size:11px;color:var(--orange);letter-spacing:2px;font-weight:900;text-transform:uppercase;display:inline-flex;align-items:center;gap:8px}.kicker:before{content:"";width:20px;height:2px;background:var(--orange)}
+.sec-head{max-width:740px;margin:0 auto 28px;text-align:center}.sec-head h2{font-size:clamp(25px,3.3vw,38px);line-height:1.15;margin:10px 0;font-weight:900}.sec-head h2 em,.quote h2 em{font-style:normal;color:var(--orange)}.sec-head p{color:var(--muted);font-size:13.5px;line-height:1.7;margin:0}
+.hero{position:relative;overflow:hidden;padding:50px 0;background:radial-gradient(circle at 80% 25%,#18cfff1f,transparent 42%),linear-gradient(135deg,#020f1e,#05213d 55%,#021224)}
+.hero-bg{position:absolute;inset:0;background:url("https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?auto=format&fit=crop&w=1600&q=75") center/cover no-repeat;opacity:.22;pointer-events:none;transition:background-image .5s ease}
+.hero-ov{position:absolute;inset:0;background:linear-gradient(95deg,#020f1ef7,#020f1ed9 50%,#020f1e99);pointer-events:none}[dir=rtl] .hero-ov{background:linear-gradient(265deg,#020f1ef7,#020f1ed9 50%,#020f1e99)}
+.hero-inner{position:relative;z-index:2;display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:center}
+h1{font-size:clamp(32px,4.5vw,56px);line-height:1.06;letter-spacing:-1px;margin:12px 0;font-weight:900}body[dir=rtl] h1{letter-spacing:0;line-height:1.2}h1 em{font-style:normal;color:var(--orange)}
+.hero-desc{color:#d3e3f0;max-width:540px;line-height:1.7;font-size:14px;margin:0 0 20px}
+.hero-buttons,.hero-trust,.hero-modes{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}.hero-modes{margin:14px 0 0}
+.trust-pill{display:inline-flex;align-items:center;gap:6px;background:#071f36c4;border:1px solid #1b527c;padding:6px 11px;border-radius:99px;font-size:11px;font-weight:700;color:#d8e9f6}.trust-pill i{width:6px;height:6px;border-radius:50%;background:var(--cyan)}
+.mode-btn{background:#061a2fcc;border:1px solid #1b4d74;color:#b8cfe1;padding:6px 12px;border-radius:8px;font-size:11px;font-weight:700;cursor:pointer}.mode-btn.active{border-color:var(--orange);color:#fff;background:#ff790024}
+.quick-box{background:linear-gradient(155deg,#07223ce8,#031426f2);border:1px solid #1e5885;border-radius:16px;padding:18px;box-shadow:0 20px 50px #000a}
+.quick-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#02101f;padding:4px;border-radius:10px;border:1px solid #143d61;margin-bottom:14px}
+.q-tab{background:transparent;border:0;color:#a2bdd2;padding:8px;border-radius:8px;font-size:12px;font-weight:800;cursor:pointer}.q-tab.active{background:linear-gradient(110deg,#16cfff,#0785f8);color:#fff}
+.q-pane{display:none}.q-pane.active{display:block;animation:swapFade .3s var(--ease)}
+.q-label{display:block;font-size:10px;font-weight:800;letter-spacing:1px;color:#9fc0d8;margin-bottom:4px;text-transform:uppercase}
+.q-input,.q-select{width:100%;background:#041629;border:1px solid #1c517a;color:#fff;padding:10px 12px;border-radius:8px;outline:none;font-size:13px;margin-bottom:10px}.q-input:focus,.q-select:focus{border-color:var(--cyan)}.q-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sample-ids{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:2px 0 11px;font-size:11px;color:#93b3ca}
+.chip{background:#0b3154;border:1px solid #226494;color:var(--cyan);padding:4px 8px;border-radius:6px;cursor:pointer;font-weight:700;font-size:11px}.chip:hover{background:var(--cyan);color:#02101f}
+.quick-result{margin-top:10px;padding:10px;border-radius:9px;background:#04172b;border:1px solid #1b547f;font-size:12px;display:none}.quick-result.show{display:block;animation:swapFade .3s var(--ease)}
+.gateways{background:#04182d;border-top:1px solid #133c5f;border-bottom:1px solid #133c5f;padding:14px 0}
+.gw-row{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.gw-item{background:#061f38;border:1px solid #15456d;border-radius:10px;padding:10px 12px;display:flex;align-items:center;gap:8px;transition:.2s}.gw-item:hover{border-color:var(--cyan);transform:translateY(-2px)}
+.gw-dot{width:8px;height:8px;border-radius:50%;background:var(--orange);flex-shrink:0}.gw-item strong{display:block;font-size:12px}.gw-item small{display:block;font-size:10px;color:#91b2ca}
+.strength-sec{padding:58px 0;background:linear-gradient(125deg,#041a31,#072848 55%,#031426)}.strength-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.kpi-card{background:linear-gradient(155deg,#092b4c,#04172b);border:1px solid #1c5582;border-radius:14px;padding:20px 15px;text-align:center;transition:.25s}.kpi-card:hover{border-color:var(--cyan);transform:translateY(-3px)}
+.kpi-val{font-size:clamp(26px,2.8vw,38px);font-weight:900;color:#fff;display:block;margin-bottom:5px}.kpi-val em{font-style:normal;color:var(--orange)}
+.kpi-card strong{display:block;font-size:12px;color:var(--cyan);margin-bottom:5px}.kpi-card p{font-size:12px;color:var(--muted);line-height:1.55;margin:0}
+.cert-strip{margin-top:16px;display:flex;justify-content:center;gap:9px;flex-wrap:wrap}.cert-badge{background:#041629;border:1px solid #1b5079;padding:6px 13px;border-radius:99px;font-size:11px;font-weight:700;color:#d6e9f8;display:inline-flex;align-items:center;gap:6px}.cert-badge i{width:7px;height:7px;border-radius:50%;background:var(--ok)}
+
+/* Smart Tracking System (iMac Showcase + Accordion) */
+.tms-sec{padding:64px 0;background:linear-gradient(155deg,#eef3f8,#e1eaf2);color:#132438}.tms-sec .kicker{color:#0770d8}.tms-sec .kicker:before{background:#0770d8}
+.tms-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:center}
+.imac-frame{background:#0c131c;border:10px solid #19222e;border-radius:16px;box-shadow:0 24px 60px #07192e3d;overflow:hidden;position:relative}
+.imac-cam{width:7px;height:7px;border-radius:50%;background:#324357;position:absolute;top:4px;left:50%;transform:translateX(-50%);z-index:5}
+.imac-chin{height:26px;background:linear-gradient(180deg,#e4e9ef,#c1cad5);display:grid;place-items:center}.imac-chin span{width:12px;height:12px;border-radius:50%;background:#1e2b3a;opacity:.8}
+.imac-stand{width:108px;height:40px;margin:0 auto;background:linear-gradient(180deg,#8d99a8,#d4dce4);clip-path:polygon(14% 0,86% 0,100% 100%,0 100%)}.imac-foot{width:184px;height:8px;margin:0 auto;background:linear-gradient(180deg,#e3e9f0,#9ca8b7);border-radius:99px}
+.tms-screen{background:#f5f8fc;color:#132438;min-height:395px;display:flex;flex-direction:column;font-size:12px}
+.tms-bar{background:#fff;border-bottom:1px solid #dfe7f0;padding:9px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.tms-id{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.tms-badge{background:#0785f815;color:#0566c7;border:1px solid #0785f838;padding:2px 7px;border-radius:6px;font-weight:800;font-size:10px}
+.tms-status{display:inline-flex;align-items:center;gap:5px;background:#16d38a1f;color:#0b8554;padding:3px 8px;border-radius:99px;font-weight:800;font-size:10px}.tms-status i{width:6px;height:6px;border-radius:50%;background:#12b976;animation:pulseGlow 1.6s infinite}
+.play-pill{background:#041629;color:#fff;border:0;padding:4px 9px;border-radius:99px;font-size:10px;font-weight:800;cursor:pointer}.play-pill.paused{background:#62768b}
+.tms-tabs{background:#ebf1f8;padding:6px 12px 0;display:flex;gap:4px;border-bottom:1px solid #d9e3ee;overflow-x:auto}
+.tms-tab{background:transparent;border:0;border-bottom:2px solid transparent;padding:6px 9px;font-size:11px;font-weight:800;color:#5a7086;cursor:pointer;white-space:nowrap}.tms-tab.active{color:#0566c7;border-bottom-color:#0785f8;background:#fff;border-radius:7px 7px 0 0}
+.tms-body{padding:11px 12px;display:grid;grid-template-columns:1.28fr .72fr;gap:10px;flex:1;align-items:start}
+.tms-card{background:#fff;border:1px solid #e1e8f2;border-radius:10px;padding:10px;animation:swapFade .3s var(--ease)}
+.tms-map-box{position:relative;border-radius:8px;overflow:hidden;background:#d9e8f5;border:1px solid #c6d8ea;height:205px}.tms-map-box svg{width:100%;height:100%;display:block}
+.tms-map-top{position:absolute;top:7px;inset-inline-start:7px;background:#041629e0;color:#fff;padding:3px 8px;border-radius:6px;font-size:10px;font-weight:800}
+.tms-map-cap{position:absolute;bottom:7px;inset-inline:7px;background:#041629e0;color:#fff;padding:5px 9px;border-radius:6px;font-size:10px;display:flex;justify-content:space-between}
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:8px}.info-cell small{display:block;font-size:9px;color:#70869c;font-weight:700;text-transform:uppercase}.info-cell strong{font-size:11px}
+.ev-row{display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:1px dashed #e6edf5;font-size:10.5px}.ev-row:last-child{border-bottom:0}
+.ev-dot{width:7px;height:7px;border-radius:50%;background:#16d38a;display:inline-block;margin-inline-end:5px}.ev-dot.wait{background:#ff7900}
+.doc-row{display:flex;justify-content:space-between;align-items:center;padding:6px 8px;background:#f7fafe;border:1px solid #e3ecf5;border-radius:7px;margin-bottom:5px;font-size:10.5px;font-weight:700}.doc-ok{color:#0b8f5c;font-size:10px;font-weight:800}
+.route-rail{background:#fff;border:1px solid #e1e8f2;border-radius:10px;padding:10px}.route-rail h5{margin:0 0 8px;font-size:10px;color:#526980;text-transform:uppercase}
+.r-step{position:relative;padding-inline-start:16px;padding-bottom:9px;border-inline-start:2px solid #d7e3ef}.r-step:last-child{padding-bottom:0;border-inline-start-color:transparent}
+.r-step:before{content:"";position:absolute;inset-inline-start:-6px;top:2px;width:9px;height:9px;border-radius:50%;background:#cbd8e6;border:2px solid #fff;box-shadow:0 0 0 1px #b3c5d7}
+.r-step.done{border-inline-start-color:#16d38a}.r-step.done:before{background:#16d38a}.r-step.now:before{background:#ff7900;box-shadow:0 0 0 4px #ff790033}
+.r-step b{display:block;font-size:10px}.r-step small{font-size:9px;color:#6c8197}
+.tms-lookup{display:flex;gap:6px;padding:7px 12px;background:#e6eef7;border-top:1px solid #d5e0ec;flex-wrap:wrap;align-items:center}
+.tms-lookup input{flex:1;min-width:120px;background:#fff;border:1px solid #c5d4e4;color:#132438;padding:4px 9px;border-radius:99px;font-size:11px;outline:none}
+.ship-pill{background:#fff;border:1px solid #c7d5e4;color:#274059;padding:4px 8px;border-radius:99px;font-size:10px;font-weight:800;cursor:pointer}.ship-pill.active{background:#0785f8;border-color:#0785f8;color:#fff}
+.sys-title{font-size:clamp(26px,3.4vw,42px);font-weight:900;margin:8px 0 4px;line-height:1.1;color:#1b2430}.sys-swoosh{width:min(360px,90%);height:13px;display:block}
+.sys-sub{color:#4b6075;font-size:13px;line-height:1.65;margin:8px 0 16px}
+.acc-list{border-top:1px solid #cfdbe7}.acc-item{border-bottom:1px solid #cfdbe7}
+.acc-btn{width:100%;background:none;border:0;color:#223142;padding:11px 4px;text-align:start;font-size:11.5px;font-weight:800;letter-spacing:.6px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px}.acc-btn:hover,.acc-item.open .acc-btn{color:#0566c7}
+.acc-chev{color:#0785f8;font-size:13px;transition:transform .25s}.acc-item.open .acc-chev{transform:rotate(180deg);color:var(--orange)}
+.acc-body{max-height:0;overflow:hidden;transition:max-height .3s var(--ease);font-size:12px;color:#4a5f74;line-height:1.6;padding:0 4px}.acc-item.open .acc-body{max-height:100px;padding-bottom:10px}
+
+.pain-sec{padding:58px 0;background:#031426;border-top:1px solid #113859;border-bottom:1px solid #113859}.pain-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.pain-card{background:linear-gradient(145deg,#07213b,#041629);border:1px solid #194d75;border-radius:14px;padding:18px;display:grid;gap:11px;transition:.25s}.pain-card:hover{border-color:var(--cyan);transform:translateY(-2px)}
+.pain-top{display:flex;align-items:flex-start;gap:10px;padding-bottom:10px;border-bottom:1px dashed #1c537d}
+.tag-prob{background:#ff5d5d20;color:#ff8f8f;border:1px solid #ff5d5d55;font-size:10px;font-weight:900;padding:4px 8px;border-radius:6px;white-space:nowrap}
+.tag-sol{background:#16d38a1c;color:#57f0b4;border:1px solid #16d38a55;font-size:10px;font-weight:900;padding:4px 8px;border-radius:6px;white-space:nowrap}
+.pain-top h3{margin:0 0 4px;font-size:14px}.pain-top p,.pain-bot p{margin:0;font-size:12.5px;color:var(--muted);line-height:1.6}.pain-bot{display:flex;align-items:flex-start;gap:10px}.pain-bot strong{display:block;font-size:13px;color:var(--cyan);margin-bottom:3px}
+.services-sec{padding:58px 0;background:#041b33}.service-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.srv-card{width:100%;text-align:start;color:inherit;border:1px solid var(--line);border-radius:13px;background:linear-gradient(145deg,#082846,#03162b);padding:16px 14px;cursor:pointer;transition:.25s}.srv-card:hover{border-color:var(--cyan);transform:translateY(-3px)}.srv-card.active{border-color:var(--orange);background:linear-gradient(145deg,#0b3257,#051a30)}
+.srv-icon{width:38px;height:38px;border-radius:10px;background:#18cfff15;border:1px solid #18cfff38;display:grid;place-items:center;margin-bottom:10px}.srv-card.active .srv-icon{background:#ff790020;border-color:#ff790066}
+.srv-icon svg{width:19px;height:19px;stroke:var(--cyan);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.srv-card.active .srv-icon svg{stroke:var(--orange)}
+.srv-card h3{font-size:13px;font-weight:800;margin:0 0 3px}.srv-card small{font-size:11px;color:#99b6cd;display:block}
+.srv-detail{margin-top:15px;border:1px solid #1d5783;border-radius:14px;background:linear-gradient(120deg,#07233f,#031527);padding:20px;display:grid;grid-template-columns:1.25fr .75fr;gap:20px;align-items:center}
+.srv-detail h3{font-size:19px;margin:0 0 7px}.srv-detail p{color:#c0d4e4;font-size:13px;line-height:1.7;margin:0 0 10px}.srv-tags{display:flex;gap:7px;flex-wrap:wrap}.srv-tag{background:#0b3154;border:1px solid #1c5b8a;border-radius:99px;padding:4px 10px;font-size:11px;font-weight:700;color:#d6ebf9}
+.srv-meta{background:#041629;border:1px solid #164970;border-radius:11px;padding:14px;display:flex;flex-direction:column;gap:9px;font-size:12px;color:#b8cfe1}.srv-meta strong{color:var(--cyan);display:block;font-size:10px;letter-spacing:1px}
+.tools-sec{padding:58px 0;background:#02101f;border-top:1px solid #113859;border-bottom:1px solid #113859}.tools-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:20px}
+.tool-panel{background:linear-gradient(155deg,#072038,#031426);border:1px solid #1a4f78;border-radius:15px;padding:20px;display:flex;flex-direction:column;justify-content:space-between}.tool-panel h3{font-size:18px;margin:8px 0}.tool-panel>p{font-size:12.5px;color:var(--muted);line-height:1.6;margin:0 0 14px}
+.calc-inputs{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:12px}.calc-inputs input{width:100%;background:#031222;border:1px solid #1e547d;color:#fff;padding:8px;border-radius:8px;outline:none;font-size:13px;text-align:center}
+.calc-results{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:12px}.c-res{background:#031425;border:1px solid #16476e;border-radius:10px;padding:11px 8px;text-align:center}.c-res small{display:block;font-size:10px;color:#8db1cb;margin-bottom:2px}.c-res strong{font-size:14px;color:var(--cyan)}.c-res.hi strong{color:var(--orange)}
+.inco-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}.inco-btn{background:#031425;border:1px solid #1a4f78;color:#b8cfe2;padding:7px 12px;border-radius:8px;font-size:12px;font-weight:800;cursor:pointer}.inco-btn.active{background:var(--orange);border-color:var(--orange);color:#fff}
+.inco-box{background:#031425;border:1px solid #164870;border-radius:11px;padding:15px;flex:1;display:flex;flex-direction:column;justify-content:center;gap:10px}.inco-box h4{margin:0;font-size:14.5px}.inco-box p{margin:0;font-size:12px;color:#bfd4e4;line-height:1.65}
+.inco-split{display:grid;grid-template-columns:1fr 1fr;gap:9px}.inco-role{background:#061e36;border:1px solid #17466b;border-radius:8px;padding:9px}.inco-role small{display:block;font-size:10px;color:var(--cyan);font-weight:800;margin-bottom:2px}.inco-role span{font-size:11.5px}
+
+/* Real Global Maritime & Air Map */
+.world-motion{padding:60px 0;background:radial-gradient(ellipse at 50% 35%,#0a3254,#020f1e 72%)}
+.world-coverage-strip{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:12px auto 0}.cov-chip{background:#061e36;border:1px solid #1a4f78;padding:5px 11px;border-radius:99px;font-size:11px;font-weight:700;color:#cde4f7;display:inline-flex;align-items:center;gap:6px}.cov-chip i{width:6px;height:6px;border-radius:50%;background:var(--ok)}
+.map-toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}.pill-group{display:flex;gap:7px;flex-wrap:wrap}
+.map-pill{background:#061e36;border:1px solid #1a4f78;color:#c2d7e8;padding:6px 12px;border-radius:99px;font-size:11px;font-weight:800;cursor:pointer}.map-pill.active{background:linear-gradient(110deg,#16cfff,#0785f8);border-color:transparent;color:#02101f}.map-pill.orange.active{background:linear-gradient(110deg,#ff8b00,#ff6600);color:#fff}
+.map-layout{display:grid;grid-template-columns:1fr 315px;gap:13px;align-items:stretch}
+.map-shell{position:relative;border-radius:16px;overflow:hidden;border:1px solid #1e5784;background:#041525;box-shadow:0 20px 50px #0008}
+#real-world-map{height:485px;width:100%;background:#041525;position:relative;isolation:isolate;z-index:1;direction:ltr}
+body[dir=rtl] .leaflet-popup-content{direction:rtl;text-align:right}.leaflet-container{font-family:"DM Sans","Cairo",sans-serif;background:#041525}.leaflet-control-attribution{font-size:9px!important;background:#031324cc!important;color:#9bb6ca!important}.leaflet-bar a{background:#062038!important;color:#fff!important;border-color:#1e537d!important}.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:#051a30f2;color:#eef7ff;border:1px solid #266492}
+.sea-dash{stroke-dasharray:8 10;animation:dashFlow 18s linear infinite}@keyframes dashFlow{to{stroke-dashoffset:-360}}
+.hud-bar{position:absolute;bottom:12px;inset-inline:12px;z-index:600;background:#031426e8;backdrop-filter:blur(10px);border:1px solid #22608f;border-radius:11px;padding:9px 12px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.hud-info{display:flex;align-items:center;gap:9px;flex-wrap:wrap;font-size:11.5px}.hud-badge{display:inline-flex;align-items:center;gap:5px;background:#16d38a1f;border:1px solid #16d38a55;color:#7bf5c4;padding:3px 8px;border-radius:99px;font-size:10px;font-weight:800}.hud-badge i{width:6px;height:6px;border-radius:50%;background:var(--ok);animation:pulseGlow 1.8s infinite}
+.hud-actions{display:flex;gap:6px;flex-wrap:wrap}.hud-btn{background:#0b3154;border:1px solid #246496;color:var(--cyan);padding:5px 10px;border-radius:8px;font-size:11px;font-weight:800;cursor:pointer}.hud-btn:hover,.hud-btn.following{background:var(--orange);border-color:var(--orange);color:#fff}
+.fleet-panel{background:linear-gradient(160deg,#07213b,#031426);border:1px solid #1c5582;border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:8px;max-height:485px;overflow-y:auto}
+.fleet-head{display:flex;justify-content:space-between;align-items:center;padding-bottom:7px;border-bottom:1px solid #164469;font-size:11.5px;font-weight:800;color:var(--cyan)}
+.fleet-card{text-align:start;width:100%;background:#041629;border:1px solid #16476e;color:inherit;border-radius:10px;padding:10px 11px;cursor:pointer;transition:.2s}.fleet-card:hover{border-color:var(--cyan)}.fleet-card.active{border-color:var(--orange);background:linear-gradient(145deg,#0c2f52,#05182c)}
+.fc-top{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:3px}.fc-top strong{font-size:12px}.fc-tag{font-size:9.5px;font-weight:800;padding:2px 6px;border-radius:5px}.fc-tag.sea{background:#ff790024;color:#ff9e44;border:1px solid #ff790055}.fc-tag.air{background:#18cfff22;color:var(--cyan);border:1px solid #18cfff55}
+.fc-route{font-size:11px;color:#d6e7f5;margin-bottom:4px}.fc-meta{display:flex;justify-content:space-between;font-size:10px;color:var(--muted)}
+.prog{height:4px;background:#0a2947;border-radius:99px;overflow:hidden;margin-top:6px}.prog>span{display:block;height:100%;background:linear-gradient(90deg,var(--cyan),var(--orange));border-radius:99px}
+.any-port-banner{margin-top:auto;background:#061e36;border:1px dashed #226699;border-radius:10px;padding:10px;text-align:center}.any-port-banner p{margin:0 0 7px;font-size:11px;color:#cde3f5;line-height:1.5}
+.vessel-wrap{width:34px;height:34px;display:grid;place-items:center;filter:drop-shadow(0 0 8px #000c)}.vessel-rot{width:28px;height:28px;display:grid;place-items:center;transition:transform 60ms linear}
+.hub-pin{width:12px;height:12px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 4px #18cfff33}.hub-pin.sea{background:var(--orange);box-shadow:0 0 0 4px #ff790033}.hub-pin.air{background:var(--cyan)}
+.pop-actions{display:flex;gap:5px;margin-top:6px;flex-wrap:wrap}.pop-btn{background:#0b3358;border:1px solid #286c9e;color:#fff;padding:4px 7px;border-radius:5px;font-size:10px;font-weight:700;cursor:pointer}.pop-btn:hover{background:var(--orange);border-color:var(--orange)}
+
+.faq-sec{padding:56px 0;background:#031528;border-top:1px solid #113859}.faq-list{max-width:860px;margin:auto;display:grid;gap:10px}
+.faq-item{background:#061d34;border:1px solid #164870;border-radius:11px;overflow:hidden}.faq-item.open{border-color:var(--cyan)}
+.faq-q{width:100%;background:none;border:0;color:#fff;padding:14px 16px;text-align:start;font-size:13px;font-weight:800;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px}.faq-q span:last-child{color:var(--orange);font-size:18px;transition:.2s}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s var(--ease);padding:0 16px;font-size:12.5px;color:var(--muted);line-height:1.7}.faq-item.open .faq-a{max-height:200px;padding:0 16px 14px}.faq-item.open .faq-q span:last-child{transform:rotate(45deg)}
+.quote{padding:58px 0;background:linear-gradient(110deg,#04192e,#072947)}.quote-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:28px;align-items:start}
+.quote h2{font-size:clamp(25px,3.3vw,36px);margin:10px 0}.quote p{color:#b5cbdc;font-size:13px;line-height:1.7;margin:0 0 16px}
+.contact-cards{display:grid;gap:10px}.c-card{background:#041629;border:1px solid #184a72;border-radius:11px;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px}.c-card small{display:block;font-size:10px;color:var(--orange);font-weight:800}.c-card strong{font-size:13px}
+.copy-btn{background:#0d3254;border:1px solid #246496;color:var(--cyan);padding:5px 10px;border-radius:7px;font-size:11px;font-weight:700;cursor:pointer}
+.form{padding:22px;background:#041628;border:1px solid #1c5580;border-radius:15px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.field{display:flex;flex-direction:column;gap:4px}.field.full{grid-column:1/-1}.field label{font-size:10px;color:#aec7da;font-weight:800}
+.field input,.field select,.field textarea{background:#08223b;border:1px solid #1f537a;color:#fff;padding:10px 11px;border-radius:8px;outline:none;font-size:13px}.field textarea{min-height:76px;resize:vertical}
+.form-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.quote-ready{display:none;margin-top:12px;padding:13px;background:#061e36;border:1px solid var(--ok);border-radius:11px}.quote-ready.show{display:block;animation:swapFade .3s var(--ease)}.quote-ready p{margin:0 0 9px;font-size:12px;color:#bdf5de;font-weight:700}.quote-ready-btns{display:flex;gap:8px;flex-wrap:wrap}
+.footer{background:#010b16;padding:38px 0 20px;border-top:1px solid #143f66}.foot-grid{display:grid;grid-template-columns:1.3fr .8fr .8fr 1fr;gap:22px;margin-bottom:20px}
+.foot-col h4{font-size:11px;letter-spacing:1.2px;color:var(--orange);margin:0 0 9px;text-transform:uppercase}.foot-col a,.foot-col p{display:block;font-size:12px;color:#9bb5ca;margin:5px 0;line-height:1.55}
+.foot-bottom{border-top:1px solid #ffffff14;padding-top:14px;font-size:11px;color:#7f9bb1}
+.wa-float{position:fixed;inset-inline-end:16px;bottom:16px;z-index:1150;background:linear-gradient(135deg,#25d366,#128c7e);color:#fff;padding:10px 15px;border-radius:99px;font-size:12px;font-weight:800;display:inline-flex;align-items:center;gap:7px;box-shadow:0 10px 26px #0008}.wa-float svg{width:17px;height:17px;fill:#fff}
+.modal{position:fixed;inset:0;background:#010913d9;backdrop-filter:blur(6px);z-index:1200;display:none;place-items:center;padding:20px}.modal.open{display:grid}
+.modal-box{width:min(480px,100%);background:#061d34;border:1px solid #1e5b88;border-radius:15px;padding:22px;position:relative}.modal-close{position:absolute;top:12px;inset-inline-end:12px;background:#0b2c4c;border:1px solid #245f8d;color:#fff;width:30px;height:30px;border-radius:50%;cursor:pointer;font-weight:900}
+@media(max-width:1050px){.hero-inner,.srv-detail,.tools-grid,.quote-grid,.map-layout,.tms-grid{grid-template-columns:1fr}.gw-row,.strength-grid,.service-grid{grid-template-columns:repeat(2,1fr)}.pain-grid{grid-template-columns:1fr}.foot-grid{grid-template-columns:1fr 1fr}.fleet-panel{max-height:none;display:grid;grid-template-columns:1fr 1fr}.fleet-head,.any-port-banner{grid-column:1/-1}}
+@media(max-width:720px){.wrap{width:calc(100% - 24px)}.topbar{display:none}.nav{display:none;position:absolute;top:72px;left:0;right:0;background:#03172c;padding:15px 18px;flex-direction:column;align-items:flex-start;border-bottom:1px solid #1b527c}.nav.open{display:flex}.mobile-portal{display:inline-flex;margin-top:6px}.menu{display:inline-flex}.head-actions>.btn{display:none}.gw-row,.strength-grid,.service-grid,.foot-grid,.fields,.q-row,.calc-results,.inco-split,.form-actions,.fleet-panel,.tms-body{grid-template-columns:1fr}.calc-inputs{grid-template-columns:1fr 1fr}.field.full{grid-column:auto}#real-world-map{height:360px}.wa-float span{display:none}.wa-float{padding:11px}}
+</style>
+</head>
+<body>
+<div class="scroll-bar" id="scrollBar"></div>
+<div class="topbar"><div class="wrap topbar-in"><div class="top-left"><a href="tel:+201000000000" id="topPhone">+20 100 000 0000</a><a href="mailto:info@smartlogistics-eg.com" id="topEmail">info@smartlogistics-eg.com</a><span class="live-pill"><i></i><span data-en="Ops Desk Active · Sat–Thu 08:00–18:00 EET" data-ar="مكتب العمليات متاح · السبت–الخميس 08:00–18:00">Ops Desk Active · Sat–Thu 08:00–18:00 EET</span></span></div><div><button type="button" class="portal-btn" id="openPortal" data-en="Client Portal" data-ar="بوابة العملاء">Client Portal</button></div></div></div>
+
+<header><div class="wrap head">
+  <a class="brand" href="#home"><span class="logo">S↗</span><span><strong>SMART LOGISTICS</strong><small>CONNECT · SHIP · DELIVER</small></span></a>
+  <nav class="nav" id="nav">
+    <a href="#strength" data-en="Strength" data-ar="قوة الشركة">Strength</a>
+    <a href="#tracking" data-en="Smart System" data-ar="نظام التتبع">Smart System</a>
+    <a href="#solutions" data-en="Solutions" data-ar="حلولنا">Solutions</a>
+    <a href="#services" data-en="Services" data-ar="خدماتنا">Services</a>
+    <a href="#tools" data-en="CBM & Incoterms" data-ar="حاسبة الشحن">CBM & Incoterms</a>
+    <a href="#world-map" data-en="World Ports" data-ar="موانئ العالم">World Ports</a>
+    <a href="#quote" data-en="Contact" data-ar="تواصل معنا">Contact</a>
+    <button type="button" class="portal-btn mobile-portal" id="openPortalMobile" data-en="Client Portal" data-ar="بوابة العملاء">Client Portal</button>
+  </nav>
+  <div class="head-actions"><button type="button" class="lang" id="lang">عربي</button><a class="btn sm" href="#quote" data-en="Get a Quote →" data-ar="اطلب عرض سعر ←">Get a Quote →</a><button type="button" class="menu" id="menu">☰</button></div>
+</div></header>
+
+<main>
+  <section class="hero" id="home"><div class="hero-bg" id="heroBg"></div><div class="hero-ov"></div>
+    <div class="wrap hero-inner">
+      <div>
+        <div class="kicker reveal" style="--d:60ms" id="heroKicker">GLOBAL FREIGHT &amp; CUSTOMS PARTNER</div>
+        <h1 class="reveal" style="--d:140ms" id="heroTitle">SHIP SMARTER.<br>CLEAR WITH <em>ZERO DELAYS.</em></h1>
+        <p class="hero-desc reveal" style="--d:220ms" id="heroDesc">Stop losing margin to port demurrage, ACID rejections, and hidden destination fees. We deliver to and from all world ports—from factory pickup to Nafeza release and warehouse door.</p>
+        <div class="hero-buttons reveal" style="--d:300ms"><a class="btn" href="#quote" data-en="Request Landed-Cost Quote →" data-ar="اطلب تسعيرة شاملة ←">Request Landed-Cost Quote →</a><a class="btn ghost" href="#tracking" data-en="Smart Tracking System" data-ar="نظام التتبع الذكي">Smart Tracking System</a></div>
+        <div class="hero-trust reveal" style="--d:380ms"><span class="trust-pill"><i></i><span data-en="All World Ports Covered" data-ar="تغطية لكافة موانئ العالم">All World Ports Covered</span></span><span class="trust-pill"><i></i><span data-en="14–21 Free Days" data-ar="14–21 يوم سماح">14–21 Free Days</span></span><span class="trust-pill"><i></i><span data-en="48h Pre-Loading ACID Audit" data-ar="مراجعة ACID قبل الإبحار">48h Pre-Loading ACID Audit</span></span></div>
+        <div class="hero-modes reveal" style="--d:460ms"><button type="button" class="mode-btn active" data-slide="0" data-en="01 · Sea Freight" data-ar="01 · الشحن البحري">01 · Sea Freight</button><button type="button" class="mode-btn" data-slide="1" data-en="02 · Air Cargo" data-ar="02 · الشحن الجوي">02 · Air Cargo</button><button type="button" class="mode-btn" data-slide="2" data-en="03 · Land & Customs" data-ar="03 · البري والجمارك">03 · Land & Customs</button></div>
+      </div>
+      <div class="quick-box reveal reveal-right" style="--d:260ms">
+        <div class="quick-tabs"><button type="button" class="q-tab active" data-qtab="track" data-en="Quick Track" data-ar="تتبع سريع">Quick Track</button><button type="button" class="q-tab" data-qtab="rate" data-en="Express Quote" data-ar="تسعير سريع">Express Quote</button></div>
+        <div class="q-pane active" id="qpane-track">
+          <label class="q-label" data-en="TRACKING / BILL OF LADING NO." data-ar="رقم التتبع أو بوليصة الشحن">TRACKING / BILL OF LADING NO.</label>
+          <input class="q-input" id="heroTrackInput" placeholder="e.g. SLS-2510007" data-ph-en="e.g. SLS-2510007" data-ph-ar="مثال: SLS-2510007">
+          <div class="sample-ids"><span data-en="Try demo IDs:" data-ar="جرّب أرقام تجريبية:">Try demo IDs:</span><button type="button" class="chip" data-demo="SLS-2510007">SLS-2510007</button><button type="button" class="chip" data-demo="SLS-994120">SLS-994120</button></div>
+          <button type="button" class="btn blue" style="width:100%" id="heroTrackBtn" data-en="Open in Smart System →" data-ar="عرض في نظام التتبع ←">Open in Smart System →</button>
+          <div class="quick-result" id="heroTrackResult"></div>
+        </div>
+        <div class="q-pane" id="qpane-rate">
+          <label class="q-label" data-en="SERVICE TYPE" data-ar="نوع الخدمة">SERVICE TYPE</label>
+          <select class="q-select" id="miniService"><option value="Sea Freight" data-en="Sea Freight (FCL / LCL)" data-ar="شحن بحري (FCL / LCL)">Sea Freight (FCL / LCL)</option><option value="Air Freight" data-en="Air Freight" data-ar="الشحن الجوي">Air Freight</option><option value="Land Freight" data-en="Land Freight" data-ar="الشحن البري">Land Freight</option><option value="Customs Clearance" data-en="Customs Clearance (ACID / Nafeza)" data-ar="تخليص جمركي (ACID / نافذة)">Customs Clearance (ACID / Nafeza)</option><option value="Door to Door" data-en="Door to Door" data-ar="من الباب للباب">Door to Door</option></select>
+          <div class="q-row"><div><label class="q-label" data-en="ORIGIN" data-ar="ميناء الشحن">ORIGIN</label><input class="q-input" id="miniOrigin" placeholder="Any Port Worldwide" data-ph-en="Any Port Worldwide" data-ph-ar="أي ميناء بالعالم"></div><div><label class="q-label" data-en="DESTINATION" data-ar="ميناء الوصول">DESTINATION</label><input class="q-input" id="miniDest" placeholder="Alexandria / Worldwide" data-ph-en="Alexandria / Worldwide" data-ph-ar="الإسكندرية / أي ميناء"></div></div>
+          <button type="button" class="btn" style="width:100%" id="miniQuoteGo" data-en="Continue to Full Quote →" data-ar="استكمال طلب التسعير ←">Continue to Full Quote →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="gateways"><div class="wrap gw-row" id="gwRow" data-stagger="75"></div></section>
+
+  <section class="strength-sec" id="strength"><div class="wrap">
+    <div class="sec-head reveal"><div class="kicker" data-en="OPERATIONAL STRENGTH" data-ar="قوة الأداء والتنفيذ">OPERATIONAL STRENGTH</div><h2 data-en="Built on <em>Speed, Compliance</em> & Global Reach" data-ar="قوتنا في <em>السرعة، الالتزام</em> والوصول لكل الموانئ">Built on <em>Speed, Compliance</em> & Global Reach</h2><p data-en="Connecting you to 150+ countries and all major seaports & airports while eliminating port demurrage." data-ar="معايير تشغيلية تربطك بأكثر من 150 دولة وكافة الموانئ العالمية مع منع غرامات الأرضيات.">Connecting you to 150+ countries and all major seaports & airports while eliminating port demurrage.</p></div>
+    <div class="strength-grid" id="kpiGrid" data-stagger="100"></div>
+    <div class="cert-strip" data-stagger="70"><span class="cert-badge reveal"><i></i><span data-en="Nafeza & CargoX Ready" data-ar="جاهزية نافذة وCargoX">Nafeza & CargoX Ready</span></span><span class="cert-badge reveal"><i></i><span data-en="Incoterms® 2020" data-ar="استشارات Incoterms® 2020">Incoterms® 2020</span></span><span class="cert-badge reveal"><i></i><span data-en="FCL · LCL · Air · Reefer" data-ar="حاويات · تجميع · جوي · مبرد">FCL · LCL · Air · Reefer</span></span><span class="cert-badge reveal"><i></i><span data-en="Dedicated Ops Coordinator" data-ar="منسق عمليات مخصص">Dedicated Ops Coordinator</span></span></div>
+  </div></section>
+
+  <section class="tms-sec" id="tracking"><div class="wrap tms-grid">
+    <div class="reveal reveal-left">
+      <div class="imac-frame"><div class="imac-cam"></div>
+        <div class="tms-screen">
+          <div class="tms-bar"><div class="tms-id"><strong id="tmsCode" style="font-size:12px">FCL · SLS-2510007</strong><span class="tms-badge" id="tmsRouteTag">EG ➔ NL</span><span class="tms-status"><i></i><span id="tmsStatusTxt">Sailing</span></span></div><button type="button" class="play-pill" id="autoToggle">▶ Auto Demo ON</button></div>
+          <div class="tms-tabs"><button type="button" class="tms-tab active" data-tab="map" data-en="Overview Map" data-ar="خريطة المسار">Overview Map</button><button type="button" class="tms-tab" data-tab="routing" data-en="Shipment Info" data-ar="بيانات الشحنة">Shipment Info</button><button type="button" class="tms-tab" data-tab="events" data-en="Events Log" data-ar="سجل الأحداث">Events Log</button><button type="button" class="tms-tab" data-tab="docs" data-en="ACID & Alerts" data-ar="ACID والتنبيهات">ACID & Alerts</button></div>
+          <div class="tms-body"><div class="tms-card" id="tmsMainCard"></div><div class="route-rail" id="tmsRail"></div></div>
+          <div class="tms-lookup"><input id="tmsSearch" placeholder="Track ID: SLS-2510007" data-ph-en="Track ID: SLS-2510007" data-ph-ar="رقم الشحنة: SLS-2510007"><button type="button" class="ship-pill active" id="tmsSearchBtn" data-en="Track" data-ar="تتبع">Track</button><div id="shipSwitcher" style="display:flex;gap:4px;flex-wrap:wrap"></div></div>
+        </div>
+        <div class="imac-chin"><span></span></div>
+      </div>
+      <div class="imac-stand"></div><div class="imac-foot"></div>
+    </div>
+    <div class="reveal reveal-right">
+      <div class="kicker" data-en="LIVE OPERATIONS SYSTEM" data-ar="نظام التشغيل والتتبع الذكي">LIVE OPERATIONS SYSTEM</div>
+      <h2 class="sys-title" data-en="Smart Tracking System" data-ar="نظام التتبع الذكي Smart Tracking">Smart Tracking System</h2>
+      <svg class="sys-swoosh" viewBox="0 0 380 14" fill="none"><path d="M4 11C115 2 255 1 376 8" stroke="url(#sw2)" stroke-width="5" stroke-linecap="round"/><defs><linearGradient id="sw2" x1="0" y1="0" x2="380" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#18cfff"/><stop offset="1" stop-color="#ff7900"/></linearGradient></defs></svg>
+      <p class="sys-sub" data-en="Our integrated transport & freight platform tracks every route, logs every event, and alerts you automatically before port arrival." data-ar="منصة تشغيل متكاملة بتعرضلك خطوط السير لحظياً، بتسجل كل خطوة بالتوقيت، وتبعتلك تنبيهات تلقائية قبل وصول الشحنة.">Our integrated transport & freight platform tracks every route, logs every event, and alerts you automatically before port arrival.</p>
+      <div class="acc-list" id="accList"></div>
+    </div>
+  </div></section>
+
+  <section class="pain-sec" id="solutions"><div class="wrap">
+    <div class="sec-head reveal"><div class="kicker" data-en="WE UNDERSTAND YOUR CHALLENGES" data-ar="فاهمين تحديات السوق الحقيقية">WE UNDERSTAND YOUR CHALLENGES</div><h2 data-en="Real Bottlenecks. <em>Exact Solutions.</em>" data-ar="مشاكل الموانئ المتكررة.. <em>وحلولنا العملية ليها.</em>">Real Bottlenecks. <em>Exact Solutions.</em></h2><p data-en="Most freight losses start on paper before a vessel sails. Here is how we protect every shipment." data-ar="أغلب خسائر الشحن بتبدأ من غلطة ورق قبل ما المركب تتحرك. شوف إزاي بنحميك في كل خطوة.">Most freight losses start on paper before a vessel sails. Here is how we protect every shipment.</p></div>
+    <div class="pain-grid" id="painGrid" data-stagger="110"></div>
+  </div></section>
+
+  <section class="services-sec" id="services"><div class="wrap">
+    <div class="sec-head reveal"><div class="kicker" data-en="CORE CAPABILITIES" data-ar="خدماتنا الأساسية">CORE CAPABILITIES</div><h2 data-en="8 Integrated <em>Logistics Services</em>" data-ar="8 خدمات لوجستية <em>متكاملة</em>">8 Integrated <em>Logistics Services</em></h2><p data-en="Click any service to inspect operational scope and required customs documents." data-ar="اضغط على أي خدمة لاستعراض نطاق العمل والمستندات الجمركية المطلوبة.">Click any service to inspect operational scope and required customs documents.</p></div>
+    <div class="service-grid" id="serviceGrid" data-stagger="70"></div>
+    <div class="srv-detail reveal" id="srvDetailBox"><div><span class="kicker" id="sdKicker">SEA FREIGHT</span><h3 id="sdTitle">Sea Freight</h3><p id="sdDesc"></p><div class="srv-tags" id="sdTags"></div></div><div class="srv-meta"><div><strong data-en="IDEAL FOR" data-ar="مناسب لـ">IDEAL FOR</strong><span id="sdIdeal"></span></div><div><strong data-en="KEY DOCUMENTATION" data-ar="المستندات الأساسية">KEY DOCUMENTATION</strong><span id="sdDocs"></span></div><a href="#quote" class="btn sm" id="sdQuoteBtn" data-en="Quote This Service →" data-ar="اطلب تسعيرة لهذه الخدمة ←">Quote This Service →</a></div></div>
+  </div></section>
+
+  <section class="tools-sec" id="tools"><div class="wrap">
+    <div class="sec-head reveal"><div class="kicker" data-en="PLANNING TOOLS" data-ar="أدوات تخطيط الشحن">PLANNING TOOLS</div><h2 data-en="Smart <em>CBM Calculator</em> & Incoterms® 2020" data-ar="حاسبة <em>الحجم (CBM)</em> وشروط التجارة الدولية">Smart <em>CBM Calculator</em> & Incoterms® 2020</h2></div>
+    <div class="tools-grid" data-stagger="130">
+      <div class="tool-panel reveal"><div><span class="kicker" data-en="VOLUME & WEIGHT" data-ar="الحجم والوزن">VOLUME & WEIGHT</span><h3 data-en="CBM & Air Chargeable Weight" data-ar="حاسبة الـ CBM والوزن الجوي">CBM & Air Chargeable Weight</h3><p data-en="Enter package dimensions in cm, unit weight in kg, and carton quantity." data-ar="أدخل أبعاد الكرتونة بالـ سم، وزنها بالـ كجم، والعدد.">Enter package dimensions in cm, unit weight in kg, and carton quantity.</p><div class="calc-inputs"><div><label class="q-label" data-en="L (cm)" data-ar="طول">L (cm)</label><input type="number" id="cL" value="60" min="1"></div><div><label class="q-label" data-en="W (cm)" data-ar="عرض">W (cm)</label><input type="number" id="cW" value="40" min="1"></div><div><label class="q-label" data-en="H (cm)" data-ar="ارتفاع">H (cm)</label><input type="number" id="cH" value="40" min="1"></div><div><label class="q-label" data-en="Wt (kg)" data-ar="الوزن">Wt (kg)</label><input type="number" id="cWt" value="18" min="0.1" step="0.1"></div><div><label class="q-label" data-en="Qty" data-ar="العدد">Qty</label><input type="number" id="cQty" value="50" min="1"></div></div><div class="calc-results"><div class="c-res"><small data-en="TOTAL VOLUME" data-ar="إجمالي الحجم">TOTAL VOLUME</small><strong id="resCbm">4.80 CBM</strong></div><div class="c-res"><small data-en="AIR CHARGEABLE" data-ar="الوزن الجوي">AIR CHARGEABLE</small><strong id="resAir">900 kg</strong></div><div class="c-res hi"><small data-en="SEA FIT" data-ar="الأنسب بحرياً">SEA FIT</small><strong id="resFit">Sea LCL</strong></div></div></div><button type="button" class="btn blue" id="applyCalcBtn" style="width:100%" data-en="Use These Dimensions in Quote →" data-ar="استخدم الأبعاد في طلب السعر ←">Use These Dimensions in Quote →</button></div>
+      <div class="tool-panel reveal"><div><span class="kicker" data-en="INCOTERMS® 2020" data-ar="شروط التسليم">INCOTERMS® 2020</span><h3 data-en="Freight & Customs Responsibility" data-ar="توزيع التكلفة والمسؤولية">Freight & Customs Responsibility</h3><p data-en="Compare EXW, FOB, CIF, DAP, and DDP before confirming your supplier invoice." data-ar="قارن شروط التسليم قبل اعتماد فاتورة المورد.">Compare EXW, FOB, CIF, DAP, and DDP before confirming your supplier invoice.</p><div class="inco-tabs"><button type="button" class="inco-btn active" data-inco="EXW">EXW</button><button type="button" class="inco-btn" data-inco="FOB">FOB</button><button type="button" class="inco-btn" data-inco="CIF">CIF</button><button type="button" class="inco-btn" data-inco="DAP">DAP</button><button type="button" class="inco-btn" data-inco="DDP">DDP</button></div></div><div class="inco-box" id="incoBox"></div></div>
+    </div>
+  </div></section>
+
+  <section class="world-motion" id="world-map"><div class="wrap">
+    <div class="sec-head reveal"><div class="kicker" data-en="GLOBAL NETWORK · ALL WORLD PORTS" data-ar="الشبكة العالمية · جميع موانئ العالم">GLOBAL NETWORK · ALL WORLD PORTS</div><h2 data-en="We Deliver to <em>Every Port Worldwide.</em>" data-ar="نصل بشحنتك إلى <em>كل موانئ العالم.</em>">We Deliver to <em>Every Port Worldwide.</em></h2><p data-en="Live maritime & air corridors spanning Asia, Europe, Middle East, Africa, and the Americas—connecting your cargo to 150+ countries and every commercial port." data-ar="مسارات بحرية وجوية حقيقية تغطي آسيا وأوروبا والشرق الأوسط وأفريقيا والأمريكتين — نربط شحنتك بأكثر من 150 دولة وكافة موانئ العالم.">Live maritime & air corridors spanning Asia, Europe, Middle East, Africa, and the Americas—connecting your cargo to 150+ countries and every commercial port.</p><div class="world-coverage-strip"><span class="cov-chip"><i></i><span data-en="Asia & Far East" data-ar="آسيا والشرق الأقصى">Asia & Far East</span></span><span class="cov-chip"><i></i><span data-en="Europe & Med" data-ar="أوروبا والمتوسط">Europe & Med</span></span><span class="cov-chip"><i></i><span data-en="Americas (Atlantic & Pacific)" data-ar="الأمريكتين">Americas (Atlantic & Pacific)</span></span><span class="cov-chip"><i></i><span data-en="GCC & All Africa" data-ar="الخليج وأفريقيا">GCC & All Africa</span></span></div></div>
+    <div class="map-toolbar reveal"><div class="pill-group" id="modeFilters"><button type="button" class="map-pill orange active" data-filter="all" data-en="All Global Routes" data-ar="كل المسارات العالمية">All Global Routes</button><button type="button" class="map-pill orange" data-filter="sea" data-en="Sea Freight (Vessels)" data-ar="الشحن البحري (سفن)">Sea Freight (Vessels)</button><button type="button" class="map-pill orange" data-filter="air" data-en="Air Cargo (Flights)" data-ar="الشحن الجوي (طائرات)">Air Cargo (Flights)</button></div><div class="pill-group" id="layerSwitcher"><button type="button" class="map-pill active" data-layer="sat" data-en="🛰️ Satellite Earth" data-ar="🛰️ قمر صناعي حقيقي">🛰️ Satellite Earth</button><button type="button" class="map-pill" data-layer="dark" data-en="🌑 Maritime Radar" data-ar="🌑 رادار ليلي">🌑 Maritime Radar</button><button type="button" class="map-pill" data-layer="atlas" data-en="🗺️ World Atlas" data-ar="🗺️ أطلس العالم">🗺️ World Atlas</button></div></div>
+    <div class="map-layout reveal">
+      <div class="map-shell"><div id="real-world-map"></div><div class="hud-bar"><div class="hud-info"><span class="hud-badge"><i></i> <span data-en="Live Global Feed" data-ar="بث ملاحي عالمي">Live Global Feed</span></span><strong id="hudVessel">MV Horizon · 40ft HC</strong><span id="hudCoord" style="color:var(--muted)">—</span></div><div class="hud-actions"><button type="button" class="hud-btn" id="followBtn">🎯 Follow Vessel</button><button type="button" class="hud-btn" id="resetViewBtn" data-en="🌍 Full World View" data-ar="🌍 عرض العالم">🌍 Full World View</button></div></div></div>
+      <aside class="fleet-panel" id="fleetPanel"><div class="fleet-head"><span data-en="ACTIVE GLOBAL CORRIDORS" data-ar="الخطوط النشطة الآن">ACTIVE GLOBAL CORRIDORS</span><span id="activeCount">8</span></div><div class="any-port-banner" id="anyPortBanner"><p data-en="Don't see your port? We ship FCL, LCL & Air to and from ALL world ports." data-ar="مش شايف ميناءك؟ بنشحن حاويات وتجميع وجوي من وإلى كافة موانئ العالم.">Don't see your port? We ship FCL, LCL & Air to and from ALL world ports.</p><a href="#quote" class="btn sm" style="width:100%" data-en="Request Any World Port →" data-ar="اطلب شحن لأي ميناء بالعالم ←">Request Any World Port →</a></div></aside>
+    </div>
+  </div></section>
+
+  <section class="faq-sec"><div class="wrap"><div class="sec-head reveal"><div class="kicker" data-en="COMMON QUESTIONS" data-ar="الأسئلة الشائعة">COMMON QUESTIONS</div><h2 data-en="Shipping & Customs <em>FAQ</em>" data-ar="أسئلة متكررة حول <em>الشحن والجمارك</em>">Shipping & Customs <em>FAQ</em></h2></div><div class="faq-list" id="faqList" data-stagger="80"></div></div></section>
+
+  <section class="quote" id="quote"><div class="wrap quote-grid">
+    <div class="reveal reveal-left"><div class="kicker" data-en="LET'S MOVE YOUR CARGO" data-ar="ابدأ شحنتك معنا">LET'S MOVE YOUR CARGO</div><h2 data-en="Get a Tailored <em>Freight Quote</em>" data-ar="احصل على <em>عرض سعر مخصص</em>">Get a Tailored <em>Freight Quote</em></h2><p data-en="Share your origin & destination ports anywhere in the world, cargo dimensions, and Incoterms. Our desk replies within 2 working hours." data-ar="أرسل تفاصيل شحنتك وميناء الشحن والوصول في أي مكان بالعالم، وسيرد فريقنا خلال ساعتين عمل.">Share your origin & destination ports anywhere in the world, cargo dimensions, and Incoterms. Our desk replies within 2 working hours.</p><div class="contact-cards" data-stagger="80"><div class="c-card reveal"><div><small data-en="EMAIL" data-ar="البريد">EMAIL</small><strong id="emailVal">info@smartlogistics-eg.com</strong></div><button type="button" class="copy-btn" id="copyEmail" data-en="Copy" data-ar="نسخ">Copy</button></div><div class="c-card reveal"><div><small data-en="PHONE / WHATSAPP" data-ar="الهاتف / واتساب">PHONE / WHATSAPP</small><strong id="phoneVal">+20 100 000 0000</strong></div><span class="srv-tag" data-en="Ops Desk" data-ar="مكتب العمليات">Ops Desk</span></div><div class="c-card reveal"><div><small data-en="OFFICES" data-ar="الفروع">OFFICES</small><strong data-en="Cairo HQ · Alexandria Port Office" data-ar="القاهرة · مكتب ميناء الإسكندرية">Cairo HQ · Alexandria Port Office</strong></div></div></div></div>
+    <form class="form reveal reveal-right" id="request">
+      <div class="fields">
+        <div class="field"><label data-en="FULL NAME *" data-ar="الاسم الكامل *">FULL NAME *</label><input name="name" required placeholder="Full name" data-ph-en="Full name" data-ph-ar="الاسم بالكامل"></div>
+        <div class="field"><label data-en="COMPANY" data-ar="الشركة">COMPANY</label><input name="company" placeholder="Company" data-ph-en="Company" data-ph-ar="اسم الشركة"></div>
+        <div class="field"><label data-en="EMAIL *" data-ar="البريد *">EMAIL *</label><input name="email" type="email" required placeholder="name@company.com" data-ph-en="name@company.com" data-ph-ar="name@company.com"></div>
+        <div class="field"><label data-en="PHONE / WHATSAPP *" data-ar="واتساب / هاتف *">PHONE / WHATSAPP *</label><input name="phone" required placeholder="+20 1XX XXX XXXX" data-ph-en="+20 1XX XXX XXXX" data-ph-ar="+20 1XX XXX XXXX"></div>
+        <div class="field"><label data-en="SERVICE" data-ar="الخدمة">SERVICE</label><select name="service" id="quoteService"><option value="Sea Freight" data-en="Sea Freight (FCL / LCL)" data-ar="شحن بحري (FCL / LCL)">Sea Freight (FCL / LCL)</option><option value="Air Freight" data-en="Air Freight" data-ar="الشحن الجوي">Air Freight</option><option value="Land Freight" data-en="Land Freight" data-ar="الشحن البري">Land Freight</option><option value="Customs Clearance" data-en="Customs Clearance (Nafeza / ACID)" data-ar="التخليص الجمركي">Customs Clearance (Nafeza / ACID)</option><option value="Warehousing" data-en="Warehousing & 3PL" data-ar="التخزين">Warehousing & 3PL</option><option value="Door to Door" data-en="Door to Door" data-ar="من الباب للباب">Door to Door</option><option value="Project Cargo" data-en="Project Cargo" data-ar="شحن المشروعات">Project Cargo</option><option value="International Logistics" data-en="International Logistics & Insurance" data-ar="اللوجستيات والتأمين">International Logistics & Insurance</option></select></div>
+        <div class="field"><label data-en="WEIGHT / CBM" data-ar="الوزن / الحجم">WEIGHT / CBM</label><input name="volume" id="quoteVolume" placeholder="1x40HC or 1,200 kg" data-ph-en="1x40HC or 1,200 kg" data-ph-ar="حاوية 40HC أو 1,200 كجم"></div>
+        <div class="field"><label data-en="ORIGIN PORT" data-ar="ميناء الشحن">ORIGIN PORT</label><input name="origin" id="quoteOrigin" placeholder="Any port worldwide" data-ph-en="Any port worldwide" data-ph-ar="أي ميناء بالعالم"></div>
+        <div class="field"><label data-en="DESTINATION PORT" data-ar="ميناء الوصول">DESTINATION PORT</label><input name="destination" id="quoteDest" placeholder="Any port worldwide" data-ph-en="Any port worldwide" data-ph-ar="أي ميناء بالعالم"></div>
+        <div class="field full"><label data-en="SHIPMENT DETAILS" data-ar="تفاصيل الشحنة">SHIPMENT DETAILS</label><textarea name="details" id="quoteDetails" maxlength="400" placeholder="Cargo type, HS code, FOB / CIF..." data-ph-en="Cargo type, HS code, FOB / CIF..." data-ph-ar="نوع البضاعة، البند الجمركي، FOB / CIF..."></textarea></div>
+      </div>
+      <div class="form-actions"><button class="btn wa" type="submit" data-mode="wa" data-en="Send via WhatsApp →" data-ar="إرسال عبر واتساب ←">Send via WhatsApp →</button><button class="btn blue" type="submit" data-mode="email" data-en="Prepare Email Request" data-ar="تجهيز طلب بالإيميل">Prepare Email Request</button></div>
+      <div class="quote-ready" id="quoteReady"></div>
+    </form>
+  </div></section>
+</main>
+
+<footer class="footer"><div class="wrap"><div class="foot-grid" data-stagger="80"><div class="foot-col reveal"><a class="brand" href="#home" style="margin-bottom:8px"><span class="logo">S↗</span><span><strong>SMART LOGISTICS</strong><small>LOGISTICS SOLUTIONS</small></span></a><p data-en="Integrated sea, air, land freight and customs brokerage connecting Egypt to all world ports." data-ar="شحن بحري وجوي وبري وتخليص جمركي يربط مصر بكافة موانئ العالم.">Integrated sea, air, land freight and customs brokerage connecting Egypt to all world ports.</p></div><div class="foot-col reveal"><h4 data-en="SERVICES" data-ar="الخدمات">SERVICES</h4><a href="#services" data-en="Sea Freight" data-ar="الشحن البحري">Sea Freight</a><a href="#services" data-en="Air Freight" data-ar="الشحن الجوي">Air Freight</a><a href="#services" data-en="Customs & ACID" data-ar="الجمارك وACID">Customs & ACID</a></div><div class="foot-col reveal"><h4 data-en="TOOLS" data-ar="الأدوات">TOOLS</h4><a href="#tools" data-en="CBM Calculator" data-ar="حاسبة CBM">CBM Calculator</a><a href="#tracking" data-en="Smart Tracking" data-ar="نظام التتبع">Smart Tracking</a><a href="#world-map" data-en="All World Ports" data-ar="موانئ العالم">All World Ports</a></div><div class="foot-col reveal"><h4 data-en="CONTACT" data-ar="تواصل">CONTACT</h4><p id="footEmail">info@smartlogistics-eg.com</p><p id="footPhone">+20 100 000 0000</p></div></div><div class="foot-bottom">© 2026 SMART LOGISTICS SOLUTIONS · CONNECT · SHIP · DELIVER WORLDWIDE</div></div></footer>
+
+<a class="wa-float" id="waFloat" href="https://wa.me/201000000000" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.59 5.95L0 24l6.32-1.66a11.85 11.85 0 0 0 5.74 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42zM12.07 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.75.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 6.99 2.9a9.83 9.83 0 0 1 2.9 6.99c0 5.45-4.44 9.89-9.89 9.89zm5.42-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37s-1.04 1.02-1.04 2.48 1.06 2.88 1.21 3.08c.15.2 2.09 3.19 5.06 4.47.71.31 1.26.49 1.69.63.71.23 1.35.2 1.86.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/></svg><span data-en="WhatsApp Ops Desk" data-ar="واتساب العمليات">WhatsApp Ops Desk</span></a>
+
+<div class="modal" id="portalModal" aria-hidden="true"><div class="modal-box"><button type="button" class="modal-close" data-close="portalModal">✕</button><div class="kicker" data-en="CLIENT ACCESS" data-ar="دخول العملاء">CLIENT ACCESS</div><h3 style="margin:10px 0 8px" data-en="Smart Logistics Client Portal" data-ar="بوابة عملاء سمارت لوجيستيكس">Smart Logistics Client Portal</h3><p style="font-size:13px;color:var(--muted);margin:0 0 12px" data-en="Access invoices, ACID files & milestones." data-ar="للاطلاع على الفواتير وملفات الـ ACID والمراحل.">Access invoices, ACID files & milestones.</p><form id="portalForm"><input class="q-input" type="email" required placeholder="client@company.com" data-ph-en="client@company.com" data-ph-ar="client@company.com"><input class="q-input" type="password" required placeholder="••••••••" data-ph-en="••••••••" data-ph-ar="••••••••"><button class="btn blue" style="width:100%" type="submit" data-en="Sign In →" data-ar="تسجيل الدخول ←">Sign In →</button><p id="portalMsg" style="font-size:12px;color:var(--cyan);margin:9px 0 0"></p></form></div></div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+const SITE_CONFIG={phoneDisplay:'+20 100 000 0000',phoneRaw:'201000000000',email:'info@smartlogistics-eg.com'};
+document.getElementById('topPhone').textContent=SITE_CONFIG.phoneDisplay;document.getElementById('topPhone').href='tel:+'+SITE_CONFIG.phoneRaw;
+document.getElementById('phoneVal').textContent=SITE_CONFIG.phoneDisplay;document.getElementById('footPhone').textContent=SITE_CONFIG.phoneDisplay;
+document.getElementById('topEmail').textContent=SITE_CONFIG.email;document.getElementById('topEmail').href='mailto:'+SITE_CONFIG.email;
+document.getElementById('emailVal').textContent=SITE_CONFIG.email;document.getElementById('footEmail').textContent=SITE_CONFIG.email;
+document.getElementById('waFloat').href='https://wa.me/'+SITE_CONFIG.phoneRaw;
+
+const GATEWAYS=[['Alexandria & Dekheila','الإسكندرية والدخيلة','Med FCL · LCL','حاويات وتجميع المتوسط'],['Sokhna & Port Said','السخنة وبورسعيد','Asia & Suez Hub','بوابة آسيا والسويس'],['Damietta Port','ميناء دمياط','Reefers & Exports','المبرد والصادرات'],['Cairo Airport (CAI)','مطار القاهرة الجوي','Express Air','الشحن الجوي السريع'],['Safaga & Nuweiba','سفاجا ونويبع','GCC & Saudi Road','بري الخليج والسعودية']];
+const KPIS=[['&lt; <span class="count-num" data-target="2">2</span> <em>Hrs</em>','QUOTE TURNAROUND','سرعة التسعير','Carrier quotes with THC & clearance upfront.','مقارنة سريعة للخطوط بمصاريف الميناء مقدماً.'],['<span class="count-num" data-target="48">48</span> <em>Hrs</em>','PRE-LOADING ACID AUDIT','تدقيق قبل الشحن','Full check of BL, HS codes & CargoX pre-sailing.','مراجعة البوليصة والبنود وCargoX قبل الإبحار.'],['14–<span class="count-num" data-target="21">21</span> <em>Days</em>','FREE-DAY NEGOTIATION','أيام السماح','Extended demurrage & detention free days on FCL.','التفاوض على فترات سماح أطول لتفادي الغرامات.'],['<span class="count-num" data-target="150">150</span>+ <em>Countries</em>','ALL WORLD PORTS','كل موانئ العالم','Coverage across Asia, Europe, Americas, GCC & Africa.','تغطية شاملة لآسيا وأوروبا والأمريكتين والخليج وأفريقيا.']];
+const PAINS=[['PROBLEM 01','مشكلة 01','Port Demurrage & Detention','غرامات الأرضيات واحتجاز الحاويات','Short 7-day free periods turn imports into USD penalties.','أيام السماح القليلة وتأخر الورق بيسببوا غرامات يومية.','OUR FIX','حلنا','Pre-Arrival Filing + 14–21 Free Days','تجهيز مسبق + 14–21 يوم سماح','We negotiate extended free days and file Nafeza early.','نتفاوض على سماح أطول ونجهز نافذة قبل وصول المركب.'],['PROBLEM 02','مشكلة 02','ACID Rejections & HS Disputes','رفض الـ ACID وأخطاء البند','Missing ACID or CargoX errors can freeze cargo at port.','خطأ في CargoX أو شرط رقابي ممكن يوقف شحنتك أسابيع.','OUR FIX','حلنا','48h Pre-Loading Audit','مراجعة قبل قفل الحاوية','We verify BL draft, invoice, ACID & permits upfront.','نراجع البوليصة والفاتورة والـ ACID قبل الشحن بـ 48 ساعة.'],['PROBLEM 03','مشكلة 03','Cheap CIF Hidden Arrival Fees','مصيدة CIF ومصاريف الميناء','Low supplier CIF often hides high destination THC & D/O fees.','عروض CIF الرخيصة بتخفي مصاريف تداول عالية عند الوصول.','OUR FIX','حلنا','FOB Control & Clear Landed Cost','تحكم FOB وتكلفة واضحة','One transparent sheet covering freight, THC & clearance.','عرض شامل للنولون ومصاريف الميناء والتخليص والنقل.'],['PROBLEM 04','مشكلة 04','Fragmented Brokers & Zero Updates','تشتت الوسطاء وغياب المتابعة','Forwarder, broker, and trucker blaming each other stalls lines.','رمي اللوم بين المخلص والنقل بيعطل خط إنتاجك.','OUR FIX','حلنا','One Accountable Team','فريق واحد مسؤول','One coordinator owns pickup to warehouse delivery.','منسق واحد مسؤول بتحديثات يومية حتى باب مخزنك.']];
+const SERVICES=[
+  {id:'Sea Freight',en:'Sea Freight',ar:'الشحن البحري',sub:'FCL · LCL · Reefer',icon:'<path d="M2 20c2 1 4 1 6 0s4-1 6 0 4 1 6 0"/><path d="M4 17l-1-5 9-3 9 3-1 5"/><path d="M12 9V4l5 2-5 2"/>',descEn:'Ocean FCL, weekly LCL, and reefers to/from all world ports with 14–21 free days.',descAr:'شحن بحري FCL وتجميع أسبوعي LCL ومبرد من وإلى كافة موانئ العالم.',tagsEn:['20ft / 40ft / 40HC','All World Ports','14–21 Free Days'],tagsAr:['حاويات 20/40','كل الموانئ','14–21 يوم سماح'],idealEn:'Imports, raw materials & global exports',idealAr:'الواردات والخامات والصادرات العالمية',docsEn:'B/L, Invoice, Packing List, ACID',docsAr:'البوليصة، الفاتورة، العبوة، ACID'},
+  {id:'Air Freight',en:'Air Freight',ar:'الشحن الجوي',sub:'Express · Consolidated',icon:'<path d="M22 16.9L13.5 12V4.5a1.5 1.5 0 0 0-3 0V12L2 16.9V19l8.5-2.5V21l-2.5 1.5V24l4-1 4 1v-1.5L13.5 21v-4.5L22 19z"/>',descEn:'Priority air uplift from global airports to Cairo (CAI) with fast tarmac release.',descAr:'حجز جوي سريع من مطارات العالم لمطار القاهرة مع سرعة الإفراج.',tagsEn:['Priority Uplift','Airport Clearance','Express'],tagsAr:['أولوية حجز','تخليص مطار','سريع'],idealEn:'Urgent cargo, spare parts & pharma',idealAr:'الشحنات العاجلة وقطع الغيار والأدوية',docsEn:'AWB, Invoice, Origin Certificate',docsAr:'بوليصة AWB، فاتورة، شهادة منشأ'},
+  {id:'Land Freight',en:'Land Freight',ar:'الشحن البري',sub:'FTL · LTL · GCC',icon:'<rect x="1" y="4" width="15" height="12" rx="1"/><path d="M16 8h4l3 4v4h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/>',descEn:'Port container haulage and cross-border trucking across Egypt, KSA & GCC.',descAr:'سحب حاويات من الموانئ ونقل بري دولي لمصر والسعودية والخليج.',tagsEn:['Port Haulage','FTL & LTL','GCC Routes'],tagsAr:['سحب حاويات','نقل كامل وجزئي','خطوط الخليج'],idealEn:'Factory deliveries & GCC trade',idealAr:'المصانع والتجارة الإقليمية',docsEn:'Waybill / CMR, Gate Pass',docsAr:'بوليصة بري، إذن تحميل'},
+  {id:'Customs Clearance',en:'Customs Clearance',ar:'التخليص الجمركي',sub:'Nafeza · ACID · HS',icon:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/>',descEn:'Nafeza filing, 48h ACID audit, HS review, and GOEIC/NFSA coordination.',descAr:'تخليص نافذة ومراجعة ACID قبل الشحن بـ 48 ساعة وموافقات الرقابة.',tagsEn:['ACID Audit','HS Review','Fast Gate-Out'],tagsAr:['مراجعة ACID','تدقيق البند','إفراج سريع'],idealEn:'Zero-hold port clearance',idealAr:'إفراج سريع بدون غرامات',docsEn:'Nafeza, ACID, Permits',docsAr:'نافذة، ACID، موافقات'},
+  {id:'Warehousing',en:'Warehousing',ar:'التخزين و3PL',sub:'Storage · Fulfillment',icon:'<path d="M3 10L12 3l9 7v11H3V10z"/><rect x="8" y="14" width="8" height="7"/>',descEn:'Commercial & bonded storage, palletizing, inventory control & B2B distribution.',descAr:'تخزين آمن وتجهيز باليتات وإدارة مخزون وتوزيع للشركات.',tagsEn:['Inventory','Palletizing','Cross-Dock'],tagsAr:['إدارة مخزون','باليتات','توزيع'],idealEn:'Distributors & stock buffers',idealAr:'الموزعون والمخزون',docsEn:'Warehouse Receipt, Dispatch',docsAr:'إيصال مخزني، أمر صرف'},
+  {id:'Door to Door',en:'Door to Door',ar:'من الباب للباب',sub:'Full DDP / DAP',icon:'<path d="M3 12h18"/><path d="M16 6l6 6-6 6"/><rect x="2" y="5" width="6" height="14" rx="1"/>',descEn:'Single-invoice turnkey execution from any global factory to your warehouse.',descAr:'تنفيذ متكامل بفاتورة واحدة من مصنع المورد لأي دولة حتى مخزنك.',tagsEn:['Single Invoice','DDP / DAP','Turnkey'],tagsAr:['فاتورة واحدة','DDP/DAP','شامل'],idealEn:'Hassle-free importing',idealAr:'استيراد متكامل',docsEn:'Pickup Note, Invoice, D/O',docsAr:'إذن استلام، فاتورة'},
+  {id:'Project Cargo',en:'Project Cargo',ar:'شحن المشروعات',sub:'Heavy Lift · OOG',icon:'<path d="M4 21h16"/><path d="M7 21V5h6l5 4v12"/><rect x="9" y="12" width="4" height="5"/>',descEn:'Flat-rack, open-top, breakbulk & low-bed transport for heavy machinery.',descAr:'نقل المعدات الثقيلة والأحجام الخاصة عبر Flat-Rack وOpen-Top.',tagsEn:['OOG & Breakbulk','Route Surveys','Rigging'],tagsAr:['أبعاد خاصة','معاينة مسار','أوناش'],idealEn:'Factories, energy & EPC',idealAr:'المصانع والطاقة',docsEn:'Drawings, Weight Sheet, Permits',docsAr:'رسومات، أوزان، تصاريح'},
+  {id:'International Logistics',en:'International Logistics',ar:'اللوجستيات والتأمين',sub:'Supply Chain · Insurance',icon:'<circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>',descEn:'Multi-origin consolidation & all-risk marine insurance across all global ports.',descAr:'تجميع من عدة دول وتأمين بحري وجوي شامل عبر كافة الموانئ العالمية.',tagsEn:['All-Risk Insurance','Multi-Vendor','Advisory'],tagsAr:['تأمين شامل','تجميع متعدد','استشارات'],idealEn:'Global sourcing teams',idealAr:'المشتريات الدولية',docsEn:'Insurance Policy, Contract',docsAr:'بوليصة تأمين، عقود'}
+];
+const HERO_SLIDES=[
+  {kEn:'GLOBAL FREIGHT & CUSTOMS PARTNER',kAr:'شريكك العالمي للشحن والجمارك',tEn:'SHIP SMARTER.<br>CLEAR WITH <em>ZERO DELAYS.</em>',tAr:'اشحن بذكاء.<br>وخلّص جماركك <em>بدون تأخير.</em>',dEn:'Stop losing margin to port demurrage, ACID rejections, and hidden destination fees. We deliver to and from all world ports—from factory pickup to Nafeza release and warehouse door.',dAr:'أوقف خسارة أرباحك في غرامات الأرضيات ورفض الـ ACID. نوصل شحنتك من وإلى جميع موانئ العالم، من المصنع بالخارج حتى الإفراج على نافذة ومخزنك.',bg:'https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?auto=format&fit=crop&w=1600&q=75'},
+  {kEn:'PRIORITY AIR CARGO & EXPRESS',kAr:'شحن جوي عاجل وأولوية حجز',tEn:'FLY FASTER.<br>CLEAR <em>WITHOUT DELAYS.</em>',tAr:'انقل أسرع.<br>وخلّص <em>بدون تأخير.</em>',dEn:'Time-definite air corridors connecting Asia, Europe, GCC & Americas directly to Cairo Airport with rapid tarmac customs clearance.',dAr:'ممرات شحن جوي تربط آسيا وأوروبا والخليج والأمريكتين بمطار القاهرة مع إنهاء سريع لإجراءات الإفراج.',bg:'https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1600&q=75'},
+  {kEn:'NAFEZA · ACID · INLAND HAULAGE',kAr:'نافذة · ACID · النقل البري',tEn:'PORT TO DOOR.<br>ZERO <em>SURPRISES.</em>',tAr:'من الميناء للباب.<br>بدون <em>مفاجآت.</em>',dEn:'Pre-arrival document audit, HS verification, and dedicated inland container haulage that keeps your production running on schedule.',dAr:'مراجعة مسبقة للمستندات وتدقيق البنود الجمركية ونقل بري للحاويات يضمن استمرار إنتاجك في موعده.',bg:'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1600&q=75'}
+];
+const INCOTERMS={
+  EXW:{tEn:'EXW — Ex Works (Origin Factory)',tAr:'EXW — التسليم في مصنع البائع',dEn:'Seller packs at factory; Buyer handles pickup, export, freight & Egypt customs.',dAr:'البائع يجهز البضاعة بالمصنع؛ المشتري يتحمل النقل والتصدير والشحن وجمارك مصر.',sEn:'Factory readiness',sAr:'تجهيز بالمصنع',bEn:'All freight & customs',bAr:'كامل الشحن والجمارك'},
+  FOB:{tEn:'FOB — Free On Board (Origin Port)',tAr:'FOB — التسليم على السفينة',dEn:'Best control: Seller loads vessel; Buyer picks carrier, sea rate & free days.',dAr:'الأفضل للمستورد: البائع يحمّل على المركب وأنت تتحكم بالخط الملاحي وأيام السماح.',sEn:'Origin & export',sAr:'النقل والتصدير',bEn:'Ocean freight & Egypt customs',bAr:'النولون وجمارك مصر'},
+  CIF:{tEn:'CIF — Cost, Insurance & Freight',tAr:'CIF — التكلفة والتأمين والشحن',dEn:'Seller pays sea freight & min. insurance; Buyer pays destination THC & duties.',dAr:'البائع يدفع النولون والتأمين؛ المشتري يدفع مصاريف الميناء والجمارك.',sEn:'Sea freight & min. insurance',sAr:'النولون والتأمين',bEn:'THC, duties & trucking',bAr:'الميناء والجمارك والنقل'},
+  DAP:{tEn:'DAP — Delivered at Place',tAr:'DAP — التسليم في مكان الوصول',dEn:'Seller delivers to Egypt destination excluding import clearance & duties.',dAr:'البائع يوصل للمكان المتفق عليه عدا التخليص والرسوم الجمركية.',sEn:'Transit to destination',sAr:'الشحن حتى الوصول',bEn:'Clearance & duties',bAr:'التخليص والرسوم'},
+  DDP:{tEn:'DDP — Delivered Duty Paid',tAr:'DDP — التسليم خالص الرسوم',dEn:'Turnkey door delivery covering freight, customs clearance & duties.',dAr:'تسليم لباب مخزنك شامل الشحن والتخليص والجمارك والنقل.',sEn:'Freight, clearance & duties',sAr:'الشحن والجمارك والتوصيل',bEn:'Offloading only',bAr:'الاستلام فقط'}
+};
+const TMS_SHIPMENTS=[
+  {id:'SLS-2510007',mode:'FCL · 2×40HC',tag:'EG ➔ NL',stEn:'Sailing · Med',stAr:'جاري الإبحار',inc:'FOB Alex',cli:'Delta Agro',cEn:'2,500 Cartons Frozen Produce (-18°C)',cAr:'2,500 كرتونة حاصلات مجمدة',etaEn:'ETA Rotterdam: 4d',etaAr:'روتردام: 4 أيام',stepsEn:[['Pick up','Cairo · Done',1],['Loading','Alex · Loaded',1],['Transit','MV Horizon · Live',2],['Discharge','Rotterdam',0],['Delivery','NL Warehouse',0]],stepsAr:[['الاستلام','القاهرة · تم',1],['الشحن','الإسكندرية · تم',1],['الرحلة','MV Horizon · الآن',2],['التفريغ','روتردام',0],['التسليم','مخزن العميل',0]],evEn:[['Today 09:30','Automated GPS & AIS Update Sent',1],['27 Nov 00:00','Vessel Departed Alexandria',1],['25 Nov 14:15','Export Customs Cleared',1],['01 Dec Est.','48h Pre-Arrival Alert Triggered',2]],evAr:[['اليوم 09:30','تحديث تلقائي لموقع السفينة',1],['27 نوفمبر','إبحار من الإسكندرية',1],['25 نوفمبر','إنهاء إجراءات التصدير',1],['01 ديسمبر','تنبيه مسبق قبل الوصول',2]]},
+  {id:'SLS-994120',mode:'FCL · 40ft',tag:'CN ➔ EG',stEn:'Pre-Cleared · ACID OK',stAr:'تخليص مسبق · ACID',inc:'FOB Ningbo',cli:'Nile Industrial',cEn:'CNC Machinery & Spares · 24.8T',cAr:'ماكينات CNC وقطع غيار',etaEn:'ETA Sokhna: 2d · 21 Free Days',etaAr:'السخنة: يومين · 21 سماح',stepsEn:[['Pick up','Ningbo · Done',1],['Loaded','Suez Route',1],['Nafeza','ACID OK · Live',2],['Discharge','Sokhna · Ready',0],['Delivery','10th Ramadan',0]],stepsAr:[['الاستلام','نينجبو · تم',1],['الشحن','السويس · تم',1],['نافذة','ACID معتمد · الآن',2],['الوصول','السخنة · جاهز',0],['التسليم','العاشر من رمضان',0]],evEn:[['Today 11:10','Nafeza 46 Pre-Arrival Validated',1],['24 Nov 16:00','CargoX 48h Audit Passed',1],['18 Nov 08:00','Gated-In at Ningbo',1],['28 Nov Est.','Trucking Dispatched',2]],evAr:[['اليوم 11:10','اعتماد نافذة قبل الوصول',1],['24 نوفمبر','مراجعة CargoX بنجاح',1],['18 نوفمبر','دخول ميناء نينجبو',1],['28 نوفمبر','توجيه تريلا السحب',2]]},
+  {id:'SLS-402881',mode:'Air · 850kg',tag:'AE ➔ EG',stEn:'Arrived CAI',stAr:'وصلت القاهرة',inc:'EXW Dubai',cli:'MedTech Pharma',cEn:'Diagnostic Kits · Priority Air',cAr:'أجهزة طبية · شحن جوي',etaEn:'Delivery Today 16:00',etaAr:'التسليم اليوم 04:00 م',stepsEn:[['Pick up','Dubai · Done',1],['Air Uplift','DXB ➔ CAI',1],['Customs','CAI · Live',2],['Delivery','Cairo Van',0]],stepsAr:[['الاستلام','دبي · تم',1],['الرحلة','دبي ← القاهرة',1],['الجمارك','القاهرة · الآن',2],['التسليم','القاهرة',0]],evEn:[['Today 10:45','Customs Inspection Cleared',1],['Today 07:20','Landed at Cairo Cargo Village',1],['Yesterday','AWB & Pre-Clearance OK',1]],evAr:[['اليوم 10:45','اجتياز المعاينة الجمركية',1],['اليوم 07:20','هبوط بمطار القاهرة',1],['أمس','اعتماد البوليصة AWB',1]]}
+];
+const TMS_FEATURES=[
+  {tab:'map',en:'REAL-TIME SHIPMENT TRACKING',ar:'تتبع الشحنات لحظة بلحظة',dEn:'Live vessel and flight overview across every ocean corridor.',dAr:'متابعة دقيقة لموقع السفينة أو الطائرة في كل محطة ملاحية.'},
+  {tab:'docs',en:'AUTOMATED ALERTS BEFORE ARRIVAL',ar:'تنبيهات تلقائية قبل الوصول',dEn:'48h pre-arrival triggers sent automatically so clearance begins early.',dAr:'إشعارات قبل الوصول بـ 48 ساعة لبدء التخليص قبل الرسو.'},
+  {tab:'events',en:'DAILY PROACTIVE STATUS UPDATES',ar:'تحديثات يومية استباقية',dEn:'Every loading, sailing & gate-out milestone logged with timestamps.',dAr:'تسجيل كل خطوة تشغيلية بالتاريخ والساعة حتى الخروج من الميناء.'},
+  {tab:'docs',en:'INSTANT NOTIFICATIONS',ar:'إشعارات فورية على واتساب',dEn:'Instant alerts via WhatsApp & Email on every container movement.',dAr:'تنبيهات فورية على واتساب والإيميل فور تحرك الحاوية.'},
+  {tab:'routing',en:'UNIFIED DASHBOARD FOR ALL SHIPMENTS',ar:'لوحة موحدة لجميع شحناتك',dEn:'Manage Sea, Air & Land cargo in one platform.',dAr:'إدارة الشحن البحري والجوي والبري من شاشة واحدة.'},
+  {tab:'docs',en:'OPERATIONAL READINESS FOR CUSTOMS',ar:'جاهزية التخليص وACID',dEn:'48h audit of ACID, CargoX, B/L & GOEIC prevents port holds.',dAr:'تدقيق مسبق لـ ACID وCargoX والبوليصة لمنع توقف الميناء.'},
+  {tab:'events',en:'REDUCED RISK, DELAYS & COSTS',ar:'تقليل المخاطر والغرامات',dEn:'Pre-arrival filing + 14–21 free days prevent USD demurrage.',dAr:'التجهيز المسبق و14–21 يوم سماح يحميك من الأرضيات.'},
+  {tab:'map',en:'SYSTEM OBJECTIVE: ZERO SURPRISES',ar:'هدف النظام: بدون مفاجآت',dEn:'Full visibility from overseas factory to warehouse door.',dAr:'رؤية كاملة من المصنع بالخارج حتى باب مخزنك.'}
+];
+const FAQS=[
+  {qEn:'Do you ship to and from all world ports?',qAr:'هل بتشحنوا من وإلى كل موانئ العالم؟',aEn:'Yes — 150+ countries & all major sea/air ports across Asia, Europe, Americas, GCC & Africa.',aAr:'نعم — نغطي 150+ دولة وكافة الموانئ والمطارات العالمية في آسيا وأوروبا والأمريكتين والخليج وأفريقيا.'},
+  {qEn:'When should I issue the ACID number?',qAr:'متى يتم إصدار رقم الـ ACID؟',aEn:'At least 48h before loading, shown on B/L, invoice & CargoX.',aAr:'قبل الشحن بـ 48 ساعة على الأقل مع طباعته على البوليصة ورفعه عبر CargoX.'},
+  {qEn:'When is 20ft FCL cheaper than LCL?',qAr:'متى تكون الحاوية 20ft أوفر من LCL؟',aEn:'Usually from 14–15 CBM upwards.',aAr:'غالباً من 14 إلى 15 متر مكعب (CBM) فأكثر.'},
+  {qEn:'How do you prevent port demurrage?',qAr:'كيف تمنعون غرامات الأرضيات؟',aEn:'48h pre-loading audit + 14–21 free days + early Nafeza filing.',aAr:'بالمراجعة قبل الشحن و14–21 يوم سماح وبدء إجراءات نافذة مبكراً.'}
+];
+
+let currentLang='en',activeServiceId='Sea Freight',activeInco='EXW',activeSlide=0,staticRevealed=false,servicesRevealed=false,faqRevealed=false;
+let tmsShipIdx=0,tmsTab='map',tmsOpenAcc=0,tmsAuto=true;const tmsOrder=['map','routing','events','docs'];
+
+function triggerSwap(el){el.classList.remove('swap-anim');void el.offsetWidth;el.classList.add('swap-anim');}
+
+function renderStaticGrids(){
+  const c=staticRevealed?'reveal in':'reveal';
+  document.getElementById('gwRow').innerHTML=GATEWAYS.map((g,i)=>'<div class="gw-item '+c+'" style="--d:'+(i*75)+'ms"><span class="gw-dot"></span><div><strong>'+(currentLang==='ar'?g[1]:g[0])+'</strong><small>'+(currentLang==='ar'?g[3]:g[2])+'</small></div></div>').join('');
+  document.getElementById('kpiGrid').innerHTML=KPIS.map((k,i)=>'<div class="kpi-card '+c+'" style="--d:'+(i*100)+'ms"><span class="kpi-val">'+k[0]+'</span><strong>'+(currentLang==='ar'?k[2]:k[1])+'</strong><p>'+(currentLang==='ar'?k[4]:k[3])+'</p></div>').join('');
+  document.getElementById('painGrid').innerHTML=PAINS.map((p,i)=>'<div class="pain-card '+c+'" style="--d:'+(i*100)+'ms"><div class="pain-top"><span class="tag-prob">'+(currentLang==='ar'?p[1]:p[0])+'</span><div><h3>'+(currentLang==='ar'?p[3]:p[2])+'</h3><p>'+(currentLang==='ar'?p[5]:p[4])+'</p></div></div><div class="pain-bot"><span class="tag-sol">'+(currentLang==='ar'?p[7]:p[6])+'</span><div><strong>'+(currentLang==='ar'?p[9]:p[8])+'</strong><p>'+(currentLang==='ar'?p[11]:p[10])+'</p></div></div></div>').join('');
+  if(!staticRevealed){observeReveals(document.getElementById('gwRow'));observeReveals(document.getElementById('kpiGrid'));observeReveals(document.getElementById('painGrid'));}
+}
+
+function renderHeroSlide(anim=true){
+  const s=HERO_SLIDES[activeSlide],k=document.getElementById('heroKicker'),t=document.getElementById('heroTitle'),d=document.getElementById('heroDesc');
+  k.textContent=currentLang==='ar'?s.kAr:s.kEn;t.innerHTML=currentLang==='ar'?s.tAr:s.tEn;d.textContent=currentLang==='ar'?s.dAr:s.dEn;
+  document.getElementById('heroBg').style.backgroundImage='url("'+s.bg+'")';if(anim)[k,t,d].forEach(triggerSwap);
+}
+
+function renderServices(anim=false){
+  const g=document.getElementById('serviceGrid');
+  g.innerHTML=SERVICES.map((s,i)=>'<button type="button" class="srv-card '+(servicesRevealed?'reveal in':'reveal')+(s.id===activeServiceId?' active':'')+'" style="--d:'+(i*65)+'ms" data-srv="'+s.id+'"><div class="srv-icon"><svg viewBox="0 0 24 24">'+s.icon+'</svg></div><h3>'+(currentLang==='ar'?s.ar:s.en)+'</h3><small>'+s.sub+'</small></button>').join('');
+  g.querySelectorAll('.srv-card').forEach(el=>el.onclick=()=>{activeServiceId=el.dataset.srv;servicesRevealed=true;renderServices(true);});
+  if(!servicesRevealed)observeReveals(g);
+  const s=SERVICES.find(x=>x.id===activeServiceId)||SERVICES[0];
+  document.getElementById('sdKicker').textContent=(currentLang==='ar'?s.ar:s.en).toUpperCase();
+  document.getElementById('sdTitle').textContent=(currentLang==='ar'?s.ar:s.en)+' ('+s.sub+')';
+  document.getElementById('sdDesc').textContent=currentLang==='ar'?s.descAr:s.descEn;
+  document.getElementById('sdTags').innerHTML=(currentLang==='ar'?s.tagsAr:s.tagsEn).map(t=>'<span class="srv-tag">'+t+'</span>').join('');
+  document.getElementById('sdIdeal').textContent=currentLang==='ar'?s.idealAr:s.idealEn;
+  document.getElementById('sdDocs').textContent=currentLang==='ar'?s.docsAr:s.docsEn;
+  document.getElementById('sdQuoteBtn').onclick=()=>{document.getElementById('quoteService').value=s.id;};
+  if(anim)triggerSwap(document.getElementById('srvDetailBox'));
+}
+
+function updateCalc(){
+  const L=Math.max(0,+document.getElementById('cL').value||0),W=Math.max(0,+document.getElementById('cW').value||0),H=Math.max(0,+document.getElementById('cH').value||0),Wt=Math.max(0,+document.getElementById('cWt').value||0),Qty=Math.max(1,+document.getElementById('cQty').value||1);
+  const cbm=(L*W*H*Qty)/1e6,actual=Wt*Qty,air=Math.ceil(Math.max(actual,(L*W*H*Qty)/6000));
+  let fitEn='Sea LCL',fitAr='تجميع LCL';
+  if(cbm>68){const n=Math.ceil(cbm/65);fitEn=n+' × 40HC';fitAr=n+' × 40HC';}else if(cbm>58){fitEn='1 × 40HC';fitAr='حاوية 40HC';}else if(cbm>28){fitEn='1 × 40ft';fitAr='حاوية 40ft';}else if(cbm>14){fitEn='1 × 20ft';fitAr='حاوية 20ft';}
+  document.getElementById('resCbm').textContent=cbm.toFixed(2)+' CBM';document.getElementById('resAir').textContent=air.toLocaleString()+' kg';document.getElementById('resFit').textContent=currentLang==='ar'?fitAr:fitEn;
+  return{cbm:cbm.toFixed(2),actual:Math.round(actual),fit:currentLang==='ar'?fitAr:fitEn};
+}
+['cL','cW','cH','cWt','cQty'].forEach(id=>document.getElementById(id).addEventListener('input',updateCalc));
+document.getElementById('applyCalcBtn').onclick=()=>{const r=updateCalc();document.getElementById('quoteVolume').value=r.cbm+' CBM · '+r.actual+' kg ('+r.fit+')';location.href='#quote';};
+
+function renderIncoterm(anim=false){
+  const d=INCOTERMS[activeInco],box=document.getElementById('incoBox');
+  box.innerHTML='<h4>'+(currentLang==='ar'?d.tAr:d.tEn)+'</h4><p>'+(currentLang==='ar'?d.dAr:d.dEn)+'</p><div class="inco-split"><div class="inco-role"><small>'+(currentLang==='ar'?'البائع':'SELLER')+'</small><span>'+(currentLang==='ar'?d.sAr:d.sEn)+'</span></div><div class="inco-role"><small>'+(currentLang==='ar'?'المشتري':'BUYER')+'</small><span>'+(currentLang==='ar'?d.bAr:d.bEn)+'</span></div></div>';
+  if(anim)triggerSwap(box);
+}
+document.querySelectorAll('.inco-btn').forEach(b=>b.onclick=()=>{document.querySelectorAll('.inco-btn').forEach(x=>x.classList.remove('active'));b.classList.add('active');activeInco=b.dataset.inco;renderIncoterm(true);});
+
+function renderTmsScreen(){
+  const s=TMS_SHIPMENTS[tmsShipIdx];
+  document.getElementById('tmsCode').textContent=s.mode+' · '+s.id;document.getElementById('tmsRouteTag').textContent=s.tag;
+  document.getElementById('tmsStatusTxt').textContent=currentLang==='ar'?s.stAr:s.stEn;
+  document.querySelectorAll('.tms-tab').forEach(t=>t.classList.toggle('active',t.dataset.tab===tmsTab));
+  const m=document.getElementById('tmsMainCard');
+  if(tmsTab==='map'){
+    m.innerHTML='<div class="tms-map-box"><svg viewBox="0 0 420 205" fill="none"><rect width="420" height="205" fill="#d9e8f5"/><path d="M20,16 L185,10 L210,44 L175,66 L130,63 L95,85 L52,82 L32,60 Z" fill="#f3f6f9" stroke="#bfd1e2"/><path d="M48,24 L66,21 L68,44 L46,46 Z" fill="#f3f6f9" stroke="#bfd1e2"/><path d="M25,102 L185,106 L202,158 L170,200 L20,200 Z" fill="#f3f6f9" stroke="#bfd1e2"/><path d="M195,88 L245,78 L310,58 L410,43 L415,150 L345,158 L285,130 L252,156 L212,154 L195,110 Z" fill="#f3f6f9" stroke="#bfd1e2"/><path d="M88,46 Q125,84 182,106" stroke="#ff7900" stroke-width="2.4" stroke-dasharray="5 4"/><path d="M182,106 Q212,128 262,126 T355,102" stroke="#0785f8" stroke-width="2.4" stroke-dasharray="5 4"/><circle cx="88" cy="46" r="8" fill="#0785f8"/><text x="88" y="49" text-anchor="middle" fill="#fff" font-size="9" font-weight="800">1</text><circle cx="182" cy="106" r="9" fill="#ff7900"/><text x="182" y="109" text-anchor="middle" fill="#fff" font-size="9" font-weight="800">2</text><circle cx="262" cy="126" r="8" fill="#0785f8"/><text x="262" y="129" text-anchor="middle" fill="#fff" font-size="9" font-weight="800">3</text><circle cx="355" cy="102" r="8" fill="#16d38a"/><text x="355" y="105" text-anchor="middle" fill="#fff" font-size="9" font-weight="800">4</text></svg><div class="tms-map-top">● '+(currentLang==='ar'?'خريطة المتابعة العالمية':'Bridging Distance · Overview')+'</div><div class="tms-map-cap"><span><b>'+s.id+'</b> · '+s.tag+'</span><span style="color:#18cfff">'+(currentLang==='ar'?s.etaAr:s.etaEn)+'</span></div></div>';
+  }else if(tmsTab==='routing'){
+    m.innerHTML='<div class="info-grid"><div class="info-cell"><small>'+(currentLang==='ar'?'العميل':'CLIENT')+'</small><strong>'+s.cli+'</strong></div><div class="info-cell"><small>'+(currentLang==='ar'?'الشروط':'INCOTERMS')+'</small><strong>'+s.inc+'</strong></div><div class="info-cell"><small>'+(currentLang==='ar'?'البضاعة':'CARGO')+'</small><strong>'+(currentLang==='ar'?s.cAr:s.cEn)+'</strong></div><div class="info-cell"><small>'+(currentLang==='ar'?'الوصول':'ETA')+'</small><strong style="color:#0566c7">'+(currentLang==='ar'?s.etaAr:s.etaEn)+'</strong></div></div><div style="background:#f4f8fd;border:1px solid #dbe7f3;border-radius:8px;padding:8px;font-size:11px;color:#2b4764"><b>'+(currentLang==='ar'?'الحالة: ':'Status: ')+'</b>'+(currentLang==='ar'?s.stAr:s.stEn)+'</div>';
+  }else if(tmsTab==='events'){
+    const evs=currentLang==='ar'?s.evAr:s.evEn;
+    m.innerHTML='<strong style="display:block;margin-bottom:6px;font-size:11px;color:#0566c7">'+(currentLang==='ar'?'سجل العمليات':'EVENTS LOG')+'</strong>'+evs.map(e=>'<div class="ev-row"><span><i class="ev-dot '+(e[2]===2?'wait':'')+'"></i>'+e[1]+'</span><small style="color:#6d8297;font-weight:700">'+e[0]+'</small></div>').join('');
+  }else{
+    const docs=currentLang==='ar'?[['رقم الـ ACID','معتمد ✓'],['مستندات CargoX','تم التحقق ✓'],['تنبيه 48 ساعة قبل الوصول','مُفعّل ✓'],['غرامات الأرضيات','0 USD']]:[['19-Digit ACID','Verified ✓'],['CargoX Upload','Confirmed ✓'],['48h Arrival Alert','Active ✓'],['Demurrage Risk','0 USD']];
+    m.innerHTML='<strong style="display:block;margin-bottom:6px;font-size:11px;color:#0566c7">'+(currentLang==='ar'?'الجمارك والتنبيهات':'CUSTOMS & ALERTS')+'</strong>'+docs.map(d=>'<div class="doc-row"><span>'+d[0]+'</span><span class="doc-ok">'+d[1]+'</span></div>').join('');
+  }
+  const steps=currentLang==='ar'?s.stepsAr:s.stepsEn;
+  document.getElementById('tmsRail').innerHTML='<h5>'+(currentLang==='ar'?'خط السير':'ROUTING')+'</h5>'+steps.map(st=>'<div class="r-step '+(st[2]===1?'done':(st[2]===2?'now':''))+'"><b>'+st[0]+'</b><small>'+st[1]+'</small></div>').join('');
+  document.getElementById('shipSwitcher').innerHTML=TMS_SHIPMENTS.map((sh,i)=>'<button type="button" class="ship-pill '+(i===tmsShipIdx?'active':'')+'" data-s="'+i+'">'+sh.id+'</button>').join('');
+  document.querySelectorAll('#shipSwitcher .ship-pill').forEach(b=>b.onclick=()=>{tmsShipIdx=+b.dataset.s;renderTmsScreen();});
+}
+function renderTmsAcc(){
+  const l=document.getElementById('accList');
+  l.innerHTML=TMS_FEATURES.map((f,i)=>'<div class="acc-item '+(i===tmsOpenAcc?'open':'')+'"><button type="button" class="acc-btn" data-idx="'+i+'"><span>'+(currentLang==='ar'?f.ar:f.en)+'</span><span class="acc-chev">▾</span></button><div class="acc-body">'+(currentLang==='ar'?f.dAr:f.dEn)+'</div></div>').join('');
+  l.querySelectorAll('.acc-btn').forEach(b=>b.onclick=()=>{const i=+b.dataset.idx;tmsOpenAcc=i;tmsTab=TMS_FEATURES[i].tab;tmsAuto=false;updateAutoTmsBtn();renderTmsAcc();renderTmsScreen();});
+}
+function updateAutoTmsBtn(){const b=document.getElementById('autoToggle');b.classList.toggle('paused',!tmsAuto);b.textContent=tmsAuto?(currentLang==='ar'?'▶ عرض تلقائي':'▶ Auto Demo ON'):(currentLang==='ar'?'⏸ متوقف':'⏸ Paused');}
+function loadTmsById(id){const k=(id||'').trim().toUpperCase(),idx=TMS_SHIPMENTS.findIndex(x=>x.id===k);if(idx>=0){tmsShipIdx=idx;tmsTab='routing';tmsAuto=false;updateAutoTmsBtn();renderTmsScreen();return TMS_SHIPMENTS[idx];}return null;}
+document.getElementById('autoToggle').onclick=()=>{tmsAuto=!tmsAuto;updateAutoTmsBtn();};
+document.querySelectorAll('.tms-tab').forEach(t=>t.onclick=()=>{tmsTab=t.dataset.tab;tmsAuto=false;updateAutoTmsBtn();renderTmsScreen();});
+document.getElementById('tmsSearchBtn').onclick=()=>{if(!loadTmsById(document.getElementById('tmsSearch').value)){document.getElementById('tmsSearch').value='SLS-2510007';loadTmsById('SLS-2510007');}};
+setInterval(()=>{if(!tmsAuto)return;const nxt=(tmsOrder.indexOf(tmsTab)+1)%tmsOrder.length;tmsTab=tmsOrder[nxt];if(nxt===0)tmsShipIdx=(tmsShipIdx+1)%TMS_SHIPMENTS.length;renderTmsScreen();},3300);
+
+function renderFaq(){
+  const l=document.getElementById('faqList');
+  l.innerHTML=FAQS.map((f,i)=>'<div class="faq-item '+(faqRevealed?'reveal in':'reveal')+(i===0?' open':'')+'" style="--d:'+(i*80)+'ms"><button type="button" class="faq-q"><span>'+(currentLang==='ar'?f.qAr:f.qEn)+'</span><span>+</span></button><div class="faq-a">'+(currentLang==='ar'?f.aAr:f.aEn)+'</div></div>').join('');
+  l.querySelectorAll('.faq-q').forEach(b=>b.onclick=()=>b.parentElement.classList.toggle('open'));
+  if(!faqRevealed)observeReveals(l);
+}
+
+document.querySelectorAll('.mode-btn').forEach(b=>b.onclick=()=>{document.querySelectorAll('.mode-btn').forEach(x=>x.classList.remove('active'));b.classList.add('active');activeSlide=+b.dataset.slide;renderHeroSlide(true);});
+document.querySelectorAll('.q-tab').forEach(t=>t.onclick=()=>{document.querySelectorAll('.q-tab').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.q-pane').forEach(p=>p.classList.remove('active'));t.classList.add('active');document.getElementById('qpane-'+t.dataset.qtab).classList.add('active');});
+document.querySelectorAll('[data-demo]').forEach(b=>b.onclick=()=>{document.getElementById('heroTrackInput').value=b.dataset.demo;document.getElementById('heroTrackBtn').click();});
+document.getElementById('heroTrackBtn').onclick=()=>{const v=(document.getElementById('heroTrackInput').value||'SLS-2510007').trim().toUpperCase(),d=loadTmsById(v),r=document.getElementById('heroTrackResult');r.innerHTML=d?'<strong style="color:var(--cyan)">'+v+'</strong> · '+d.tag+'<br><span>'+(currentLang==='ar'?d.etaAr:d.etaEn)+'</span> · <a href="#tracking" style="color:var(--orange);font-weight:800">'+(currentLang==='ar'?'عرض بالشاشة ↓':'View in System ↓')+'</a>':(currentLang==='ar'?'جرّب <b>SLS-2510007</b>':'Try <b>SLS-2510007</b>');r.classList.add('show');};
+document.getElementById('miniQuoteGo').onclick=()=>{document.getElementById('quoteService').value=document.getElementById('miniService').value;document.getElementById('quoteOrigin').value=document.getElementById('miniOrigin').value;document.getElementById('quoteDest').value=document.getElementById('miniDest').value;location.href='#quote';};
+
+function buildArc(a,b,bend,n){const pts=[],mx=(a[0]+b[0])/2+bend,my=(a[1]+b[1])/2+bend*.4;for(let i=0;i<=n;i++){const t=i/n;pts.push([(1-t)*(1-t)*a[0]+2*(1-t)*t*mx+t*t*b[0],(1-t)*(1-t)*a[1]+2*(1-t)*t*my+t*t*b[1]]);}return pts;}
+const PORTS=[
+  {id:'alex',en:'Alexandria, EG',ar:'الإسكندرية، مصر',t:'sea',c:[31.2,29.9]},{id:'cai',en:'Cairo Airport (CAI)',ar:'مطار القاهرة (CAI)',t:'air',c:[30.1,31.4]},
+  {id:'dxb',en:'Jebel Ali, UAE',ar:'جبل علي، الإمارات',t:'sea',c:[25.0,55.1]},{id:'bom',en:'Mumbai, India',ar:'مومباي، الهند',t:'sea',c:[18.9,72.8]},
+  {id:'sin',en:'Singapore Hub',ar:'سنغافورة',t:'sea',c:[1.3,103.8]},{id:'sha',en:'Shanghai, China',ar:'شنغهاي، الصين',t:'sea',c:[31.2,121.5]},
+  {id:'rtm',en:'Rotterdam, NL',ar:'روتردام، هولندا',t:'sea',c:[51.9,4.5]},{id:'ham',en:'Hamburg, DE',ar:'هامبورج، ألمانيا',t:'sea',c:[53.5,10.0]},
+  {id:'nyc',en:'New York, USA',ar:'نيويورك، أمريكا',t:'sea',c:[40.7,-74.0]},{id:'lax',en:'Los Angeles, USA',ar:'لوس أنجلوس، أمريكا',t:'sea',c:[33.7,-118.3]},
+  {id:'ssz',en:'Santos, Brazil',ar:'سانتوس، البرازيل',t:'sea',c:[-24.0,-46.3]},{id:'dur',en:'Durban, S. Africa',ar:'ديربان، أفريقيا',t:'sea',c:[-29.9,31.0]}
+];
+const FLEET=[
+  {id:'gulf',t:'sea',v:'MV Horizon · 40HC',rEn:'Alexandria → Suez → Jebel Ali',rAr:'الإسكندرية ← السويس ← جبل علي',sEn:'18.6 kn',sAr:'18.6 عقدة',cEn:'Machinery',cAr:'معدات',sf:.022,off:.15,p:[[31.2,29.9],[31.5,31.8],[31.2,32.3],[29.8,32.5],[26.2,35],[15.5,41.8],[12.6,43.3],[12.5,46.5],[21.5,59.8],[26.5,56.4],[25,55.1]]},
+  {id:'asia',t:'sea',v:'MV Nile Dragon',rEn:'Jebel Ali → Mumbai → Singapore → Shanghai',rAr:'جبل علي ← مومباي ← سنغافورة ← شنغهاي',sEn:'20.4 kn',sAr:'20.4 عقدة',cEn:'Electronics',cAr:'إلكترونيات',sf:.015,off:.42,p:[[25,55.1],[26.5,56.4],[24.5,58.2],[18.9,72.8],[10,75.5],[5.6,80.5],[6,94],[3.5,99.8],[1.3,103.8],[14,113],[22.3,114.2],[31.2,121.5]]},
+  {id:'eu',t:'sea',v:'CMA Med Star',rEn:'Alexandria → Gibraltar → Rotterdam → Hamburg',rAr:'الإسكندرية ← جبل طارق ← روتردام ← هامبورج',sEn:'19.1 kn',sAr:'19.1 عقدة',cEn:'Chemicals',cAr:'كيماويات',sf:.017,off:.68,p:[[31.2,29.9],[35.5,18],[36.8,12.2],[36.2,-2.5],[36,-5.6],[37,-9.8],[45,-7.5],[50.3,-1.5],[51.9,4.5],[54,7.8],[53.5,10]]},
+  {id:'us',t:'sea',v:'MSC Atlantic · OOG',rEn:'Rotterdam → North Atlantic → New York',rAr:'روتردام ← الأطلسي ← نيويورك',sEn:'21.0 kn',sAr:'21.0 عقدة',cEn:'Project Cargo',cAr:'مشروعات',sf:.016,off:.25,p:[[51.9,4.5],[50.1,-3.5],[49,-15],[46.5,-35],[43,-55],[40.7,-74]]},
+  {id:'pan',t:'sea',v:'MV Pacific Gate',rEn:'New York → Panama → Los Angeles',rAr:'نيويورك ← بنما ← لوس أنجلوس',sEn:'19.8 kn',sAr:'19.8 عقدة',cEn:'Americas',cAr:'الأمريكتين',sf:.015,off:.55,p:[[40.7,-74],[23.5,-74],[14,-77.5],[9.3,-79.9],[6.5,-80.5],[11,-91],[22,-111.5],[33.7,-118.3]]},
+  {id:'lat',t:'sea',v:'MV Mercosur',rEn:'Gibraltar → South Atlantic → Santos',rAr:'جبل طارق ← سانتوس (البرازيل)',sEn:'18.9 kn',sAr:'18.9 عقدة',cEn:'Reefers',cAr:'مبرد',sf:.014,off:.8,p:[[36,-5.6],[28,-16.5],[15,-24],[0,-32],[-12,-36.5],[-24,-46.3]]},
+  {id:'afr',t:'sea',v:'MV Cape Star',rEn:'Jebel Ali → East Africa → Durban',rAr:'جبل علي ← شرق أفريقيا ← ديربان',sEn:'19.3 kn',sAr:'19.3 عقدة',cEn:'Africa Hub',cAr:'أفريقيا',sf:.016,off:.35,p:[[25,55.1],[21.5,59.8],[12.5,52],[-4,39.7],[-12,42.5],[-25,35.5],[-29.9,31]]},
+  {id:'air',t:'air',v:'Flight MS-402 / KL',rEn:'Cairo (CAI) ↔ Dubai & Amsterdam',rAr:'القاهرة ↔ دبي وأمستردام',sEn:'850 km/h',sAr:'850 كم/س',cEn:'Air Express',cAr:'جوي سريع',sf:.045,off:.15,p:buildArc([25.2,55.3],[30.1,31.4],2.5,14).concat(buildArc([30.1,31.4],[52.3,4.8],4,18))}
+];
+let gMap=null,pMarks={},fRun=[],selRoute='gulf',following=false,mFilter='all';
+window.setPortInQuote=(n,o)=>{document.getElementById(o?'quoteOrigin':'quoteDest').value=n;location.href='#quote';};
+function refreshMapPopups(){
+  PORTS.forEach(p=>{const m=pMarks[p.id];if(!m)return;const t=currentLang==='ar'?p.ar:p.en,s=t.replace(/'/g,"\\'");m.setPopupContent('<strong>'+t+'</strong><br><span style="color:#9cc2db;font-size:11px">'+(currentLang==='ar'?'متاح الشحن من وإلى الميناء':'All World Ports Active')+'</span><div class="pop-actions"><button type="button" class="pop-btn" onclick="setPortInQuote(\''+s+'\',true)">'+(currentLang==='ar'?'شحن من هنا':'Ship From')+'</button><button type="button" class="pop-btn" onclick="setPortInQuote(\''+s+'\',false)">'+(currentLang==='ar'?'شحن إلى هنا':'Ship To')+'</button></div>');});
+  fRun.forEach(f=>{const c=f.t==='sea'?'#ff7900':'#18cfff';f.m.setPopupContent('<strong>'+f.v+'</strong><br>'+(currentLang==='ar'?f.rAr:f.rEn)+'<br><span style="color:'+c+'">'+(currentLang==='ar'?f.sAr:f.sEn)+'</span>');});
+}
+function renderFleetPanel(){
+  const pan=document.getElementById('fleetPanel'),ban=document.getElementById('anyPortBanner'),vis=fRun.filter(f=>mFilter==='all'||f.t===mFilter);
+  document.getElementById('activeCount').textContent=currentLang==='ar'?vis.length+' نشطة':vis.length+' Live';
+  pan.querySelectorAll('.fleet-card').forEach(e=>e.remove());
+  vis.forEach(f=>{const b=document.createElement('button');b.type='button';b.className='fleet-card'+(f.id===selRoute?' active':'');b.dataset.id=f.id;b.innerHTML='<div class="fc-top"><strong>'+f.v+'</strong><span class="fc-tag '+f.t+'">'+(f.t==='sea'?(currentLang==='ar'?'بحري':'SEA'):(currentLang==='ar'?'جوي':'AIR'))+'</span></div><div class="fc-route">'+(currentLang==='ar'?f.rAr:f.rEn)+'</div><div class="fc-meta"><span>'+(currentLang==='ar'?f.cAr:f.cEn)+'</span><span>'+(currentLang==='ar'?f.sAr:f.sEn)+'</span></div><div class="prog"><span id="prog-'+f.id+'" style="width:'+Math.round(f.pr*100)+'%"></span></div>';b.onclick=()=>selectRoute(f.id,true,false);pan.insertBefore(b,ban);});
+}
+function updateFollowBtn(){const b=document.getElementById('followBtn');b.classList.toggle('following',following);b.textContent=following?(currentLang==='ar'?'📡 جاري التتبع':'📡 Following'):(currentLang==='ar'?'🎯 تتبع السفينة':'🎯 Follow Vessel');}
+function selectRoute(id,fly=true,keep=false){
+  selRoute=id;if(!keep){following=false;updateFollowBtn();}
+  const f=fRun.find(x=>x.id===id);if(!f)return;
+  fRun.forEach(x=>{const s=x.id===id;x.b.setStyle({weight:s?3:1.7,opacity:s?.85:.28});x.tr.setStyle({weight:s?4:2.2,opacity:s?1:.4});});
+  document.querySelectorAll('.fleet-card').forEach(c=>c.classList.toggle('active',c.dataset.id===id));
+  document.getElementById('hudVessel').textContent=f.v+' ('+(currentLang==='ar'?f.sAr:f.sEn)+')';
+  if(fly&&gMap)gMap.flyToBounds(f.b.getBounds(),{padding:[40,40],duration:1});
+}
+(function(){
+  if(!window.L)return;
+  try{
+    gMap=L.map('real-world-map',{scrollWheelZoom:false,minZoom:2,maxZoom:12,worldCopyJump:true}).setView([22,18],2);
+    const sat=L.layerGroup([L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{attribution:'Esri',maxZoom:18}),L.tileLayer('https://services.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}',{maxZoom:18,opacity:.85})]).addTo(gMap);
+    const dark=L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',{subdomains:'abcd',maxZoom:18,attribution:'CARTO'});
+    const atlas=L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',{subdomains:'abcd',maxZoom:18,attribution:'CARTO'});
+    const LY={sat,dark,atlas};let cur='sat';
+    document.querySelectorAll('#layerSwitcher .map-pill').forEach(b=>b.onclick=()=>{document.querySelectorAll('#layerSwitcher .map-pill').forEach(x=>x.classList.remove('active'));b.classList.add('active');gMap.removeLayer(LY[cur]);cur=b.dataset.layer;LY[cur].addTo(gMap);});
+    PORTS.forEach(p=>{pMarks[p.id]=L.marker(p.c,{icon:L.divIcon({className:'',html:'<div class="hub-pin '+p.t+'"></div>',iconSize:[12,12],iconAnchor:[6,6]})}).addTo(gMap).bindPopup('');});
+    const sSvg='<svg viewBox="0 0 24 24" width="22" height="22"><path fill="#ff7900" stroke="#fff" stroke-width="1.3" d="M12 2L6 9v10l6 3 6-3V9l-6-7z"/><rect x="9.5" y="10" width="5" height="6" rx="1" fill="#18cfff"/></svg>';
+    const pSvg='<svg viewBox="0 0 24 24" width="22" height="22"><path fill="#18cfff" stroke="#02101f" stroke-width="1" d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg>';
+    fRun=FLEET.map(it=>{
+      const c=it.t==='sea'?'#ff7900':'#18cfff',b=L.polyline(it.p,{color:c,weight:2,opacity:.5,className:it.t==='sea'?'sea-dash':''}).addTo(gMap),tr=L.polyline([],{color:c,weight:3.5,opacity:.95}).addTo(gMap);
+      const m=L.marker(it.p[0],{zIndexOffset:500,icon:L.divIcon({className:'',html:'<div class="vessel-wrap"><div class="vessel-rot">'+(it.t==='sea'?sSvg:pSvg)+'</div></div>',iconSize:[34,34],iconAnchor:[17,17]})}).addTo(gMap).bindPopup('');
+      const segs=[];let tot=0;for(let i=0;i<it.p.length-1;i++){const a=it.p[i],d=it.p[i+1],dx=(d[1]-a[1])*Math.cos(((a[0]+d[0])/2)*Math.PI/180),dy=d[0]-a[0],l=Math.hypot(dx,dy);segs.push({a,d,l,ang:Math.atan2(dx,dy)*180/Math.PI,st:tot});tot+=l;}
+      return{...it,b,tr,m,segs,tot,pr:it.off,pos:it.p[0]};
+    });
+    refreshMapPopups();renderFleetPanel();selectRoute('gulf',false,false);
+    document.getElementById('followBtn').onclick=()=>{following=!following;updateFollowBtn();if(following){const f=fRun.find(x=>x.id===selRoute);if(f)gMap.flyTo(f.pos,5,{duration:.8});}};
+    document.getElementById('resetViewBtn').onclick=()=>{following=false;updateFollowBtn();gMap.flyTo([22,18],2,{duration:1});};
+    gMap.on('dragstart',()=>{if(following){following=false;updateFollowBtn();}});
+    document.querySelectorAll('#modeFilters .map-pill').forEach(b=>b.onclick=()=>{document.querySelectorAll('#modeFilters .map-pill').forEach(x=>x.classList.remove('active'));b.classList.add('active');mFilter=b.dataset.filter;fRun.forEach(f=>{const sh=mFilter==='all'||f.t===mFilter;[f.b,f.tr,f.m].forEach(l=>{if(sh){if(!gMap.hasLayer(l))l.addTo(gMap);}else if(gMap.hasLayer(l))gMap.removeLayer(l);});});renderFleetPanel();});
+    let last=performance.now();
+    function tick(now){
+      const dt=Math.min(.1,(now-last)/1000);last=now;
+      fRun.forEach(f=>{
+        f.pr=(f.pr+dt*f.sf)%1;const td=f.pr*f.tot,seg=f.segs.find(s=>td<=s.st+s.l)||f.segs[f.segs.length-1],k=seg.l>0?(td-seg.st)/seg.l:0;
+        const lat=seg.a[0]+(seg.d[0]-seg.a[0])*k,lng=seg.a[1]+(seg.d[1]-seg.a[1])*k;f.pos=[lat,lng];f.m.setLatLng(f.pos);
+        const el=f.m.getElement();if(el){const r=el.querySelector('.vessel-rot');if(r)r.style.transform='rotate('+seg.ang.toFixed(1)+'deg)';}
+        const tp=[];for(const s of f.segs){tp.push(s.a);if(s===seg){tp.push(f.pos);break;}}f.tr.setLatLngs(tp);
+        const bar=document.getElementById('prog-'+f.id);if(bar)bar.style.width=Math.round(f.pr*100)+'%';
+        if(f.id===selRoute){document.getElementById('hudCoord').textContent=lat.toFixed(1)+'°, '+lng.toFixed(1)+'° · '+Math.round(f.pr*100)+'%';if(following)gMap.panTo(f.pos,{animate:false});}
+      });
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);setTimeout(()=>gMap.invalidateSize(),350);
+  }catch(e){}
+})();
+
+document.getElementById('lang').onclick=()=>{
+  currentLang=currentLang==='en'?'ar':'en';document.documentElement.lang=currentLang;document.documentElement.dir=currentLang==='ar'?'rtl':'ltr';document.body.dir=document.documentElement.dir;
+  document.querySelectorAll('[data-en]').forEach(el=>{if(el.tagName==='OPTION')el.textContent=el.dataset[currentLang];else el.innerHTML=el.dataset[currentLang];});
+  document.querySelectorAll('[data-ph-en]').forEach(el=>{el.placeholder=currentLang==='ar'?el.dataset.phAr:el.dataset.phEn;});
+  document.getElementById('lang').textContent=currentLang==='ar'?'English':'عربي';
+  renderStaticGrids();renderHeroSlide(false);renderServices(false);updateCalc();renderIncoterm(false);renderFaq();updateAutoTmsBtn();renderTmsAcc();renderTmsScreen();renderFleetPanel();updateFollowBtn();selectRoute(selRoute,false,true);refreshMapPopups();
+};
+
+let revObs=null;
+function observeReveals(root){if(revObs)root.querySelectorAll('.reveal:not(.in)').forEach(el=>revObs.observe(el));}
+function initRevealSystem(){
+  if(!('IntersectionObserver' in window)){document.querySelectorAll('.reveal').forEach(el=>el.classList.add('in'));return;}
+  revObs=new IntersectionObserver((entries,obs)=>{
+    entries.forEach(en=>{
+      if(!en.isIntersecting)return;const el=en.target;el.classList.add('in');
+      if(el.closest('#gwRow,#kpiGrid,#painGrid'))staticRevealed=true;if(el.closest('#serviceGrid'))servicesRevealed=true;if(el.closest('#faqList'))faqRevealed=true;
+      if(el.querySelector('#real-world-map')&&gMap)setTimeout(()=>gMap.invalidateSize(),350);
+      el.querySelectorAll('.count-num').forEach(n=>{if(n.dataset.counted)return;n.dataset.counted='1';const t=+n.dataset.target||0,st=performance.now();const step=now=>{const p=Math.min(1,(now-st)/850),e=1-Math.pow(1-p,3);n.textContent=Math.max(1,Math.round(e*t));if(p<1)requestAnimationFrame(step);else n.textContent=t;};requestAnimationFrame(step);});
+      obs.unobserve(el);
+    });
+  },{threshold:.08,rootMargin:'0px 0px -25px 0px'});
+  observeReveals(document);
+}
+
+window.addEventListener('scroll',()=>{const h=document.documentElement;document.getElementById('scrollBar').style.width=((window.scrollY/Math.max(1,h.scrollHeight-h.clientHeight))*100)+'%';},{passive:true});
+document.getElementById('menu').onclick=()=>document.getElementById('nav').classList.toggle('open');
+document.querySelectorAll('.nav a').forEach(a=>a.onclick=()=>document.getElementById('nav').classList.remove('open'));
+function openPortal(){document.getElementById('nav').classList.remove('open');document.getElementById('portalModal').classList.add('open');}
+function closePortal(){document.getElementById('portalModal').classList.remove('open');}
+document.getElementById('openPortal').onclick=openPortal;document.getElementById('openPortalMobile').onclick=openPortal;
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=closePortal);
+document.getElementById('portalModal').onclick=e=>{if(e.target.id==='portalModal')closePortal();};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closePortal();});
+document.getElementById('portalForm').onsubmit=e=>{e.preventDefault();document.getElementById('portalMsg').textContent=currentLang==='ar'?'بوابة تجريبية — اربطها بنظام الشركة للتفعيل.':'Demo portal — connect backend to enable accounts.';};
+document.getElementById('copyEmail').onclick=()=>{navigator.clipboard?.writeText(SITE_CONFIG.email);document.getElementById('copyEmail').textContent=currentLang==='ar'?'تم النسخ ✓':'Copied ✓';setTimeout(()=>document.getElementById('copyEmail').textContent=currentLang==='ar'?'نسخ':'Copy',1500);};
+
+let subMode='wa';
+document.querySelectorAll('#request button[type="submit"]').forEach(b=>b.addEventListener('click',()=>{subMode=b.dataset.mode||'wa';}));
+document.getElementById('request').onsubmit=e=>{
+  e.preventDefault();const f=new FormData(e.target);
+  const txt=['Smart Logistics Quote','Name: '+(f.get('name')||'-'),'Company: '+(f.get('company')||'-'),'Email: '+(f.get('email')||'-'),'Phone: '+(f.get('phone')||'-'),'Service: '+(f.get('service')||'-'),'Volume: '+(f.get('volume')||'-'),'Origin: '+(f.get('origin')||'-'),'Dest: '+(f.get('destination')||'-'),'Details: '+(f.get('details')||'-')].join('\n');
+  const waUrl='https://wa.me/'+SITE_CONFIG.phoneRaw+'?text='+encodeURIComponent(txt),mailUrl='mailto:'+SITE_CONFIG.email+'?subject=Freight%20Quote&body='+encodeURIComponent(txt),box=document.getElementById('quoteReady');
+  box.innerHTML='<p>'+(currentLang==='ar'?'✓ تم تجهيز ملخص التسعيرة:':'✓ Quote summary ready:')+'</p><div class="quote-ready-btns"><a class="btn sm wa" href="'+waUrl+'" target="_blank" rel="noopener">'+(currentLang==='ar'?'فتح واتساب':'Open WhatsApp')+'</a><a class="btn sm blue" href="'+mailUrl+'">'+(currentLang==='ar'?'فتح الإيميل':'Open Email')+'</a><button type="button" class="copy-btn" id="copyQuoteBtn">'+(currentLang==='ar'?'نسخ':'Copy')+'</button></div>';
+  box.classList.add('show');document.getElementById('copyQuoteBtn').onclick=()=>{navigator.clipboard?.writeText(txt);};
+  if(subMode==='wa')window.open(waUrl,'_blank','noopener');else location.href=mailUrl;
+};
+
+renderStaticGrids();renderHeroSlide(false);renderServices(false);updateCalc();renderIncoterm(false);renderTmsAcc();renderTmsScreen();updateAutoTmsBtn();renderFaq();initRevealSystem();
+</script>
+</body>
+</html>
