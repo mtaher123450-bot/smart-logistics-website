@@ -1,10 +1,9 @@
-
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="SMART LOGISTICS SOLUTIONS — Sea, Air, Land Freight, Nafeza/ACID Customs Clearance & Delivery to All World Ports.">
+<meta name="description" content="SMART LOGISTICS SOLUTIONS — Sea, air, land freight and customs coordination through a global agent network, with routes confirmed per shipment.">
 <title>SMART LOGISTICS SOLUTIONS | Connect • Ship • Deliver Worldwide</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -174,17 +173,111 @@ body[dir=rtl] .leaflet-popup-content{direction:rtl;text-align:right}.leaflet-con
 .wa-float{position:fixed;inset-inline-end:16px;bottom:16px;z-index:1150;background:linear-gradient(135deg,#25d366,#128c7e);color:#fff;padding:10px 15px;border-radius:99px;font-size:12px;font-weight:800;display:inline-flex;align-items:center;gap:7px;box-shadow:0 10px 26px #0008}.wa-float svg{width:17px;height:17px;fill:#fff}
 .modal{position:fixed;inset:0;background:#010913d9;backdrop-filter:blur(6px);z-index:1200;display:none;place-items:center;padding:20px}.modal.open{display:grid}
 .modal-box{width:min(480px,100%);background:#061d34;border:1px solid #1e5b88;border-radius:15px;padding:22px;position:relative}.modal-close{position:absolute;top:12px;inset-inline-end:12px;background:#0b2c4c;border:1px solid #245f8d;color:#fff;width:30px;height:30px;border-radius:50%;cursor:pointer;font-weight:900}
+.about-sec{padding:62px 0;background:linear-gradient(135deg,#f3f8fb,#eaf2f7);color:#142b40;border-top:1px solid #d5e4ed;border-bottom:1px solid #d5e4ed}
+.about-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:32px;align-items:center}
+.about-copy h2{font-size:clamp(26px,3.2vw,40px);line-height:1.2;margin:10px 0;font-weight:900;color:#122b42}
+.about-copy>p{font-size:14px;line-height:1.8;color:#526b7e;max-width:640px;margin:0 0 16px}
+.about-facts{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+.about-fact{background:#fff;border:1px solid #d7e5ee;border-radius:10px;padding:9px 14px;min-width:132px}
+.about-fact strong{display:block;color:#087eae;font-size:19px;line-height:1.25}
+.about-fact small{display:block;color:#667d8e;font-size:10px}
+.svg-defs{position:absolute;width:0;height:0;overflow:hidden}
+.about-stage{position:relative;min-height:320px;border-radius:18px;background:radial-gradient(ellipse at 50% 46%,#155180 0,#0a2b4a 42%,#06172b 78%);display:flex;align-items:flex-end;justify-content:center;overflow:hidden;border:1px solid #27739b;box-shadow:0 20px 50px #08213b2b}
+.about-stage:before,.about-stage:after{content:"";position:absolute;border:1px solid #66dbf32b;border-radius:50%;width:300px;height:300px;top:-105px;left:50%;transform:translateX(-50%)}
+.about-stage:after{width:370px;height:370px;top:-140px;border-color:#ffffff12}
+.about-stage.talking{border-color:#57d3ef;animation:guideSpeakingGlow 1.2s ease-in-out infinite alternate}
+.about-agent{position:relative;z-index:1;width:230px;height:270px;display:grid;place-items:center;filter:drop-shadow(0 10px 22px #0008)}
+.about-agent:before{content:"";position:absolute;width:175px;height:175px;border-radius:50%;background:#20c6ec35;filter:blur(24px);animation:crystalGlow 3.2s ease-in-out infinite}
+.about-agent:after{content:"";position:absolute;width:250px;height:78px;border:1px solid #82ecff57;border-radius:50%;transform:rotate(-22deg);animation:crystalOrbit 12s linear infinite}
+.about-agent svg{position:relative;z-index:1;width:190px;height:242px;overflow:visible;animation:crystalFloat 3.8s ease-in-out infinite}
+.about-agent.talking svg{animation:crystalTalk .65s ease-in-out infinite}
+.crystal-shell{fill:url(#slsCrystalShell);stroke:#c8fbff;stroke-width:2}
+.crystal-face-left{fill:url(#slsCrystalLeft);opacity:.92}
+.crystal-face-right{fill:url(#slsCrystalRight);opacity:.94}
+.crystal-face-bottom{fill:url(#slsCrystalBottom);opacity:.9}
+.crystal-facet{fill:#b9f8ff;opacity:.34}
+.crystal-shade{fill:#031c3d;opacity:.52}
+.crystal-glint{fill:#efffff;opacity:.9}
+.crystal-container{fill:url(#slsCrystalCargo);stroke:#b7f7ff;stroke-width:2}
+.crystal-container-line{fill:none;stroke:#b7f7ff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:.9}
+.crystal-orbit{fill:none;stroke:#9af3ff;stroke-width:1.3;stroke-opacity:.72}
+.about-caption{position:absolute;z-index:2;bottom:15px;inset-inline:15px;background:#031426df;border:1px solid #ffffff2a;border-radius:10px;padding:9px 12px;color:#eaf4fb;text-align:center}
+.about-caption strong{display:block;font-size:11px}.about-caption span{color:#9cb7ca;font-size:9px}
+.about-status-dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:#20d79a;margin-inline-end:5px}
+.guide-launch{position:fixed;inset-inline-end:16px;bottom:70px;z-index:1140;display:flex;align-items:center;gap:9px;background:linear-gradient(120deg,#0b3658,#06203a);color:#fff;border:1px solid #2a719e;border-radius:999px;padding:7px 14px 7px 8px;box-shadow:0 9px 24px #0007;cursor:pointer}
+.guide-launch:hover{border-color:var(--cyan);transform:translateY(-2px)}
+.guide-launch-avatar{width:38px;height:38px;border-radius:50%;background:radial-gradient(circle,#1e7194,#092947);display:grid;place-items:center;overflow:hidden;border:1px solid #6bd8e4;box-shadow:0 0 15px #1bc9e555}
+.guide-launch-avatar svg{width:34px;height:36px;animation:crystalFloat 3.4s ease-in-out infinite}
+.guide-launch-avatar.talking,.guide-avatar.talking{box-shadow:0 0 15px #1bc9e555,0 0 0 2px #43e7ff80}
+.guide-launch-label{text-align:start}.guide-launch-label strong{display:block;font-size:11px}.guide-launch-label small{display:block;font-size:9px;color:#b1ccdc}
+.guide-panel{position:fixed;inset-inline-end:16px;bottom:126px;z-index:1180;width:min(380px,calc(100vw - 28px));background:linear-gradient(155deg,#071d32f5,#0b2d49f5);color:#eaf8ff;border:1px solid #3186a9;border-radius:16px;box-shadow:0 20px 65px #0009;overflow:hidden;display:none;direction:inherit;backdrop-filter:blur(16px)}
+.guide-panel.open{display:block;animation:swapFade .25s var(--ease)}
+.guide-head{display:flex;align-items:center;gap:11px;padding:14px;background:linear-gradient(115deg,#061a2d,#0c3b60);color:#fff;border-bottom:1px solid #2c7394}
+.guide-avatar{width:51px;height:51px;border-radius:14px;background:radial-gradient(circle,#155577,#08223b);border:1px solid #39b8d2;display:grid;place-items:center;flex:none;overflow:hidden}
+.guide-avatar svg{width:43px;height:49px;animation:crystalFloat 3.4s ease-in-out infinite}
+.guide-avatar.talking .crystal-mark,.guide-launch-avatar.talking .crystal-mark{filter:drop-shadow(0 0 7px #43e7ff);animation:crystalTalk .65s ease-in-out infinite}
+.guide-head-copy{flex:1;min-width:0}.guide-head-copy h3{margin:0;font-size:13px;font-weight:900}.guide-head-copy p{margin:1px 0 0;color:#b8d1df;font-size:9px}
+.guide-close{width:29px;height:29px;border:1px solid #ffffff35;border-radius:50%;background:#ffffff12;color:#fff;font-size:16px;cursor:pointer}
+.guide-body{padding:13px}
+.guide-bubble{position:relative;background:#0d2b45;border:1px solid #275778;border-radius:11px;padding:12px;color:#e0f3fb;font-size:12px;line-height:1.8;min-height:78px}
+.guide-bubble:after{content:"";position:absolute;top:-6px;inset-inline-start:20px;width:10px;height:10px;background:#0d2b45;border-top:1px solid #275778;border-inline-start:1px solid #275778;transform:rotate(45deg)}
+.guide-topics{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:11px 0}
+.guide-topic{background:#102f49;border:1px solid #285573;color:#d9f3fb;border-radius:8px;padding:9px 7px;font:inherit;font-size:10px;font-weight:700;cursor:pointer;transition:.18s}
+.guide-topic:hover,.guide-topic[aria-pressed=true]{background:#124a64;border-color:#52d0e7;color:#fff}
+.guide-actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.guide-action{background:linear-gradient(110deg,#0a9ab8,#08729b);color:#fff;border:1px solid #37c7df;border-radius:8px;padding:8px 10px;font:inherit;font-size:10px;font-weight:800;cursor:pointer}
+.guide-stop{background:#102b42;border:1px solid #31546c;color:#c3dce7;border-radius:8px;padding:7px 9px;font:inherit;font-size:10px;font-weight:700;cursor:pointer}
+.guide-status{color:#8fe8f3;font-size:9px;min-height:14px;margin:7px 2px 0}
+.guide-panel[dir=rtl] .guide-bubble:after{transform:rotate(45deg)}
+@keyframes guideSpeakingGlow{from{box-shadow:0 20px 50px #08213b2b,0 0 0 0 #20c6ec35}to{box-shadow:0 20px 50px #08213b2b,0 0 0 5px #20c6ec45}}
+@media(max-width:1050px){.about-grid{grid-template-columns:1fr 1fr;gap:20px}.about-stage{min-height:255px}}
+@media(min-width:721px) and (max-width:1050px){.head{gap:7px}.brand{gap:5px}.brand>span:last-child strong{font-size:10px}.brand>span:last-child small{font-size:7px}.nav{gap:6px;font-size:10px;white-space:nowrap}.head-actions{gap:5px}.head-actions .btn{padding-inline:9px}}
+@media(max-width:720px){.about-grid{grid-template-columns:1fr}.about-stage{min-height:235px;max-width:500px;margin:auto;width:100%}.about-sec{padding:46px 0}.guide-launch{inset-inline-end:12px;bottom:70px;padding:6px 11px 6px 7px}.guide-panel{inset-inline-end:12px;bottom:124px}}
+@keyframes crystalFloat{0%,100%{transform:translateY(2px) rotate(-1deg)}50%{transform:translateY(-9px) rotate(1deg)}}
+@keyframes crystalTalk{0%,100%{transform:translateY(-2px) rotate(-2deg) scale(1.02)}50%{transform:translateY(-8px) rotate(2deg) scale(1.08)}}
+@keyframes crystalGlow{0%,100%{opacity:.55;transform:scale(.92)}50%{opacity:1;transform:scale(1.08)}}
+@keyframes crystalOrbit{to{transform:rotate(338deg)}}
+@keyframes crystalPulse{to{opacity:.3;filter:drop-shadow(0 0 9px #a5f8ff)}}
+@keyframes guideSpeakingGlow{from{box-shadow:0 20px 50px #08213b2b,0 0 0 0 #20c6ec35}to{box-shadow:0 20px 50px #08213b2b,0 0 0 5px #20c6ec45}}
+@media(prefers-reduced-motion:reduce){.about-agent:before,.about-agent:after,.about-agent svg,.about-agent.talking svg,.guide-launch-avatar svg,.guide-launch-avatar.talking .crystal-mark,.guide-avatar svg,.guide-avatar.talking .crystal-mark,.about-stage.talking{animation:none}}
 @media(max-width:1050px){.hero-inner,.srv-detail,.tools-grid,.quote-grid,.map-layout,.tms-grid{grid-template-columns:1fr}.gw-row,.strength-grid,.service-grid{grid-template-columns:repeat(2,1fr)}.pain-grid{grid-template-columns:1fr}.foot-grid{grid-template-columns:1fr 1fr}.fleet-panel{max-height:none;display:grid;grid-template-columns:1fr 1fr}.fleet-head,.any-port-banner{grid-column:1/-1}}
 @media(max-width:720px){.wrap{width:calc(100% - 24px)}.topbar{display:none}.nav{display:none;position:absolute;top:72px;left:0;right:0;background:#03172c;padding:15px 18px;flex-direction:column;align-items:flex-start;border-bottom:1px solid #1b527c}.nav.open{display:flex}.mobile-portal{display:inline-flex;margin-top:6px}.menu{display:inline-flex}.head-actions>.btn{display:none}.gw-row,.strength-grid,.service-grid,.foot-grid,.fields,.q-row,.calc-results,.inco-split,.form-actions,.fleet-panel,.tms-body{grid-template-columns:1fr}.calc-inputs{grid-template-columns:1fr 1fr}.field.full{grid-column:auto}#real-world-map{height:360px}.wa-float span{display:none}.wa-float{padding:11px}}
 </style>
 </head>
 <body>
 <div class="scroll-bar" id="scrollBar"></div>
+<svg class="svg-defs" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="slsCrystalShell" x1="34" y1="31" x2="199" y2="245" gradientUnits="userSpaceOnUse"><stop stop-color="#c9fcff"/><stop offset=".18" stop-color="#24c9ec"/><stop offset=".48" stop-color="#0a477d"/><stop offset=".76" stop-color="#1bbbdc"/><stop offset="1" stop-color="#06193d"/></linearGradient>
+    <linearGradient id="slsCrystalLeft" x1="42" y1="39" x2="121" y2="263" gradientUnits="userSpaceOnUse"><stop stop-color="#8ff6ff" stop-opacity=".76"/><stop offset=".56" stop-color="#0b659a" stop-opacity=".48"/><stop offset="1" stop-color="#061b42" stop-opacity=".9"/></linearGradient>
+    <linearGradient id="slsCrystalRight" x1="119" y1="30" x2="191" y2="214" gradientUnits="userSpaceOnUse"><stop stop-color="#e4ffff" stop-opacity=".78"/><stop offset=".4" stop-color="#23c7e9" stop-opacity=".64"/><stop offset="1" stop-color="#08234f" stop-opacity=".86"/></linearGradient>
+    <linearGradient id="slsCrystalBottom" x1="67" y1="128" x2="173" y2="250" gradientUnits="userSpaceOnUse"><stop stop-color="#1ac4e6" stop-opacity=".72"/><stop offset="1" stop-color="#071b41" stop-opacity=".95"/></linearGradient>
+    <linearGradient id="slsCrystalCargo" x1="72" y1="130" x2="167" y2="194" gradientUnits="userSpaceOnUse"><stop stop-color="#08294a"/><stop offset=".5" stop-color="#0a4165"/><stop offset="1" stop-color="#061b37"/></linearGradient>
+    <symbol id="sls-crystal-mark" viewBox="0 0 240 280">
+      <ellipse cx="120" cy="248" rx="68" ry="12" fill="#24c9ec" opacity=".14"/>
+      <ellipse class="crystal-orbit" cx="120" cy="170" rx="105" ry="27" transform="rotate(-21 120 170)"/>
+      <path class="crystal-shell" d="m120 12 82 48-16 130-66 72-66-72L38 60z"/>
+      <path class="crystal-face-left" d="M120 12 38 60l59 60z"/>
+      <path class="crystal-face-right" d="m120 12 82 48-59 60z"/>
+      <path class="crystal-face-bottom" d="m38 190 59-70h46l59 70-82 72z"/>
+      <path class="crystal-shade" d="m97 120 23 142V120z"/>
+      <path class="crystal-facet" d="m50 64 54-33-18 58-19 18z"/>
+      <path class="crystal-facet" d="m133 37 52 28-23 27-32-18z"/>
+      <path class="crystal-glint" d="m56 62 37-29-15 44-17 20z"/>
+      <path class="crystal-container" d="M74 137h92v53H74z"/>
+      <path class="crystal-container-line" d="M74 148h92M88 141v44m15-44v44m15-44v44m15-44v44m15-44v44M68 195h104l-8 9H76z"/>
+      <path class="crystal-orbit" d="M53 215q67 35 134 0"/>
+      <circle class="crystal-glint" cx="188" cy="104" r="3"/>
+      <circle class="crystal-glint" cx="52" cy="145" r="2"/>
+    </symbol>
+  </defs>
+</svg>
 <div class="topbar"><div class="wrap topbar-in"><div class="top-left"><a href="tel:+201000000000" id="topPhone">+20 100 000 0000</a><a href="mailto:info@smartlogistics-eg.com" id="topEmail">info@smartlogistics-eg.com</a><span class="live-pill"><i></i><span data-en="Ops Desk Active · Sat–Thu 08:00–18:00 EET" data-ar="مكتب العمليات متاح · السبت–الخميس 08:00–18:00">Ops Desk Active · Sat–Thu 08:00–18:00 EET</span></span></div><div><button type="button" class="portal-btn" id="openPortal" data-en="Client Portal" data-ar="بوابة العملاء">Client Portal</button></div></div></div>
 
 <header><div class="wrap head">
   <a class="brand" href="#home"><span class="logo">S↗</span><span><strong>SMART LOGISTICS</strong><small>CONNECT · SHIP · DELIVER</small></span></a>
   <nav class="nav" id="nav">
+    <a href="#about" data-en="About Us" data-ar="من نحن">About Us</a>
     <a href="#strength" data-en="Strength" data-ar="قوة الشركة">Strength</a>
     <a href="#tracking" data-en="Smart System" data-ar="نظام التتبع">Smart System</a>
     <a href="#solutions" data-en="Solutions" data-ar="حلولنا">Solutions</a>
@@ -203,9 +296,9 @@ body[dir=rtl] .leaflet-popup-content{direction:rtl;text-align:right}.leaflet-con
       <div>
         <div class="kicker reveal" style="--d:60ms" id="heroKicker">GLOBAL FREIGHT &amp; CUSTOMS PARTNER</div>
         <h1 class="reveal" style="--d:140ms" id="heroTitle">SHIP SMARTER.<br>CLEAR WITH <em>ZERO DELAYS.</em></h1>
-        <p class="hero-desc reveal" style="--d:220ms" id="heroDesc">Stop losing margin to port demurrage, ACID rejections, and hidden destination fees. We deliver to and from all world ports—from factory pickup to Nafeza release and warehouse door.</p>
+        <p class="hero-desc reveal" style="--d:220ms" id="heroDesc">Avoid port demurrage, ACID rejections, and hidden destination fees. We coordinate shipments through our overseas agent network, with route availability confirmed for each shipment.</p>
         <div class="hero-buttons reveal" style="--d:300ms"><a class="btn" href="#quote" data-en="Request Landed-Cost Quote →" data-ar="اطلب تسعيرة شاملة ←">Request Landed-Cost Quote →</a><a class="btn ghost" href="#tracking" data-en="Smart Tracking System" data-ar="نظام التتبع الذكي">Smart Tracking System</a></div>
-        <div class="hero-trust reveal" style="--d:380ms"><span class="trust-pill"><i></i><span data-en="All World Ports Covered" data-ar="تغطية لكافة موانئ العالم">All World Ports Covered</span></span><span class="trust-pill"><i></i><span data-en="14–21 Free Days" data-ar="14–21 يوم سماح">14–21 Free Days</span></span><span class="trust-pill"><i></i><span data-en="48h Pre-Loading ACID Audit" data-ar="مراجعة ACID قبل الإبحار">48h Pre-Loading ACID Audit</span></span></div>
+        <div class="hero-trust reveal" style="--d:380ms"><span class="trust-pill"><i></i><span data-en="Global Agent Network" data-ar="شبكة وكلاء دولية">Global Agent Network</span></span><span class="trust-pill"><i></i><span data-en="14–21 Free Days" data-ar="14–21 يوم سماح">14–21 Free Days</span></span><span class="trust-pill"><i></i><span data-en="48h Pre-Loading ACID Audit" data-ar="مراجعة ACID قبل الإبحار">48h Pre-Loading ACID Audit</span></span></div>
         <div class="hero-modes reveal" style="--d:460ms"><button type="button" class="mode-btn active" data-slide="0" data-en="01 · Sea Freight" data-ar="01 · الشحن البحري">01 · Sea Freight</button><button type="button" class="mode-btn" data-slide="1" data-en="02 · Air Cargo" data-ar="02 · الشحن الجوي">02 · Air Cargo</button><button type="button" class="mode-btn" data-slide="2" data-en="03 · Land & Customs" data-ar="03 · البري والجمارك">03 · Land & Customs</button></div>
       </div>
       <div class="quick-box reveal reveal-right" style="--d:260ms">
@@ -229,8 +322,25 @@ body[dir=rtl] .leaflet-popup-content{direction:rtl;text-align:right}.leaflet-con
 
   <section class="gateways"><div class="wrap gw-row" id="gwRow" data-stagger="75"></div></section>
 
+  <section class="about-sec" id="about"><div class="wrap about-grid">
+    <div class="about-copy">
+      <div class="kicker" data-en="ABOUT SMART LOGISTICS · EST. 2016" data-ar="عن سمارت لوجيستيكس · منذ 2016">ABOUT SMART LOGISTICS · EST. 2016</div>
+      <h2 data-en="A dependable logistics partner, from origin to destination." data-ar="شريكك اللوجستي الموثوق، من بلد المنشأ حتى وجهة الوصول.">A dependable logistics partner, from origin to destination.</h2>
+      <p data-en="Since 2016, SMART LOGISTICS has coordinated sea, air, land, and customs services for businesses in Egypt. Our team works with overseas agents to coordinate routes, documents, and delivery details—with availability confirmed for every shipment." data-ar="منذ 2016، تنسق سمارت لوجيستيكس خدمات الشحن البحري والجوي والبري والتخليص للشركات في مصر. يعمل فريقنا مع وكلاء بالخارج لتنسيق المسارات والمستندات والتسليم، مع تأكيد التغطية لكل شحنة.">Since 2016, SMART LOGISTICS has coordinated sea, air, land, and customs services for businesses in Egypt. Our team works with overseas agents to coordinate routes, documents, and delivery details—with availability confirmed for every shipment.</p>
+      <div class="about-facts">
+        <div class="about-fact"><strong dir="ltr">2016</strong><small data-en="Established" data-ar="تأسست الشركة">Established</small></div>
+        <div class="about-fact"><strong dir="ltr">≈600</strong><small data-en="Estimated operations per year" data-ar="متوسط تقديري للعمليات سنويًا">Estimated operations per year</small></div>
+      </div>
+      <button type="button" class="btn blue" id="aboutGuideOpen" data-en="Talk to your SLS guide →" data-ar="اتكلم مع مرشد سمارت ←">Talk to your SLS guide →</button>
+    </div>
+    <div class="about-stage" id="aboutStage" aria-label="SMART Logistics crystal guide">
+      <div class="about-agent" aria-hidden="true"><svg class="crystal-mark" viewBox="0 0 240 280" focusable="false"><use href="#sls-crystal-mark"></use></svg></div>
+      <div class="about-caption"><strong><i class="about-status-dot"></i><span data-en="SLS LOGISTICS GUIDE · READY TO HELP" data-ar="مرشد سمارت اللوجستي · جاهز لمساعدتك">SLS LOGISTICS GUIDE · READY TO HELP</span></strong><span data-en="Ask me about shipping, customs, or routes" data-ar="اسألني عن الشحن أو الجمارك أو المسارات">Ask me about shipping, customs, or routes</span></div>
+    </div>
+  </div></section>
+
   <section class="strength-sec" id="strength"><div class="wrap">
-    <div class="sec-head reveal"><div class="kicker" data-en="OPERATIONAL STRENGTH" data-ar="قوة الأداء والتنفيذ">OPERATIONAL STRENGTH</div><h2 data-en="Built on <em>Speed, Compliance</em> & Global Reach" data-ar="قوتنا في <em>السرعة، الالتزام</em> والوصول لكل الموانئ">Built on <em>Speed, Compliance</em> & Global Reach</h2><p data-en="Connecting you to 150+ countries and all major seaports & airports while eliminating port demurrage." data-ar="معايير تشغيلية تربطك بأكثر من 150 دولة وكافة الموانئ العالمية مع منع غرامات الأرضيات.">Connecting you to 150+ countries and all major seaports & airports while eliminating port demurrage.</p></div>
+    <div class="sec-head reveal"><div class="kicker" data-en="OPERATIONAL STRENGTH" data-ar="قوة الأداء والتنفيذ">OPERATIONAL STRENGTH</div><h2 data-en="Built on <em>Speed, Compliance</em> & Global Reach" data-ar="قوتنا في <em>السرعة، الالتزام</em> والوصول العالمي">Built on <em>Speed, Compliance</em> & Global Reach</h2><p data-en="We coordinate freight to most major global ports through overseas agents and confirm the route and service scope before quoting." data-ar="ننسق الشحن إلى معظم الموانئ العالمية عبر وكلاء بالخارج، ونؤكد خط السير ونطاق الخدمة قبل التسعير.">We coordinate freight to most major global ports through overseas agents and confirm the route and service scope before quoting.</p></div>
     <div class="strength-grid" id="kpiGrid" data-stagger="100"></div>
     <div class="cert-strip" data-stagger="70"><span class="cert-badge reveal"><i></i><span data-en="Nafeza & CargoX Ready" data-ar="جاهزية نافذة وCargoX">Nafeza & CargoX Ready</span></span><span class="cert-badge reveal"><i></i><span data-en="Incoterms® 2020" data-ar="استشارات Incoterms® 2020">Incoterms® 2020</span></span><span class="cert-badge reveal"><i></i><span data-en="FCL · LCL · Air · Reefer" data-ar="حاويات · تجميع · جوي · مبرد">FCL · LCL · Air · Reefer</span></span><span class="cert-badge reveal"><i></i><span data-en="Dedicated Ops Coordinator" data-ar="منسق عمليات مخصص">Dedicated Ops Coordinator</span></span></div>
   </div></section>
@@ -249,7 +359,7 @@ body[dir=rtl] .leaflet-popup-content{direction:rtl;text-align:right}.leaflet-con
       <div class="imac-stand"></div><div class="imac-foot"></div>
     </div>
     <div class="reveal reveal-right">
-      <div class="kicker" data-en="LIVE OPERATIONS SYSTEM" data-ar="نظام التشغيل والتتبع الذكي">LIVE OPERATIONS SYSTEM</div>
+      <div class="kicker" data-en="INTERACTIVE TRACKING DEMO · SAMPLE DATA" data-ar="عرض توضيحي للتتبع · بيانات تجريبية">INTERACTIVE TRACKING DEMO · SAMPLE DATA</div>
       <h2 class="sys-title" data-en="Smart Tracking System" data-ar="نظام التتبع الذكي Smart Tracking">Smart Tracking System</h2>
       <svg class="sys-swoosh" viewBox="0 0 380 14" fill="none"><path d="M4 11C115 2 255 1 376 8" stroke="url(#sw2)" stroke-width="5" stroke-linecap="round"/><defs><linearGradient id="sw2" x1="0" y1="0" x2="380" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#18cfff"/><stop offset="1" stop-color="#ff7900"/></linearGradient></defs></svg>
       <p class="sys-sub" data-en="Our integrated transport & freight platform tracks every route, logs every event, and alerts you automatically before port arrival." data-ar="منصة تشغيل متكاملة بتعرضلك خطوط السير لحظياً، بتسجل كل خطوة بالتوقيت، وتبعتلك تنبيهات تلقائية قبل وصول الشحنة.">Our integrated transport & freight platform tracks every route, logs every event, and alerts you automatically before port arrival.</p>
@@ -277,11 +387,11 @@ body[dir=rtl] .leaflet-popup-content{direction:rtl;text-align:right}.leaflet-con
   </div></section>
 
   <section class="world-motion" id="world-map"><div class="wrap">
-    <div class="sec-head reveal"><div class="kicker" data-en="GLOBAL NETWORK · ALL WORLD PORTS" data-ar="الشبكة العالمية · جميع موانئ العالم">GLOBAL NETWORK · ALL WORLD PORTS</div><h2 data-en="We Deliver to <em>Every Port Worldwide.</em>" data-ar="نصل بشحنتك إلى <em>كل موانئ العالم.</em>">We Deliver to <em>Every Port Worldwide.</em></h2><p data-en="Live maritime & air corridors spanning Asia, Europe, Middle East, Africa, and the Americas—connecting your cargo to 150+ countries and every commercial port." data-ar="مسارات بحرية وجوية حقيقية تغطي آسيا وأوروبا والشرق الأوسط وأفريقيا والأمريكتين — نربط شحنتك بأكثر من 150 دولة وكافة موانئ العالم.">Live maritime & air corridors spanning Asia, Europe, Middle East, Africa, and the Americas—connecting your cargo to 150+ countries and every commercial port.</p><div class="world-coverage-strip"><span class="cov-chip"><i></i><span data-en="Asia & Far East" data-ar="آسيا والشرق الأقصى">Asia & Far East</span></span><span class="cov-chip"><i></i><span data-en="Europe & Med" data-ar="أوروبا والمتوسط">Europe & Med</span></span><span class="cov-chip"><i></i><span data-en="Americas (Atlantic & Pacific)" data-ar="الأمريكتين">Americas (Atlantic & Pacific)</span></span><span class="cov-chip"><i></i><span data-en="GCC & All Africa" data-ar="الخليج وأفريقيا">GCC & All Africa</span></span></div></div>
-    <div class="map-toolbar reveal"><div class="pill-group" id="modeFilters"><button type="button" class="map-pill orange active" data-filter="all" data-en="All Global Routes" data-ar="كل المسارات العالمية">All Global Routes</button><button type="button" class="map-pill orange" data-filter="sea" data-en="Sea Freight (Vessels)" data-ar="الشحن البحري (سفن)">Sea Freight (Vessels)</button><button type="button" class="map-pill orange" data-filter="air" data-en="Air Cargo (Flights)" data-ar="الشحن الجوي (طائرات)">Air Cargo (Flights)</button></div><div class="pill-group" id="layerSwitcher"><button type="button" class="map-pill active" data-layer="sat" data-en="🛰️ Satellite Earth" data-ar="🛰️ قمر صناعي حقيقي">🛰️ Satellite Earth</button><button type="button" class="map-pill" data-layer="dark" data-en="🌑 Maritime Radar" data-ar="🌑 رادار ليلي">🌑 Maritime Radar</button><button type="button" class="map-pill" data-layer="atlas" data-en="🗺️ World Atlas" data-ar="🗺️ أطلس العالم">🗺️ World Atlas</button></div></div>
+    <div class="sec-head reveal"><div class="kicker" data-en="GLOBAL AGENT NETWORK · ROUTE CONFIRMED PER SHIPMENT" data-ar="شبكة وكلاء دولية · تأكيد المسار لكل شحنة">GLOBAL AGENT NETWORK · ROUTE CONFIRMED PER SHIPMENT</div><h2 data-en="Global Routes, <em>Coordinated Locally.</em>" data-ar="مسارات عالمية، <em>بتنسيق محلي.</em>">Global Routes, <em>Coordinated Locally.</em></h2><p data-en="Illustrative sea and air corridors across Asia, Europe, the Middle East, Africa, and the Americas. Actual availability, carrier, and local agent are confirmed for each quote." data-ar="مسارات بحرية وجوية توضيحية عبر آسيا وأوروبا والشرق الأوسط وأفريقيا والأمريكتين. يتم تأكيد التغطية والناقل والوكيل المحلي مع كل عرض سعر.">Illustrative sea and air corridors across Asia, Europe, the Middle East, Africa, and the Americas. Actual availability, carrier, and local agent are confirmed for each quote.</p><div class="world-coverage-strip"><span class="cov-chip"><i></i><span data-en="Asia & Far East" data-ar="آسيا والشرق الأقصى">Asia & Far East</span></span><span class="cov-chip"><i></i><span data-en="Europe & Med" data-ar="أوروبا والمتوسط">Europe & Med</span></span><span class="cov-chip"><i></i><span data-en="Americas (Atlantic & Pacific)" data-ar="الأمريكتين">Americas (Atlantic & Pacific)</span></span><span class="cov-chip"><i></i><span data-en="GCC & Africa" data-ar="الخليج وأفريقيا">GCC & Africa</span></span></div></div>
+    <div class="map-toolbar reveal"><div class="pill-group" id="modeFilters"><button type="button" class="map-pill orange active" data-filter="all" data-en="All Sample Routes" data-ar="كل المسارات التوضيحية">All Sample Routes</button><button type="button" class="map-pill orange" data-filter="sea" data-en="Sea Freight (Vessels)" data-ar="الشحن البحري (سفن)">Sea Freight (Vessels)</button><button type="button" class="map-pill orange" data-filter="air" data-en="Air Cargo (Flights)" data-ar="الشحن الجوي (طائرات)">Air Cargo (Flights)</button></div><div class="pill-group" id="layerSwitcher"><button type="button" class="map-pill active" data-layer="sat" data-en="🛰️ Satellite Earth" data-ar="🛰️ قمر صناعي حقيقي">🛰️ Satellite Earth</button><button type="button" class="map-pill" data-layer="dark" data-en="🌑 Maritime Radar" data-ar="🌑 رادار ليلي">🌑 Maritime Radar</button><button type="button" class="map-pill" data-layer="atlas" data-en="🗺️ World Atlas" data-ar="🗺️ أطلس العالم">🗺️ World Atlas</button></div></div>
     <div class="map-layout reveal">
-      <div class="map-shell"><div id="real-world-map"></div><div class="hud-bar"><div class="hud-info"><span class="hud-badge"><i></i> <span data-en="Live Global Feed" data-ar="بث ملاحي عالمي">Live Global Feed</span></span><strong id="hudVessel">MV Horizon · 40ft HC</strong><span id="hudCoord" style="color:var(--muted)">—</span></div><div class="hud-actions"><button type="button" class="hud-btn" id="followBtn">🎯 Follow Vessel</button><button type="button" class="hud-btn" id="resetViewBtn" data-en="🌍 Full World View" data-ar="🌍 عرض العالم">🌍 Full World View</button></div></div></div>
-      <aside class="fleet-panel" id="fleetPanel"><div class="fleet-head"><span data-en="ACTIVE GLOBAL CORRIDORS" data-ar="الخطوط النشطة الآن">ACTIVE GLOBAL CORRIDORS</span><span id="activeCount">8</span></div><div class="any-port-banner" id="anyPortBanner"><p data-en="Don't see your port? We ship FCL, LCL & Air to and from ALL world ports." data-ar="مش شايف ميناءك؟ بنشحن حاويات وتجميع وجوي من وإلى كافة موانئ العالم.">Don't see your port? We ship FCL, LCL & Air to and from ALL world ports.</p><a href="#quote" class="btn sm" style="width:100%" data-en="Request Any World Port →" data-ar="اطلب شحن لأي ميناء بالعالم ←">Request Any World Port →</a></div></aside>
+      <div class="map-shell"><div id="real-world-map"></div><div class="hud-bar"><div class="hud-info"><span class="hud-badge"><i></i> <span data-en="Illustrative Route Demo · Not Live" data-ar="مسارات توضيحية · ليست مباشرة">Illustrative Route Demo · Not Live</span></span><strong id="hudVessel">Sample Route · MV Horizon</strong><span id="hudCoord" style="color:var(--muted)">—</span></div><div class="hud-actions"><button type="button" class="hud-btn" id="followBtn">🎯 Follow Vessel</button><button type="button" class="hud-btn" id="resetViewBtn" data-en="🌍 Full World View" data-ar="🌍 عرض العالم">🌍 Full World View</button></div></div></div>
+      <aside class="fleet-panel" id="fleetPanel"><div class="fleet-head"><span data-en="ILLUSTRATIVE SAMPLE ROUTES" data-ar="مسارات توضيحية تجريبية">ILLUSTRATIVE SAMPLE ROUTES</span><span id="activeCount">8</span></div><div class="any-port-banner" id="anyPortBanner"><p data-en="We coordinate FCL, LCL, and air freight to most global ports through overseas agents. Availability is confirmed for each route." data-ar="ننسق الشحن بالحاويات والتجميع والجوي إلى معظم الموانئ العالمية عبر وكلاء بالخارج، مع تأكيد التغطية لكل مسار.">We coordinate FCL, LCL, and air freight to most global ports through overseas agents. Availability is confirmed for each route.</p><a href="#quote" class="btn sm" style="width:100%" data-en="Request a Route Quote →" data-ar="اطلب تسعير خط السير ←">Request a Route Quote →</a></div></aside>
     </div>
   </div></section>
 
@@ -307,11 +417,34 @@ body[dir=rtl] .leaflet-popup-content{direction:rtl;text-align:right}.leaflet-con
   </div></section>
 </main>
 
-<footer class="footer"><div class="wrap"><div class="foot-grid" data-stagger="80"><div class="foot-col reveal"><a class="brand" href="#home" style="margin-bottom:8px"><span class="logo">S↗</span><span><strong>SMART LOGISTICS</strong><small>LOGISTICS SOLUTIONS</small></span></a><p data-en="Integrated sea, air, land freight and customs brokerage connecting Egypt to all world ports." data-ar="شحن بحري وجوي وبري وتخليص جمركي يربط مصر بكافة موانئ العالم.">Integrated sea, air, land freight and customs brokerage connecting Egypt to all world ports.</p></div><div class="foot-col reveal"><h4 data-en="SERVICES" data-ar="الخدمات">SERVICES</h4><a href="#services" data-en="Sea Freight" data-ar="الشحن البحري">Sea Freight</a><a href="#services" data-en="Air Freight" data-ar="الشحن الجوي">Air Freight</a><a href="#services" data-en="Customs & ACID" data-ar="الجمارك وACID">Customs & ACID</a></div><div class="foot-col reveal"><h4 data-en="TOOLS" data-ar="الأدوات">TOOLS</h4><a href="#tools" data-en="CBM Calculator" data-ar="حاسبة CBM">CBM Calculator</a><a href="#tracking" data-en="Smart Tracking" data-ar="نظام التتبع">Smart Tracking</a><a href="#world-map" data-en="All World Ports" data-ar="موانئ العالم">All World Ports</a></div><div class="foot-col reveal"><h4 data-en="CONTACT" data-ar="تواصل">CONTACT</h4><p id="footEmail">info@smartlogistics-eg.com</p><p id="footPhone">+20 100 000 0000</p></div></div><div class="foot-bottom">© 2026 SMART LOGISTICS SOLUTIONS · CONNECT · SHIP · DELIVER WORLDWIDE</div></div></footer>
+<footer class="footer"><div class="wrap"><div class="foot-grid" data-stagger="80"><div class="foot-col reveal"><a class="brand" href="#home" style="margin-bottom:8px"><span class="logo">S↗</span><span><strong>SMART LOGISTICS</strong><small>LOGISTICS SOLUTIONS</small></span></a><p data-en="Sea, air, and land freight with customs coordination through our overseas agent network." data-ar="شحن بحري وجوي وبري مع تنسيق التخليص عبر شبكة وكلائنا بالخارج.">Sea, air, and land freight with customs coordination through our overseas agent network.</p></div><div class="foot-col reveal"><h4 data-en="SERVICES" data-ar="الخدمات">SERVICES</h4><a href="#services" data-en="Sea Freight" data-ar="الشحن البحري">Sea Freight</a><a href="#services" data-en="Air Freight" data-ar="الشحن الجوي">Air Freight</a><a href="#services" data-en="Customs & ACID" data-ar="الجمارك وACID">Customs & ACID</a></div><div class="foot-col reveal"><h4 data-en="TOOLS" data-ar="الأدوات">TOOLS</h4><a href="#tools" data-en="CBM Calculator" data-ar="حاسبة CBM">CBM Calculator</a><a href="#tracking" data-en="Tracking Demo" data-ar="عرض التتبع التجريبي">Tracking Demo</a><a href="#world-map" data-en="Global Network" data-ar="الشبكة العالمية">Global Network</a></div><div class="foot-col reveal"><h4 data-en="CONTACT" data-ar="تواصل">CONTACT</h4><p id="footEmail">info@smartlogistics-eg.com</p><p id="footPhone">+20 100 000 0000</p></div></div><div class="foot-bottom">© 2026 SMART LOGISTICS SOLUTIONS · CONNECT · SHIP · DELIVER WORLDWIDE</div></div></footer>
 
 <a class="wa-float" id="waFloat" href="https://wa.me/201000000000" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.59 5.95L0 24l6.32-1.66a11.85 11.85 0 0 0 5.74 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42zM12.07 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.75.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 6.99 2.9a9.83 9.83 0 0 1 2.9 6.99c0 5.45-4.44 9.89-9.89 9.89zm5.42-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37s-1.04 1.02-1.04 2.48 1.06 2.88 1.21 3.08c.15.2 2.09 3.19 5.06 4.47.71.31 1.26.49 1.69.63.71.23 1.35.2 1.86.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/></svg><span data-en="WhatsApp Ops Desk" data-ar="واتساب العمليات">WhatsApp Ops Desk</span></a>
 
 <div class="modal" id="portalModal" aria-hidden="true"><div class="modal-box"><button type="button" class="modal-close" data-close="portalModal">✕</button><div class="kicker" data-en="CLIENT ACCESS" data-ar="دخول العملاء">CLIENT ACCESS</div><h3 style="margin:10px 0 8px" data-en="Smart Logistics Client Portal" data-ar="بوابة عملاء سمارت لوجيستيكس">Smart Logistics Client Portal</h3><p style="font-size:13px;color:var(--muted);margin:0 0 12px" data-en="Access invoices, ACID files & milestones." data-ar="للاطلاع على الفواتير وملفات الـ ACID والمراحل.">Access invoices, ACID files & milestones.</p><form id="portalForm"><input class="q-input" type="email" required placeholder="client@company.com" data-ph-en="client@company.com" data-ph-ar="client@company.com"><input class="q-input" type="password" required placeholder="••••••••" data-ph-en="••••••••" data-ph-ar="••••••••"><button class="btn blue" style="width:100%" type="submit" data-en="Sign In →" data-ar="تسجيل الدخول ←">Sign In →</button><p id="portalMsg" style="font-size:12px;color:var(--cyan);margin:9px 0 0"></p></form></div></div>
+
+<button type="button" class="guide-launch" id="guideLaunch" aria-controls="guidePanel" aria-expanded="false">
+  <span class="guide-launch-avatar" aria-hidden="true"><svg class="crystal-mark" viewBox="0 0 240 280" focusable="false"><use href="#sls-crystal-mark"></use></svg></span>
+  <span class="guide-launch-label"><strong data-en="Talk to SLS Guide" data-ar="اتكلم مع مرشد سمارت">Talk to SLS Guide</strong><small data-en="English · العربية" data-ar="العربية · English">English · العربية</small></span>
+</button>
+<section class="guide-panel" id="guidePanel" role="dialog" aria-labelledby="guideTitle" aria-hidden="true">
+  <header class="guide-head">
+    <span class="guide-avatar" id="guideAvatar" aria-hidden="true"><svg class="crystal-mark" viewBox="0 0 240 280" focusable="false"><use href="#sls-crystal-mark"></use></svg></span>
+    <div class="guide-head-copy"><h3 id="guideTitle">Your SLS Logistics Guide</h3><p id="guideSubtitle">A short introduction to our company</p></div>
+    <button type="button" class="guide-close" id="guideClose" aria-label="Close guide">×</button>
+  </header>
+  <div class="guide-body">
+    <div class="guide-bubble" id="guideBubble" aria-live="polite"></div>
+    <div class="guide-topics" id="guideTopics">
+      <button type="button" class="guide-topic" data-topic="services">Our services</button>
+      <button type="button" class="guide-topic" data-topic="network">Our network</button>
+      <button type="button" class="guide-topic" data-topic="customs">Customs &amp; documents</button>
+      <button type="button" class="guide-topic" data-topic="quote">Request a quote</button>
+    </div>
+    <div class="guide-actions"><button type="button" class="guide-action" id="guideSpeak">▶ Play voice</button><button type="button" class="guide-stop" id="guideStop">■ Stop</button><a class="guide-action" id="guideQuoteLink" href="#quote">Get a quote →</a></div>
+    <p class="guide-status" id="guideStatus" aria-live="polite"></p>
+  </div>
+</section>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
@@ -323,20 +456,20 @@ document.getElementById('emailVal').textContent=SITE_CONFIG.email;document.getEl
 document.getElementById('waFloat').href='https://wa.me/'+SITE_CONFIG.phoneRaw;
 
 const GATEWAYS=[['Alexandria & Dekheila','الإسكندرية والدخيلة','Med FCL · LCL','حاويات وتجميع المتوسط'],['Sokhna & Port Said','السخنة وبورسعيد','Asia & Suez Hub','بوابة آسيا والسويس'],['Damietta Port','ميناء دمياط','Reefers & Exports','المبرد والصادرات'],['Cairo Airport (CAI)','مطار القاهرة الجوي','Express Air','الشحن الجوي السريع'],['Safaga & Nuweiba','سفاجا ونويبع','GCC & Saudi Road','بري الخليج والسعودية']];
-const KPIS=[['&lt; <span class="count-num" data-target="2">2</span> <em>Hrs</em>','QUOTE TURNAROUND','سرعة التسعير','Carrier quotes with THC & clearance upfront.','مقارنة سريعة للخطوط بمصاريف الميناء مقدماً.'],['<span class="count-num" data-target="48">48</span> <em>Hrs</em>','PRE-LOADING ACID AUDIT','تدقيق قبل الشحن','Full check of BL, HS codes & CargoX pre-sailing.','مراجعة البوليصة والبنود وCargoX قبل الإبحار.'],['14–<span class="count-num" data-target="21">21</span> <em>Days</em>','FREE-DAY NEGOTIATION','أيام السماح','Extended demurrage & detention free days on FCL.','التفاوض على فترات سماح أطول لتفادي الغرامات.'],['<span class="count-num" data-target="150">150</span>+ <em>Countries</em>','ALL WORLD PORTS','كل موانئ العالم','Coverage across Asia, Europe, Americas, GCC & Africa.','تغطية شاملة لآسيا وأوروبا والأمريكتين والخليج وأفريقيا.']];
+const KPIS=[['&lt; <span class="count-num" data-target="2">2</span> <em>Hrs</em>','QUOTE TURNAROUND','سرعة التسعير','Carrier quotes with THC & clearance upfront.','مقارنة سريعة للخطوط بمصاريف الميناء مقدماً.'],['<span class="count-num" data-target="48">48</span> <em>Hrs</em>','PRE-LOADING ACID AUDIT','تدقيق قبل الشحن','Full check of BL, HS codes & CargoX pre-sailing.','مراجعة البوليصة والبنود وCargoX قبل الإبحار.'],['14–<span class="count-num" data-target="21">21</span> <em>Days</em>','FREE-DAY NEGOTIATION','أيام السماح','Extended demurrage & detention free days on FCL.','التفاوض على فترات سماح أطول لتفادي الغرامات.'],['≈<span class="count-num" data-target="6000">6,000</span> <em>Ops</em>','ESTIMATED OPERATIONS SINCE 2016','عمليات لوجستية تقديرية منذ 2016','Approximate total based on an average of around 600 operations per year; includes inland transport.','تقدير مبني على متوسط نحو 600 عملية سنويًا منذ 2016، ويشمل النقل الداخلي ضمن الإجمالي.']];
 const PAINS=[['PROBLEM 01','مشكلة 01','Port Demurrage & Detention','غرامات الأرضيات واحتجاز الحاويات','Short 7-day free periods turn imports into USD penalties.','أيام السماح القليلة وتأخر الورق بيسببوا غرامات يومية.','OUR FIX','حلنا','Pre-Arrival Filing + 14–21 Free Days','تجهيز مسبق + 14–21 يوم سماح','We negotiate extended free days and file Nafeza early.','نتفاوض على سماح أطول ونجهز نافذة قبل وصول المركب.'],['PROBLEM 02','مشكلة 02','ACID Rejections & HS Disputes','رفض الـ ACID وأخطاء البند','Missing ACID or CargoX errors can freeze cargo at port.','خطأ في CargoX أو شرط رقابي ممكن يوقف شحنتك أسابيع.','OUR FIX','حلنا','48h Pre-Loading Audit','مراجعة قبل قفل الحاوية','We verify BL draft, invoice, ACID & permits upfront.','نراجع البوليصة والفاتورة والـ ACID قبل الشحن بـ 48 ساعة.'],['PROBLEM 03','مشكلة 03','Cheap CIF Hidden Arrival Fees','مصيدة CIF ومصاريف الميناء','Low supplier CIF often hides high destination THC & D/O fees.','عروض CIF الرخيصة بتخفي مصاريف تداول عالية عند الوصول.','OUR FIX','حلنا','FOB Control & Clear Landed Cost','تحكم FOB وتكلفة واضحة','One transparent sheet covering freight, THC & clearance.','عرض شامل للنولون ومصاريف الميناء والتخليص والنقل.'],['PROBLEM 04','مشكلة 04','Fragmented Brokers & Zero Updates','تشتت الوسطاء وغياب المتابعة','Forwarder, broker, and trucker blaming each other stalls lines.','رمي اللوم بين المخلص والنقل بيعطل خط إنتاجك.','OUR FIX','حلنا','One Accountable Team','فريق واحد مسؤول','One coordinator owns pickup to warehouse delivery.','منسق واحد مسؤول بتحديثات يومية حتى باب مخزنك.']];
 const SERVICES=[
-  {id:'Sea Freight',en:'Sea Freight',ar:'الشحن البحري',sub:'FCL · LCL · Reefer',icon:'<path d="M2 20c2 1 4 1 6 0s4-1 6 0 4 1 6 0"/><path d="M4 17l-1-5 9-3 9 3-1 5"/><path d="M12 9V4l5 2-5 2"/>',descEn:'Ocean FCL, weekly LCL, and reefers to/from all world ports with 14–21 free days.',descAr:'شحن بحري FCL وتجميع أسبوعي LCL ومبرد من وإلى كافة موانئ العالم.',tagsEn:['20ft / 40ft / 40HC','All World Ports','14–21 Free Days'],tagsAr:['حاويات 20/40','كل الموانئ','14–21 يوم سماح'],idealEn:'Imports, raw materials & global exports',idealAr:'الواردات والخامات والصادرات العالمية',docsEn:'B/L, Invoice, Packing List, ACID',docsAr:'البوليصة، الفاتورة، العبوة، ACID'},
+  {id:'Sea Freight',en:'Sea Freight',ar:'الشحن البحري',sub:'FCL · LCL · Reefer',icon:'<path d="M2 20c2 1 4 1 6 0s4-1 6 0 4 1 6 0"/><path d="M4 17l-1-5 9-3 9 3-1 5"/><path d="M12 9V4l5 2-5 2"/>',descEn:'Ocean FCL, weekly LCL, and reefer options to available ports through our agent network; confirm each route before booking.',descAr:'شحن بحري FCL وتجميع أسبوعي LCL ومبرد إلى الموانئ المتاحة عبر شبكة وكلاء، مع تأكيد كل مسار قبل الحجز.',tagsEn:['20ft / 40ft / 40HC','Global Agent Network','14–21 Free Days'],tagsAr:['حاويات 20/40','شبكة وكلاء دولية','14–21 يوم سماح'],idealEn:'Imports, raw materials & global exports',idealAr:'الواردات والخامات والصادرات العالمية',docsEn:'B/L, Invoice, Packing List, ACID',docsAr:'البوليصة، الفاتورة، العبوة، ACID'},
   {id:'Air Freight',en:'Air Freight',ar:'الشحن الجوي',sub:'Express · Consolidated',icon:'<path d="M22 16.9L13.5 12V4.5a1.5 1.5 0 0 0-3 0V12L2 16.9V19l8.5-2.5V21l-2.5 1.5V24l4-1 4 1v-1.5L13.5 21v-4.5L22 19z"/>',descEn:'Priority air uplift from global airports to Cairo (CAI) with fast tarmac release.',descAr:'حجز جوي سريع من مطارات العالم لمطار القاهرة مع سرعة الإفراج.',tagsEn:['Priority Uplift','Airport Clearance','Express'],tagsAr:['أولوية حجز','تخليص مطار','سريع'],idealEn:'Urgent cargo, spare parts & pharma',idealAr:'الشحنات العاجلة وقطع الغيار والأدوية',docsEn:'AWB, Invoice, Origin Certificate',docsAr:'بوليصة AWB، فاتورة، شهادة منشأ'},
   {id:'Land Freight',en:'Land Freight',ar:'الشحن البري',sub:'FTL · LTL · GCC',icon:'<rect x="1" y="4" width="15" height="12" rx="1"/><path d="M16 8h4l3 4v4h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/>',descEn:'Port container haulage and cross-border trucking across Egypt, KSA & GCC.',descAr:'سحب حاويات من الموانئ ونقل بري دولي لمصر والسعودية والخليج.',tagsEn:['Port Haulage','FTL & LTL','GCC Routes'],tagsAr:['سحب حاويات','نقل كامل وجزئي','خطوط الخليج'],idealEn:'Factory deliveries & GCC trade',idealAr:'المصانع والتجارة الإقليمية',docsEn:'Waybill / CMR, Gate Pass',docsAr:'بوليصة بري، إذن تحميل'},
   {id:'Customs Clearance',en:'Customs Clearance',ar:'التخليص الجمركي',sub:'Nafeza · ACID · HS',icon:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/>',descEn:'Nafeza filing, 48h ACID audit, HS review, and GOEIC/NFSA coordination.',descAr:'تخليص نافذة ومراجعة ACID قبل الشحن بـ 48 ساعة وموافقات الرقابة.',tagsEn:['ACID Audit','HS Review','Fast Gate-Out'],tagsAr:['مراجعة ACID','تدقيق البند','إفراج سريع'],idealEn:'Zero-hold port clearance',idealAr:'إفراج سريع بدون غرامات',docsEn:'Nafeza, ACID, Permits',docsAr:'نافذة، ACID، موافقات'},
   {id:'Warehousing',en:'Warehousing',ar:'التخزين و3PL',sub:'Storage · Fulfillment',icon:'<path d="M3 10L12 3l9 7v11H3V10z"/><rect x="8" y="14" width="8" height="7"/>',descEn:'Commercial & bonded storage, palletizing, inventory control & B2B distribution.',descAr:'تخزين آمن وتجهيز باليتات وإدارة مخزون وتوزيع للشركات.',tagsEn:['Inventory','Palletizing','Cross-Dock'],tagsAr:['إدارة مخزون','باليتات','توزيع'],idealEn:'Distributors & stock buffers',idealAr:'الموزعون والمخزون',docsEn:'Warehouse Receipt, Dispatch',docsAr:'إيصال مخزني، أمر صرف'},
   {id:'Door to Door',en:'Door to Door',ar:'من الباب للباب',sub:'Full DDP / DAP',icon:'<path d="M3 12h18"/><path d="M16 6l6 6-6 6"/><rect x="2" y="5" width="6" height="14" rx="1"/>',descEn:'Single-invoice turnkey execution from any global factory to your warehouse.',descAr:'تنفيذ متكامل بفاتورة واحدة من مصنع المورد لأي دولة حتى مخزنك.',tagsEn:['Single Invoice','DDP / DAP','Turnkey'],tagsAr:['فاتورة واحدة','DDP/DAP','شامل'],idealEn:'Hassle-free importing',idealAr:'استيراد متكامل',docsEn:'Pickup Note, Invoice, D/O',docsAr:'إذن استلام، فاتورة'},
   {id:'Project Cargo',en:'Project Cargo',ar:'شحن المشروعات',sub:'Heavy Lift · OOG',icon:'<path d="M4 21h16"/><path d="M7 21V5h6l5 4v12"/><rect x="9" y="12" width="4" height="5"/>',descEn:'Flat-rack, open-top, breakbulk & low-bed transport for heavy machinery.',descAr:'نقل المعدات الثقيلة والأحجام الخاصة عبر Flat-Rack وOpen-Top.',tagsEn:['OOG & Breakbulk','Route Surveys','Rigging'],tagsAr:['أبعاد خاصة','معاينة مسار','أوناش'],idealEn:'Factories, energy & EPC',idealAr:'المصانع والطاقة',docsEn:'Drawings, Weight Sheet, Permits',docsAr:'رسومات، أوزان، تصاريح'},
-  {id:'International Logistics',en:'International Logistics',ar:'اللوجستيات والتأمين',sub:'Supply Chain · Insurance',icon:'<circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>',descEn:'Multi-origin consolidation & all-risk marine insurance across all global ports.',descAr:'تجميع من عدة دول وتأمين بحري وجوي شامل عبر كافة الموانئ العالمية.',tagsEn:['All-Risk Insurance','Multi-Vendor','Advisory'],tagsAr:['تأمين شامل','تجميع متعدد','استشارات'],idealEn:'Global sourcing teams',idealAr:'المشتريات الدولية',docsEn:'Insurance Policy, Contract',docsAr:'بوليصة تأمين، عقود'}
+  {id:'International Logistics',en:'International Logistics',ar:'اللوجستيات والتأمين',sub:'Supply Chain · Insurance',icon:'<circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>',descEn:'Multi-origin shipment coordination and cargo insurance options, confirmed for each route.',descAr:'تنسيق الشحن من عدة دول وخيارات تأمين على البضائع، حسب توافرها لكل مسار.',tagsEn:['Insurance Options','Multi-Vendor','Advisory'],tagsAr:['خيارات تأمين','تجميع متعدد','استشارات'],idealEn:'Global sourcing teams',idealAr:'المشتريات الدولية',docsEn:'Insurance Policy, Contract',docsAr:'بوليصة تأمين، عقود'}
 ];
 const HERO_SLIDES=[
-  {kEn:'GLOBAL FREIGHT & CUSTOMS PARTNER',kAr:'شريكك العالمي للشحن والجمارك',tEn:'SHIP SMARTER.<br>CLEAR WITH <em>ZERO DELAYS.</em>',tAr:'اشحن بذكاء.<br>وخلّص جماركك <em>بدون تأخير.</em>',dEn:'Stop losing margin to port demurrage, ACID rejections, and hidden destination fees. We deliver to and from all world ports—from factory pickup to Nafeza release and warehouse door.',dAr:'أوقف خسارة أرباحك في غرامات الأرضيات ورفض الـ ACID. نوصل شحنتك من وإلى جميع موانئ العالم، من المصنع بالخارج حتى الإفراج على نافذة ومخزنك.',bg:'https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?auto=format&fit=crop&w=1600&q=75'},
+  {kEn:'GLOBAL FREIGHT & CUSTOMS PARTNER',kAr:'شريكك العالمي للشحن والجمارك',tEn:'SHIP SMARTER.<br>CLEAR WITH <em>ZERO DELAYS.</em>',tAr:'اشحن بذكاء.<br>وخلّص جماركك <em>بدون تأخير.</em>',dEn:'Avoid port demurrage, ACID rejections, and hidden destination fees. We coordinate shipments to most global ports through overseas agents; availability is confirmed per route.',dAr:'تجنب غرامات الأرضيات ورفض الـ ACID ومصاريف الوصول غير المتوقعة. ننسق الشحن إلى معظم الموانئ العالمية عبر وكلاء بالخارج، مع تأكيد التغطية لكل مسار.',bg:'https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?auto=format&fit=crop&w=1600&q=75'},
   {kEn:'PRIORITY AIR CARGO & EXPRESS',kAr:'شحن جوي عاجل وأولوية حجز',tEn:'FLY FASTER.<br>CLEAR <em>WITHOUT DELAYS.</em>',tAr:'انقل أسرع.<br>وخلّص <em>بدون تأخير.</em>',dEn:'Time-definite air corridors connecting Asia, Europe, GCC & Americas directly to Cairo Airport with rapid tarmac customs clearance.',dAr:'ممرات شحن جوي تربط آسيا وأوروبا والخليج والأمريكتين بمطار القاهرة مع إنهاء سريع لإجراءات الإفراج.',bg:'https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1600&q=75'},
   {kEn:'NAFEZA · ACID · INLAND HAULAGE',kAr:'نافذة · ACID · النقل البري',tEn:'PORT TO DOOR.<br>ZERO <em>SURPRISES.</em>',tAr:'من الميناء للباب.<br>بدون <em>مفاجآت.</em>',dEn:'Pre-arrival document audit, HS verification, and dedicated inland container haulage that keeps your production running on schedule.',dAr:'مراجعة مسبقة للمستندات وتدقيق البنود الجمركية ونقل بري للحاويات يضمن استمرار إنتاجك في موعده.',bg:'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1600&q=75'}
 ];
@@ -363,7 +496,7 @@ const TMS_FEATURES=[
   {tab:'map',en:'SYSTEM OBJECTIVE: ZERO SURPRISES',ar:'هدف النظام: بدون مفاجآت',dEn:'Full visibility from overseas factory to warehouse door.',dAr:'رؤية كاملة من المصنع بالخارج حتى باب مخزنك.'}
 ];
 const FAQS=[
-  {qEn:'Do you ship to and from all world ports?',qAr:'هل بتشحنوا من وإلى كل موانئ العالم؟',aEn:'Yes — 150+ countries & all major sea/air ports across Asia, Europe, Americas, GCC & Africa.',aAr:'نعم — نغطي 150+ دولة وكافة الموانئ والمطارات العالمية في آسيا وأوروبا والأمريكتين والخليج وأفريقيا.'},
+  {qEn:'Can you arrange shipments to international ports?',qAr:'هل يمكنكم ترتيب الشحن إلى الموانئ العالمية؟',aEn:'We coordinate shipments to most global ports through overseas agents. Route availability, carrier, and service scope are confirmed before quotation.',aAr:'ننسق الشحن إلى معظم الموانئ العالمية عبر وكلاء بالخارج، ونؤكد توافر خط السير والناقل ونطاق الخدمة قبل التسعير.'},
   {qEn:'When should I issue the ACID number?',qAr:'متى يتم إصدار رقم الـ ACID؟',aEn:'At least 48h before loading, shown on B/L, invoice & CargoX.',aAr:'قبل الشحن بـ 48 ساعة على الأقل مع طباعته على البوليصة ورفعه عبر CargoX.'},
   {qEn:'When is 20ft FCL cheaper than LCL?',qAr:'متى تكون الحاوية 20ft أوفر من LCL؟',aEn:'Usually from 14–15 CBM upwards.',aAr:'غالباً من 14 إلى 15 متر مكعب (CBM) فأكثر.'},
   {qEn:'How do you prevent port demurrage?',qAr:'كيف تمنعون غرامات الأرضيات؟',aEn:'48h pre-loading audit + 14–21 free days + early Nafeza filing.',aAr:'بالمراجعة قبل الشحن و14–21 يوم سماح وبدء إجراءات نافذة مبكراً.'}
@@ -491,12 +624,12 @@ const FLEET=[
 let gMap=null,pMarks={},fRun=[],selRoute='gulf',following=false,mFilter='all';
 window.setPortInQuote=(n,o)=>{document.getElementById(o?'quoteOrigin':'quoteDest').value=n;location.href='#quote';};
 function refreshMapPopups(){
-  PORTS.forEach(p=>{const m=pMarks[p.id];if(!m)return;const t=currentLang==='ar'?p.ar:p.en,s=t.replace(/'/g,"\\'");m.setPopupContent('<strong>'+t+'</strong><br><span style="color:#9cc2db;font-size:11px">'+(currentLang==='ar'?'متاح الشحن من وإلى الميناء':'All World Ports Active')+'</span><div class="pop-actions"><button type="button" class="pop-btn" onclick="setPortInQuote(\''+s+'\',true)">'+(currentLang==='ar'?'شحن من هنا':'Ship From')+'</button><button type="button" class="pop-btn" onclick="setPortInQuote(\''+s+'\',false)">'+(currentLang==='ar'?'شحن إلى هنا':'Ship To')+'</button></div>');});
+  PORTS.forEach(p=>{const m=pMarks[p.id];if(!m)return;const t=currentLang==='ar'?p.ar:p.en,s=t.replace(/'/g,"\\'");m.setPopupContent('<strong>'+t+'</strong><br><span style="color:#9cc2db;font-size:11px">'+(currentLang==='ar'?'التغطية تؤكد حسب خط السير':'Route availability confirmed per shipment')+'</span><div class="pop-actions"><button type="button" class="pop-btn" onclick="setPortInQuote(\''+s+'\',true)">'+(currentLang==='ar'?'شحن من هنا':'Ship From')+'</button><button type="button" class="pop-btn" onclick="setPortInQuote(\''+s+'\',false)">'+(currentLang==='ar'?'شحن إلى هنا':'Ship To')+'</button></div>');});
   fRun.forEach(f=>{const c=f.t==='sea'?'#ff7900':'#18cfff';f.m.setPopupContent('<strong>'+f.v+'</strong><br>'+(currentLang==='ar'?f.rAr:f.rEn)+'<br><span style="color:'+c+'">'+(currentLang==='ar'?f.sAr:f.sEn)+'</span>');});
 }
 function renderFleetPanel(){
   const pan=document.getElementById('fleetPanel'),ban=document.getElementById('anyPortBanner'),vis=fRun.filter(f=>mFilter==='all'||f.t===mFilter);
-  document.getElementById('activeCount').textContent=currentLang==='ar'?vis.length+' نشطة':vis.length+' Live';
+  document.getElementById('activeCount').textContent=currentLang==='ar'?vis.length+' أمثلة':vis.length+' Examples';
   pan.querySelectorAll('.fleet-card').forEach(e=>e.remove());
   vis.forEach(f=>{const b=document.createElement('button');b.type='button';b.className='fleet-card'+(f.id===selRoute?' active':'');b.dataset.id=f.id;b.innerHTML='<div class="fc-top"><strong>'+f.v+'</strong><span class="fc-tag '+f.t+'">'+(f.t==='sea'?(currentLang==='ar'?'بحري':'SEA'):(currentLang==='ar'?'جوي':'AIR'))+'</span></div><div class="fc-route">'+(currentLang==='ar'?f.rAr:f.rEn)+'</div><div class="fc-meta"><span>'+(currentLang==='ar'?f.cAr:f.cEn)+'</span><span>'+(currentLang==='ar'?f.sAr:f.sEn)+'</span></div><div class="prog"><span id="prog-'+f.id+'" style="width:'+Math.round(f.pr*100)+'%"></span></div>';b.onclick=()=>selectRoute(f.id,true,false);pan.insertBefore(b,ban);});
 }
@@ -549,12 +682,131 @@ function selectRoute(id,fly=true,keep=false){
   }catch(e){}
 })();
 
+const GUIDE_COPY={
+  en:{
+    title:'Your SMART LOGISTICS Guide',subtitle:'Here to help with your shipment',
+    greeting:"Hi, I'm your guide from SMART LOGISTICS. Since 2016, we have helped businesses coordinate shipments to and from Egypt. Tell me what you need: shipping, customs, or a quote?",
+    topics:{services:'I need to ship',network:'Where can you ship?',customs:'Customs & paperwork',quote:'Help me get a quote'},
+    responses:{
+      services:"Sure, happy to help. We can coordinate sea, air, or land freight, plus customs, storage, and delivery. Where is your cargo coming from, and where does it need to go?",
+      network:"We work with overseas agents to coordinate routes. Before we confirm anything, we check your origin and destination and include the available route in your quote. Which ports are you considering?",
+      customs:"Let's make the paperwork clearer. We help review shipment documents and Nafeza or ACID requirements based on your cargo. What are you shipping?",
+      quote:"Absolutely. To prepare a useful quote, we'll need the origin, destination, cargo type, weight or size, and preferred shipping method. Use the quote form and our operations team will follow up."
+    },
+    speak:'🔊 Listen to the guide',stop:'■ Stop voice',quoteLink:'Get a quote →',close:'Close guide',
+    unsupported:'Voice playback is unavailable here. You can still read the guide’s replies.',
+    playbackError:'I couldn’t start the voice. Check your device volume and try again.',
+    speaking:'🔊 Your guide is speaking…'
+  },
+  ar:{
+    title:'مرشد سمارت لوجيستيكس',subtitle:'موجود لمساعدتك في شحنتك',
+    greeting:'أهلاً بيك! أنا مرشدك من سمارت لوجيستيكس. من 2016 بنساعد الشركات تنسّق شحناتها من مصر وإليها. قولي محتاج تعرف عن الشحن، ولا التخليص، ولا عرض السعر؟',
+    topics:{services:'عايز أشحن بضاعة',network:'بتوصلوا لفين؟',customs:'الجمارك والأوراق',quote:'ساعدني أطلب سعر'},
+    responses:{
+      services:'أكيد، خليني أساعدك. بننسّق الشحن البحري أو الجوي أو البري، ومعاه التخليص والتخزين والتوصيل. شحنتك جاية منين ورايحة على فين؟',
+      network:'بنشتغل مع وكلاء بالخارج علشان ننسّق خطوط السير. قبل ما أأكدلك أي تغطية، بنراجع ميناء الشحن والوصول ونوضحلك المتاح في عرض السعر. أنهي موانئ في بالك؟',
+      customs:'خليني أوضحلك الورق المطلوب. بنساعدك تراجع مستندات الشحنة ومتطلبات نافذة وACID حسب نوع البضاعة. إيه نوع البضاعة اللي هتشحنها؟',
+      quote:'حاضر، نجهزلك عرض مناسب. هنحتاج بلد وميناء الشحن والوصول، نوع البضاعة، وزنها أو حجمها، وطريقة الشحن لو عارفها. كمّل البيانات في النموذج وفريق العمليات هيتابع طلبك.'
+    },
+    speak:'🔊 اسمع المرشد',stop:'■ أوقف الصوت',quoteLink:'اطلب عرض سعر ←',close:'إغلاق المرشد',
+    unsupported:'الصوت مش متاح في المتصفح ده، بس تقدر تقرأ ردود المرشد.',
+    playbackError:'مش قادر أشغّل الصوت. اتأكد من صوت الجهاز وجرب تاني.',
+    speaking:'🔊 مرشد سمارت بيتكلم دلوقتي…'
+  }
+};
+let guideTopic='';
+function guideCurrentText(){const copy=GUIDE_COPY[currentLang];return guideTopic?copy.responses[guideTopic]:copy.greeting;}
+function renderGuide(){
+  const copy=GUIDE_COPY[currentLang],panel=document.getElementById('guidePanel');
+  panel.dir=currentLang==='ar'?'rtl':'ltr';
+  document.getElementById('guideTitle').textContent=copy.title;
+  document.getElementById('guideSubtitle').textContent=copy.subtitle;
+  document.getElementById('guideBubble').textContent=guideCurrentText();
+  document.querySelectorAll('.guide-topic').forEach(button=>{
+    const topic=button.dataset.topic;
+    button.textContent=copy.topics[topic];
+    button.setAttribute('aria-pressed',String(topic===guideTopic));
+  });
+  document.getElementById('guideSpeak').textContent=copy.speak;
+  document.getElementById('guideStop').textContent=copy.stop;
+  document.getElementById('guideQuoteLink').textContent=copy.quoteLink;
+  document.getElementById('guideClose').setAttribute('aria-label',copy.close);
+}
+function setGuideTalking(talking){
+  ['guideAvatar','guideLaunch'].forEach(id=>{
+    const el=document.getElementById(id);
+    el.classList.toggle('talking',talking);
+  });
+  document.getElementById('aboutStage').classList.toggle('talking',talking);
+}
+function stopGuideVoice(){
+  if('speechSynthesis' in window)window.speechSynthesis.cancel();
+  setGuideTalking(false);
+}
+function speakGuide(){
+  const copy=GUIDE_COPY[currentLang],status=document.getElementById('guideStatus');
+  stopGuideVoice();
+  if(!('speechSynthesis' in window)||typeof SpeechSynthesisUtterance==='undefined'){
+    status.textContent=copy.unsupported;return;
+  }
+  status.textContent=copy.speaking;
+  const utterance=new SpeechSynthesisUtterance(guideCurrentText());
+  const targetLang=currentLang==='ar'?'ar-EG':'en-US';
+  const voices=window.speechSynthesis.getVoices();
+  utterance.voice=voices.find(voice=>voice.lang.toLowerCase()===targetLang.toLowerCase())||voices.find(voice=>voice.lang.toLowerCase().startsWith(currentLang))||null;
+  utterance.lang=targetLang;utterance.rate=.92;utterance.pitch=1.04;utterance.volume=1;
+  utterance.onstart=()=>{setGuideTalking(true);status.textContent=copy.speaking;};
+  utterance.onend=()=>{setGuideTalking(false);status.textContent='';};
+  utterance.onerror=event=>{
+    setGuideTalking(false);
+    status.textContent=event.error==='canceled'||event.error==='interrupted'?'':copy.playbackError;
+  };
+  setGuideTalking(true);
+  try{window.speechSynthesis.resume();window.speechSynthesis.speak(utterance);}
+  catch(error){setGuideTalking(false);status.textContent=copy.playbackError;}
+}
+function openGuide(){
+  guideTopic='';renderGuide();
+  const panel=document.getElementById('guidePanel');
+  panel.classList.add('open');panel.setAttribute('aria-hidden','false');
+  document.getElementById('guideLaunch').setAttribute('aria-expanded','true');
+  document.getElementById('guideStatus').textContent='';
+  speakGuide();
+}
+function closeGuide(returnFocus){
+  stopGuideVoice();
+  const panel=document.getElementById('guidePanel');
+  panel.classList.remove('open');panel.setAttribute('aria-hidden','true');
+  document.getElementById('guideLaunch').setAttribute('aria-expanded','false');
+  if(returnFocus)document.getElementById('guideLaunch').focus();
+}
+document.getElementById('guideLaunch').addEventListener('click',()=>{
+  if(document.getElementById('guidePanel').classList.contains('open'))closeGuide(false);
+  else openGuide();
+});
+document.querySelector('.nav a[href="#about"]').addEventListener('click',openGuide);
+document.getElementById('aboutGuideOpen').addEventListener('click',openGuide);
+document.getElementById('guideClose').addEventListener('click',()=>closeGuide(true));
+document.getElementById('guideSpeak').addEventListener('click',speakGuide);
+document.getElementById('guideStop').addEventListener('click',()=>{stopGuideVoice();document.getElementById('guideStatus').textContent='';});
+document.getElementById('guideQuoteLink').addEventListener('click',()=>closeGuide(false));
+document.querySelectorAll('.guide-topic').forEach(button=>button.addEventListener('click',()=>{
+  guideTopic=button.dataset.topic;renderGuide();document.getElementById('guideStatus').textContent='';speakGuide();
+}));
+document.addEventListener('keydown',event=>{
+  if(event.key==='Escape'&&document.getElementById('guidePanel').classList.contains('open'))closeGuide(true);
+});
+renderGuide();
+
 document.getElementById('lang').onclick=()=>{
   currentLang=currentLang==='en'?'ar':'en';document.documentElement.lang=currentLang;document.documentElement.dir=currentLang==='ar'?'rtl':'ltr';document.body.dir=document.documentElement.dir;
   document.querySelectorAll('[data-en]').forEach(el=>{if(el.tagName==='OPTION')el.textContent=el.dataset[currentLang];else el.innerHTML=el.dataset[currentLang];});
   document.querySelectorAll('[data-ph-en]').forEach(el=>{el.placeholder=currentLang==='ar'?el.dataset.phAr:el.dataset.phEn;});
   document.getElementById('lang').textContent=currentLang==='ar'?'English':'عربي';
   renderStaticGrids();renderHeroSlide(false);renderServices(false);updateCalc();renderIncoterm(false);renderFaq();updateAutoTmsBtn();renderTmsAcc();renderTmsScreen();renderFleetPanel();updateFollowBtn();selectRoute(selRoute,false,true);refreshMapPopups();
+  const guideOpen=document.getElementById('guidePanel').classList.contains('open');
+  stopGuideVoice();renderGuide();
+  if(guideOpen)speakGuide();
 };
 
 let revObs=null;
@@ -566,7 +818,22 @@ function initRevealSystem(){
       if(!en.isIntersecting)return;const el=en.target;el.classList.add('in');
       if(el.closest('#gwRow,#kpiGrid,#painGrid'))staticRevealed=true;if(el.closest('#serviceGrid'))servicesRevealed=true;if(el.closest('#faqList'))faqRevealed=true;
       if(el.querySelector('#real-world-map')&&gMap)setTimeout(()=>gMap.invalidateSize(),350);
-      el.querySelectorAll('.count-num').forEach(n=>{if(n.dataset.counted)return;n.dataset.counted='1';const t=+n.dataset.target||0,st=performance.now();const step=now=>{const p=Math.min(1,(now-st)/850),e=1-Math.pow(1-p,3);n.textContent=Math.max(1,Math.round(e*t));if(p<1)requestAnimationFrame(step);else n.textContent=t;};requestAnimationFrame(step);});
+      const countGrid=el.closest('#kpiGrid');
+      const countDelay=countGrid?Array.prototype.indexOf.call(countGrid.children,el)*220:0;
+      el.querySelectorAll('.count-num').forEach(n=>{
+        if(n.dataset.counted)return;
+        n.dataset.counted='1';
+        const t=+n.dataset.target||0;
+        setTimeout(()=>{
+          const st=performance.now();
+          const step=now=>{
+            const p=Math.min(1,(now-st)/850),e=1-Math.pow(1-p,3);
+            n.textContent=Math.max(1,Math.round(e*t)).toLocaleString('en-US');
+            if(p<1)requestAnimationFrame(step);else n.textContent=t.toLocaleString('en-US');
+          };
+          requestAnimationFrame(step);
+        },countDelay);
+      });
       obs.unobserve(el);
     });
   },{threshold:.08,rootMargin:'0px 0px -25px 0px'});
