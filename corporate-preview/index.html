@@ -1,0 +1,1726 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SLS — SMART LOGISTICS SOLUTIONS | Master Corporate Experience</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-void: #020306;
+      --glass-border: rgba(255, 255, 255, 0.13);
+      --copper: #eb6b2d;
+      --gold: #dfb277;
+      --sapphire: #2563eb;
+      --ice: #7dd3fc;
+      --emerald: #34d399;
+      --text-main: #f8fafc;
+      --text-soft: #cbd5e1;
+      --text-dim: #64748b;
+      --font-display: 'Syne', 'Cairo', sans-serif;
+      --font-serif: 'Instrument Serif', 'Cairo', serif;
+      --font-body: 'Plus Jakarta Sans', 'Cairo', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; overflow-x: hidden; background: var(--bg-void); }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--bg-void);
+      color: var(--text-main);
+      overflow-x: hidden;
+      min-height: 100vh;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ============================================================
+       LUXURY "UNFOLDING GIFT" CURTAIN INTRO
+       ============================================================ */
+    .unveil-overlay { position: fixed; inset: 0; z-index: 999; display: flex; pointer-events: auto; perspective: 1400px; }
+    .unveil-overlay.done { pointer-events: none; visibility: hidden; }
+    .unveil-door {
+      flex: 1; height: 100%;
+      background: linear-gradient(160deg, rgba(8, 11, 18, 0.96), rgba(3, 4, 8, 0.98));
+      backdrop-filter: blur(28px); -webkit-backdrop-filter: blur(28px);
+      transition: transform 1.2s cubic-bezier(0.77, 0, 0.175, 1), opacity 1.05s ease;
+    }
+    .unveil-door-left { border-right: 1px solid rgba(223, 178, 119, 0.45); transform-origin: left center; }
+    .unveil-door-right { border-left: 1px solid rgba(223, 178, 119, 0.45); transform-origin: right center; }
+    .unveil-overlay.opening .unveil-door-left { transform: translateX(-102%) rotateY(14deg); opacity: 0.2; }
+    .unveil-overlay.opening .unveil-door-right { transform: translateX(102%) rotateY(-14deg); opacity: 0.2; }
+
+    .unveil-seal {
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 5;
+      display: flex; flex-direction: column; align-items: center; gap: 14px;
+      transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.45s ease;
+    }
+    .unveil-overlay.opening .unveil-seal { transform: translate(-50%, -50%) scale(1.25); opacity: 0; }
+    .seal-crest {
+      width: 84px; height: 84px; border-radius: 50%; border: 1.5px solid rgba(223, 178, 119, 0.78);
+      background: radial-gradient(circle, rgba(223, 178, 119, 0.16), rgba(4, 6, 12, 0.92));
+      display: grid; place-items: center; font-family: var(--font-display); font-weight: 800; font-size: 22px; color: #fff;
+      animation: sealPulse 1.1s ease infinite alternate;
+    }
+    @keyframes sealPulse { from { box-shadow: 0 0 25px rgba(223, 178, 119, 0.25); } to { box-shadow: 0 0 55px rgba(235, 107, 45, 0.52); } }
+    .seal-label { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.24em; color: var(--gold); white-space: nowrap; }
+
+    .app-shell { transition: transform 1.15s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.95s ease; }
+    body.is-veiled .app-shell { transform: scale(0.94); opacity: 0.15; }
+
+    /* Ambient Light Orbs & Star Dust */
+    .ambient-orbs { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+    .orb { position: absolute; border-radius: 50%; filter: blur(115px); opacity: 0.42; animation: orbFloat 18s ease-in-out infinite alternate; }
+    .orb-1 { width: 540px; height: 540px; top: -120px; left: -80px; background: radial-gradient(circle, rgba(37, 99, 235, 0.55), transparent 70%); }
+    .orb-2 { width: 500px; height: 500px; bottom: -100px; right: 4%; background: radial-gradient(circle, rgba(235, 107, 45, 0.42), transparent 70%); animation-delay: -6s; }
+    .orb-3 { width: 380px; height: 380px; top: 40%; left: 36%; background: radial-gradient(circle, rgba(125, 211, 252, 0.18), transparent 70%); animation-delay: -11s; }
+    @keyframes orbFloat { 0% { transform: translate(0, 0) scale(1); } 100% { transform: translate(28px, -20px) scale(1.06); } }
+    .star-dust {
+      position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: 0.3;
+      background-image: radial-gradient(rgba(255,255,255,0.3) 1px, transparent 1px), radial-gradient(rgba(255,255,255,0.12) 1px, transparent 1px);
+      background-size: 95px 95px, 43px 43px; background-position: 0 0, 19px 27px;
+    }
+
+    .container { width: 100%; max-width: 1360px; margin: 0 auto; padding: 0 28px; position: relative; z-index: 2; }
+
+    /* Crystal Glass + Spotlight */
+    .glass {
+      position: relative; overflow: hidden;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.095), rgba(255, 255, 255, 0.018));
+      backdrop-filter: blur(18px) saturate(185%); -webkit-backdrop-filter: blur(18px) saturate(185%);
+      border: 1px solid rgba(255, 255, 255, 0.19);
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.24), inset 0 -1px 0 rgba(255, 255, 255, 0.07);
+      border-radius: 18px;
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.35s, background 0.35s;
+    }
+    .glass::before {
+      content: ''; position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.1), transparent 45%);
+      opacity: 0; transition: opacity 0.35s;
+    }
+    .glass:hover::before { opacity: 1; }
+
+    /* Interactive Micro-Animations */
+    .interactive-word, .nav-item, .footer-link {
+      position: relative; display: inline-flex; align-items: center; cursor: pointer;
+      transition: color 0.25s ease, transform 0.18s cubic-bezier(0.2, 0.8, 0.2, 1); user-select: none;
+    }
+    .interactive-word::after, .footer-link::after {
+      content: ''; position: absolute; left: 0; bottom: -3px; width: 100%; height: 1px;
+      background: linear-gradient(90deg, var(--gold), var(--ice)); transform: scaleX(0); transform-origin: left;
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    html[dir="rtl"] .interactive-word::after, html[dir="rtl"] .footer-link::after { transform-origin: right; }
+    .interactive-word:hover, .footer-link:hover { color: #fff; }
+    .interactive-word:hover::after, .footer-link:hover::after { transform: scaleX(1); }
+    .interactive-word:active, .nav-item:active, .footer-link:active { transform: scale(0.94); }
+
+    .btn {
+      position: relative; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+      padding: 13px 26px; border-radius: 999px; font-family: var(--font-mono); font-size: 11px; font-weight: 600;
+      letter-spacing: 0.09em; cursor: pointer; border: 1px solid transparent;
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s, border-color 0.3s, background 0.3s;
+      text-decoration: none; user-select: none;
+    }
+    .btn::after {
+      content: ''; position: absolute; top: -50%; left: -60%; width: 45%; height: 200%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+      transform: rotate(25deg); transition: left 0.65s cubic-bezier(0.16, 1, 0.3, 1); pointer-events: none;
+    }
+    .btn:hover::after { left: 130%; }
+    .btn:hover { transform: translateY(-3px); }
+    .btn:active { transform: translateY(1px) scale(0.95); }
+    .btn-primary { background: rgba(255, 255, 255, 0.94); color: #05070c; box-shadow: 0 8px 28px rgba(255, 255, 255, 0.14); }
+    .btn-primary:hover { background: #ffffff; box-shadow: 0 14px 36px rgba(255, 255, 255, 0.28); }
+    .btn-ghost { background: rgba(255, 255, 255, 0.04); border-color: rgba(255, 255, 255, 0.2); color: #fff; backdrop-filter: blur(14px); }
+    .btn-ghost:hover { background: rgba(255, 255, 255, 0.1); border-color: var(--gold); box-shadow: 0 10px 30px rgba(223, 178, 119, 0.16); }
+
+    .ripple-dot { position: absolute; border-radius: 50%; background: rgba(255, 255, 255, 0.42); transform: scale(0); animation: rippleAnim 0.6s linear; pointer-events: none; }
+    @keyframes rippleAnim { to { transform: scale(4); opacity: 0; } }
+
+    /* Navbar */
+    .navbar-wrap {
+      position: sticky; top: 0; z-index: 50; border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(3, 5, 10, 0.48); backdrop-filter: blur(24px) saturate(160%); -webkit-backdrop-filter: blur(24px) saturate(160%);
+    }
+    .top-meta { border-bottom: 1px solid rgba(255, 255, 255, 0.05); padding: 6px 0; font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.11em; color: var(--text-dim); }
+    .top-meta-inner { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .live-indicator { display: inline-flex; align-items: center; gap: 8px; color: var(--text-soft); }
+    .live-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--copper); box-shadow: 0 0 12px var(--copper); animation: pulseGlow 2.2s infinite; }
+    @keyframes pulseGlow { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.45; transform: scale(1.4); } }
+
+    .replay-btn {
+      background: rgba(223, 178, 119, 0.1); border: 1px solid rgba(223, 178, 119, 0.35);
+      color: var(--gold); padding: 3px 10px; border-radius: 999px; font-family: var(--font-mono);
+      font-size: 9px; letter-spacing: 0.1em; cursor: pointer; transition: all 0.25s;
+    }
+    .replay-btn:hover { background: rgba(223, 178, 119, 0.22); color: #fff; }
+    .replay-btn:active { transform: scale(0.93); }
+
+    .navbar { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; gap: 16px; }
+    .brand { display: flex; align-items: center; gap: 12px; cursor: pointer; color: #fff; transition: transform 0.2s; }
+    .brand:active { transform: scale(0.96); }
+    .brand-monogram {
+      width: 38px; height: 38px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.22);
+      background: linear-gradient(135deg, rgba(235, 107, 45, 0.25), rgba(37, 99, 235, 0.25));
+      display: grid; place-items: center; font-family: var(--font-display); font-weight: 800; font-size: 13px;
+    }
+    .brand-text strong { display: block; font-family: var(--font-display); font-size: 14px; letter-spacing: 0.14em; }
+    .brand-text span { font-family: var(--font-mono); font-size: 9px; color: var(--text-dim); letter-spacing: 0.18em; }
+
+    .nav-links { display: flex; align-items: center; gap: 4px; background: rgba(255, 255, 255, 0.035); border: 1px solid rgba(255, 255, 255, 0.1); padding: 4px; border-radius: 999px; backdrop-filter: blur(12px); }
+    .nav-item { background: none; border: none; color: var(--text-soft); font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.06em; padding: 8px 15px; border-radius: 999px; }
+    .nav-item:hover { color: #fff; background: rgba(255, 255, 255, 0.06); }
+    .nav-item.active { background: rgba(255, 255, 255, 0.13); color: #fff; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25); }
+
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .lang-switch { padding: 9px 15px; border-radius: 999px; border: 1px solid var(--glass-border); background: rgba(255, 255, 255, 0.04); color: var(--text-soft); font-family: var(--font-mono); font-size: 11px; cursor: pointer; transition: all 0.25s; }
+    .lang-switch:hover { color: #fff; border-color: var(--gold); }
+    .mobile-menu-btn { display: none; background: rgba(255,255,255,0.06); border: 1px solid var(--glass-border); color: #fff; padding: 8px 13px; border-radius: 10px; font-family: var(--font-mono); font-size: 11px; cursor: pointer; }
+
+    /* Unfolding Pages */
+    .page-view { display: none; padding-bottom: 70px; }
+    .page-view.active { display: block; animation: unfoldReveal 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
+    @keyframes unfoldReveal { from { opacity: 0; transform: perspective(1200px) rotateX(4deg) translateY(20px) scale(0.98); } to { opacity: 1; transform: perspective(1200px) rotateX(0) translateY(0) scale(1); } }
+
+    /* ============================================================
+       HERO & GLOBE
+       ============================================================ */
+    .hero-stage { position: relative; min-height: 645px; display: flex; align-items: center; padding: 40px 0 30px; }
+    .hero-left { position: relative; z-index: 10; max-width: 615px; }
+    .eyebrow { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.16em; color: var(--gold); text-transform: uppercase; margin-bottom: 18px; display: inline-flex; align-items: center; gap: 10px; }
+    .eyebrow::before { content: ''; width: 26px; height: 1px; background: var(--gold); }
+
+    .hero-h1 { font-family: var(--font-display); font-size: clamp(2.45rem, 4.9vw, 4.2rem); font-weight: 700; line-height: 1.03; letter-spacing: -0.025em; margin-bottom: 20px; text-shadow: 0 12px 35px rgba(0, 0, 0, 0.65); }
+    .hero-h1 em { font-family: var(--font-serif); font-style: italic; font-weight: 400; color: var(--gold); letter-spacing: 0; }
+    html[dir="rtl"] .hero-h1, html[dir="rtl"] .hero-h1 em { font-family: 'Cairo', sans-serif; font-style: normal; font-weight: 800; line-height: 1.22; }
+    .hero-desc { color: var(--text-soft); font-size: 16px; max-width: 510px; margin-bottom: 24px; }
+
+    .modes-strip { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+    .mode-chip {
+      padding: 6px 12px; border-radius: 999px; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(10px); font-family: var(--font-mono); font-size: 10px; color: var(--text-soft); letter-spacing: 0.06em; cursor: pointer; transition: all 0.25s;
+    }
+    .mode-chip:hover { border-color: var(--gold); color: #fff; transform: translateY(-2px); }
+    .hero-cta-row { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+
+    .globe-wrap { position: absolute; top: 50%; right: -2%; transform: translateY(-50%); width: 650px; height: 650px; z-index: 4; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    html[dir="rtl"] .globe-wrap { right: auto; left: -2%; }
+    .globe-aura { position: absolute; inset: 45px; border-radius: 50%; pointer-events: none; background: radial-gradient(circle at 76% 18%, rgba(235, 107, 45, 0.34) 0%, transparent 48%), radial-gradient(circle at 22% 82%, rgba(37, 99, 235, 0.38) 0%, transparent 52%); filter: blur(42px); }
+    #globeCanvas { position: relative; z-index: 2; width: 100%; height: 100%; display: block; cursor: grab; }
+    #globeCanvas:active { cursor: grabbing; }
+
+    .globe-hover-hint {
+      position: absolute; top: 14px; left: 50%; transform: translateX(-50%); z-index: 8;
+      font-family: var(--font-mono); font-size: 9.5px; color: var(--ice); letter-spacing: 0.12em;
+      background: rgba(5, 8, 16, 0.55); border: 1px solid rgba(125,211,252,0.22); padding: 4px 12px; border-radius: 999px; pointer-events: none;
+    }
+
+    .globe-controls {
+      position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%); z-index: 8;
+      display: flex; gap: 6px; padding: 5px; border-radius: 999px; background: rgba(5, 8, 16, 0.65);
+      backdrop-filter: blur(18px); border: 1px solid rgba(255, 255, 255, 0.16); white-space: nowrap;
+    }
+    .gc-btn { background: none; border: none; color: var(--text-soft); font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.06em; padding: 7px 12px; border-radius: 999px; cursor: pointer; transition: all 0.25s; }
+    .gc-btn:hover { color: #fff; background: rgba(255,255,255,0.08); }
+    .gc-btn.active { background: rgba(255,255,255,0.14); color: #fff; box-shadow: inset 0 1px 0 rgba(255,255,255,0.22); }
+
+    .scale-ribbon { margin-top: 12px; margin-bottom: 18px; padding: 18px 26px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; text-align: center; }
+    .scale-item strong { display: block; font-family: var(--font-display); font-size: 22px; color: #fff; }
+    .scale-item span { font-family: var(--font-mono); font-size: 10px; color: var(--gold); letter-spacing: 0.12em; }
+
+    .pillars-dock { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; position: relative; z-index: 10; }
+    .pillar-card { padding: 22px; cursor: pointer; text-align: left; }
+    html[dir="rtl"] .pillar-card { text-align: right; }
+    .pillar-card:hover { transform: translateY(-6px); border-color: rgba(223, 178, 119, 0.5); background: rgba(255, 255, 255, 0.07); }
+    .pillar-num { font-family: var(--font-mono); font-size: 10px; color: var(--copper); margin-bottom: 10px; display: block; }
+    .pillar-card h3 { font-family: var(--font-display); font-size: 15px; margin-bottom: 6px; }
+    .pillar-card p { font-size: 12px; color: var(--text-soft); opacity: 0.85; line-height: 1.5; }
+
+    /* ============================================================
+       SUBPAGES SHARED
+       ============================================================ */
+    .subpage-header { padding: 50px 0 34px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); margin-bottom: 40px; }
+    .subpage-header h1 { font-family: var(--font-display); font-size: clamp(2rem, 4vw, 3.2rem); line-height: 1.1; margin-bottom: 14px; }
+    .subpage-header p { color: var(--text-soft); max-width: 680px; font-size: 16px; }
+    .section-block { margin-top: 34px; }
+
+    /* ============================================================
+       PAGE 1: INTERNAL COMMAND ARCHITECTURE + REAL VISUAL PROOF
+       ============================================================ */
+    .split-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 24px; margin-bottom: 24px; }
+    .editorial-box { padding: 36px; }
+    .editorial-box h2 { font-family: var(--font-display); font-size: 24px; margin-bottom: 14px; }
+    .editorial-box p { color: var(--text-soft); margin-bottom: 14px; font-size: 15px; }
+
+    /* Synchronized Internal Command Architecture */
+    .sync-box { padding: 36px; margin-bottom: 28px; }
+    .sync-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 28px; align-items: center; margin-top: 20px; }
+    .sync-diagram {
+      position: relative; padding: 26px; border-radius: 16px; background: rgba(4, 7, 14, 0.55);
+      border: 1px solid rgba(255,255,255,0.1); display: flex; flex-direction: column; gap: 16px;
+    }
+    .sync-core {
+      align-self: center; padding: 12px 24px; border-radius: 999px;
+      background: linear-gradient(90deg, rgba(235,107,45,0.22), rgba(37,99,235,0.22));
+      border: 1px solid var(--gold); font-family: var(--font-mono); font-size: 11px; color: #fff;
+      letter-spacing: 0.12em; box-shadow: 0 0 30px rgba(223, 178, 119, 0.25);
+    }
+    .sync-nodes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .sync-node {
+      padding: 16px; border-radius: 12px; background: rgba(255,255,255,0.03); border: 1px solid var(--glass-border);
+      cursor: pointer; transition: all 0.25s; text-align: center;
+    }
+    .sync-node:hover, .sync-node.active {
+      background: rgba(255,255,255,0.09); border-color: var(--ice); transform: translateY(-3px);
+    }
+    .sync-node small { display: block; font-family: var(--font-mono); font-size: 9px; color: var(--copper); margin-bottom: 4px; }
+    .sync-node strong { font-size: 13px; display: block; }
+
+    /* Real Operations Visual Proof Gallery (Dark Luxury Duotone Slots) */
+    .proof-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-bottom: 28px; }
+    .proof-card { padding: 16px; }
+    .proof-frame {
+      height: 190px; border-radius: 12px; position: relative; overflow: hidden; margin-bottom: 14px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: linear-gradient(135deg, rgba(16, 28, 56, 0.7), rgba(14, 10, 12, 0.85));
+      display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 16px;
+    }
+    .proof-frame img {
+      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+      filter: saturate(.72) contrast(1.05) brightness(.62);
+      transition: transform .55s cubic-bezier(.16,1,.3,1), filter .55s;
+    }
+    .proof-frame:hover img { transform: scale(1.035); filter: saturate(.88) contrast(1.05) brightness(.72); }
+    .proof-frame::after {
+      content: 'ILLUSTRATIVE STOCK PREVIEW'; font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.14em;
+      position: absolute; bottom: 12px; left: 12px; z-index: 3;
+      color: #fff; border: 1px solid rgba(255,255,255,.45); background: rgba(2,3,6,.72);
+      backdrop-filter: blur(8px); padding: 5px 9px; border-radius: 999px;
+    }
+    .proof-frame-copy { position: relative; z-index: 2; text-shadow: 0 2px 18px #000; }
+
+    .shared-success-banner {
+      padding: 40px;
+      background: linear-gradient(135deg, rgba(235, 107, 45, 0.1), rgba(255, 255, 255, 0.03) 55%, rgba(37, 99, 235, 0.1));
+      border: 1px solid rgba(223, 178, 119, 0.32); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 24px;
+    }
+    .quote-serif { font-family: var(--font-serif); font-style: italic; font-size: clamp(1.5rem, 2.7vw, 2.2rem); color: #fff; line-height: 1.28; max-width: 740px; }
+    html[dir="rtl"] .quote-serif { font-family: 'Cairo', sans-serif; font-style: normal; font-weight: 700; }
+
+    /* ============================================================
+       PAGE 2: LEADERSHIP + EXECUTIVE AUDIO BRIEFING + SIGNATURE
+       ============================================================ */
+    .leader-grid { display: grid; grid-template-columns: 400px 1fr; gap: 30px; align-items: start; }
+    .portrait-vault { padding: 20px; position: relative; }
+    .portrait-stage {
+      position: relative; height: 430px; border-radius: 14px;
+      background: radial-gradient(circle at 50% 28%, rgba(223, 178, 119, 0.16), transparent 58%), radial-gradient(circle at 20% 85%, rgba(37, 99, 235, 0.18), transparent 55%), rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.14); overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    }
+    .orbit-ring { position: absolute; width: 260px; height: 260px; border-radius: 50%; border: 1px dashed rgba(223, 178, 119, 0.32); animation: spinSlow 28s linear infinite; pointer-events: none; }
+    .orbit-ring-2 { position: absolute; width: 310px; height: 310px; border-radius: 50%; border: 1px solid rgba(125, 211, 252, 0.14); border-top-color: rgba(235, 107, 45, 0.5); animation: spinSlow 18s linear infinite reverse; pointer-events: none; }
+    @keyframes spinSlow { to { transform: rotate(360deg); } }
+
+    .portrait-avatar {
+      position: relative; z-index: 2; width: 175px; height: 175px; border-radius: 50%;
+      border: 2px solid rgba(223, 178, 119, 0.55); background: linear-gradient(160deg, rgba(255,255,255,0.08), rgba(10,14,24,0.6));
+      backdrop-filter: blur(12px); display: grid; place-items: center; box-shadow: 0 0 45px rgba(223, 178, 119, 0.22); overflow: hidden;
+    }
+    .portrait-badge-bottom {
+      position: absolute; bottom: 14px; left: 14px; right: 14px; padding: 12px 14px; border-radius: 10px;
+      background: rgba(5, 8, 15, 0.62); backdrop-filter: blur(14px); border: 1px solid rgba(255, 255, 255, 0.14);
+      display: flex; justify-content: space-between; align-items: center; z-index: 4;
+    }
+    .corner-mark { position: absolute; width: 14px; height: 14px; border-color: var(--gold); border-style: solid; opacity: 0.7; z-index: 5; }
+    .cm-tl { top: 10px; left: 10px; border-width: 1.5px 0 0 1.5px; }
+    .cm-tr { top: 10px; right: 10px; border-width: 1.5px 1.5px 0 0; }
+    .cm-bl { bottom: 10px; left: 10px; border-width: 0 0 1.5px 1.5px; }
+    .cm-br { bottom: 10px; right: 10px; border-width: 0 1.5px 1.5px 0; }
+
+    /* Executive Audio Briefing Player (Replaces Robotic Web Speech API) */
+    .audio-briefing {
+      margin-top: 22px; padding: 16px 20px; border-radius: 14px;
+      background: rgba(255,255,255,0.035); border: 1px solid rgba(223,178,119,0.28);
+      display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+    }
+    .play-circle {
+      width: 44px; height: 44px; border-radius: 50%; border: none; background: #fff; color: #05070c;
+      font-weight: 800; cursor: pointer; display: grid; place-items: center; transition: transform 0.2s; flex-shrink: 0;
+    }
+    .play-circle:hover { transform: scale(1.08); }
+    .play-circle:active { transform: scale(0.92); }
+    .wave-bars { display: flex; align-items: center; gap: 3px; height: 26px; flex: 1; min-width: 120px; }
+    .wave-bar { width: 3px; background: rgba(223, 178, 119, 0.45); border-radius: 3px; height: 8px; transition: height 0.2s; }
+    .audio-briefing.playing .wave-bar { animation: waveDance 0.8s ease-in-out infinite alternate; background: var(--gold); }
+    .audio-briefing.playing .wave-bar:nth-child(2n) { animation-delay: 0.2s; }
+    .audio-briefing.playing .wave-bar:nth-child(3n) { animation-delay: 0.4s; }
+    @keyframes waveDance { from { height: 6px; } to { height: 24px; } }
+
+    .signature-block { margin-top: 26px; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, 0.1); display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 20px; }
+    .sig-svg { width: 255px; height: 76px; overflow: visible; }
+    .sig-path { fill: none; stroke: url(#sigGrad); stroke-width: 2.3; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 900; stroke-dashoffset: 900; }
+    .page-view.active .sig-path { animation: drawSignature 2.4s cubic-bezier(0.25, 0.8, 0.25, 1) 0.25s forwards; }
+    @keyframes drawSignature { to { stroke-dashoffset: 0; } }
+
+    .timeline-list { margin-top: 24px; border-left: 1px solid rgba(255, 255, 255, 0.14); padding-left: 24px; display: flex; flex-direction: column; gap: 18px; }
+    html[dir="rtl"] .timeline-list { border-left: none; border-right: 1px solid rgba(255, 255, 255, 0.14); padding-left: 0; padding-right: 24px; }
+    .tl-item { position: relative; }
+    .tl-item::before { content: ''; position: absolute; left: -29px; top: 7px; width: 9px; height: 9px; border-radius: 50%; background: var(--copper); box-shadow: 0 0 14px var(--copper); }
+    html[dir="rtl"] .tl-item::before { left: auto; right: -29px; }
+    .tl-year { font-family: var(--font-mono); font-size: 11px; color: var(--ice); }
+
+    /* ============================================================
+       PAGE 3: IMPACT + EXTERNAL ECOSYSTEM MATRIX
+       ============================================================ */
+    .kpi-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-bottom: 34px; }
+    .kpi-card { padding: 28px; }
+    .kpi-num { font-family: var(--font-display); font-size: 40px; font-weight: 700; background: linear-gradient(90deg, #ffffff, var(--gold)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; line-height: 1.1; margin-bottom: 8px; }
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 24px; }
+    .filter-btn { padding: 9px 18px; border-radius: 999px; background: rgba(255, 255, 255, 0.035); border: 1px solid var(--glass-border); color: var(--text-soft); font-family: var(--font-mono); font-size: 11px; cursor: pointer; transition: all 0.25s; }
+    .filter-btn.active, .filter-btn:hover { background: rgba(235, 107, 45, 0.18); border-color: var(--copper); color: #fff; }
+    .cases-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-bottom: 34px; }
+    .case-card { padding: 28px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px; }
+    .case-tag { font-family: var(--font-mono); font-size: 10px; color: var(--ice); letter-spacing: 0.1em; }
+
+    /* External Ecosystem Matrix */
+    .eco-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .eco-card { padding: 28px; }
+    .eco-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .eco-pill {
+      padding: 6px 12px; border-radius: 8px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.12);
+      font-family: var(--font-mono); font-size: 10.5px; color: var(--text-soft);
+    }
+
+    /* ============================================================
+       PAGE 4: 7-STAGE SHIPMENT CONTROL BLUEPRINT + CRISIS SHIELD + 10 DIVISIONS
+       ============================================================ */
+    .blueprint-box { padding: 34px; margin-bottom: 28px; }
+    .stages-track { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; margin: 22px 0; }
+    .stage-node {
+      padding: 14px 10px; border-radius: 12px; background: rgba(255,255,255,0.03); border: 1px solid var(--glass-border);
+      cursor: pointer; text-align: center; transition: all 0.25s;
+    }
+    .stage-node:hover, .stage-node.active {
+      background: rgba(255,255,255,0.09); border-color: var(--gold); transform: translateY(-3px);
+    }
+    .stage-node small { display: block; font-family: var(--font-mono); font-size: 9px; color: var(--copper); margin-bottom: 4px; }
+    .stage-node strong { font-size: 11.5px; display: block; line-height: 1.3; }
+
+    .stage-diagnostic { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .diag-panel { padding: 22px; border-radius: 14px; background: rgba(4, 7, 14, 0.5); border: 1px solid rgba(255,255,255,0.1); }
+    .diag-risk { border-color: rgba(235, 107, 45, 0.35); }
+    .diag-sls { border-color: rgba(52, 211, 153, 0.35); }
+
+    /* Contingency Shield */
+    .crisis-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-bottom: 28px; }
+    .crisis-card { padding: 24px; }
+    .crisis-card h4 { font-family: var(--font-display); font-size: 16px; margin: 10px 0 8px; }
+
+    .cap-layout { display: grid; grid-template-columns: 1.1fr 1fr; gap: 24px; margin-bottom: 28px; }
+    .srv-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 11px; }
+    .srv-btn {
+      position: relative; overflow: hidden; text-align: left; padding: 15px 16px; border-radius: 14px;
+      background: rgba(255, 255, 255, 0.03); backdrop-filter: blur(14px); border: 1px solid var(--glass-border);
+      color: var(--text-soft); cursor: pointer; transition: all 0.25s; font-size: 13px;
+    }
+    html[dir="rtl"] .srv-btn { text-align: right; }
+    .srv-btn:hover, .srv-btn.active { background: rgba(255, 255, 255, 0.09); border-color: var(--gold); color: #fff; }
+    .srv-btn small { display: block; font-family: var(--font-mono); font-size: 10px; color: var(--copper); margin-bottom: 3px; }
+    .srv-detail { padding: 34px; display: flex; flex-direction: column; justify-content: space-between; }
+
+    .tools-dock { padding: 30px; }
+    .glass-input {
+      width: 100%; padding: 13px 16px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.035); backdrop-filter: blur(10px); color: #fff;
+      font-family: var(--font-mono); font-size: 13px; outline: none;
+    }
+    .glass-input:focus { border-color: var(--ice); background: rgba(255, 255, 255, 0.07); }
+
+    /* Modal */
+    .modal-backdrop { position: fixed; inset: 0; z-index: 100; background: rgba(2, 3, 6, 0.72); backdrop-filter: blur(16px); display: none; place-items: center; padding: 20px; }
+    .modal-backdrop.open { display: grid; }
+    .modal-card { width: 100%; max-width: 620px; padding: 36px; position: relative; animation: unfoldReveal 0.4s ease; }
+    .modal-close { position: absolute; top: 20px; right: 20px; background: rgba(255,255,255,0.06); border: 1px solid var(--glass-border); color: #fff; width: 34px; height: 34px; border-radius: 50%; cursor: pointer; }
+    html[dir="rtl"] .modal-close { right: auto; left: 20px; }
+
+    footer { border-top: 1px solid rgba(255, 255, 255, 0.07); padding: 28px 0; font-family: var(--font-mono); font-size: 11px; color: var(--text-dim); position: relative; z-index: 5; }
+    .footer-inner { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 14px; align-items: center; }
+
+    @media (max-width: 1140px) {
+      .globe-wrap { position: relative; right: auto; left: auto; top: auto; transform: none; width: 100%; max-width: 500px; height: 470px; margin: 24px auto 0; }
+      html[dir="rtl"] .globe-wrap { left: auto; }
+      .hero-stage { flex-direction: column; padding-top: 28px; }
+      .pillars-dock { grid-template-columns: repeat(2, 1fr); }
+      .leader-grid, .split-grid, .cap-layout, .sync-grid, .stage-diagnostic { grid-template-columns: 1fr; }
+      .cases-grid, .proof-grid, .eco-grid, .crisis-grid { grid-template-columns: repeat(2, 1fr); }
+      .kpi-row, .scale-ribbon { grid-template-columns: repeat(2, 1fr); }
+      .stages-track { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 820px) {
+      .nav-links { display: none; }
+      .mobile-menu-btn { display: inline-flex; }
+      .nav-links.mobile-open {
+        display: flex; flex-direction: column; position: absolute; top: 100%; left: 20px; right: 20px;
+        background: rgba(6, 9, 16, 0.94); backdrop-filter: blur(24px); border: 1px solid var(--glass-border); border-radius: 16px; padding: 12px; z-index: 60;
+      }
+      .pillars-dock, .cases-grid, .kpi-row, .srv-list, .scale-ribbon, .proof-grid, .eco-grid, .crisis-grid, .sync-nodes { grid-template-columns: 1fr; }
+      .globe-controls { flex-wrap: wrap; justify-content: center; border-radius: 16px; width: 92%; }
+    }
+  </style>
+</head>
+<body class="is-veiled">
+
+  <!-- Luxury Gift-Opening Curtain -->
+  <div class="unveil-overlay" id="unveilOverlay">
+    <div class="unveil-door unveil-door-left"></div>
+    <div class="unveil-door unveil-door-right"></div>
+    <div class="unveil-seal">
+      <div class="seal-crest">SLS</div>
+      <div class="seal-label">UNVEILING GLOBAL TRADE ARCHITECTURE</div>
+    </div>
+  </div>
+
+  <div class="ambient-orbs"><div class="orb orb-1"></div><div class="orb orb-2"></div><div class="orb orb-3"></div></div>
+  <div class="star-dust"></div>
+
+  <div class="app-shell">
+    <!-- Sticky Header -->
+    <div class="navbar-wrap">
+      <div class="top-meta">
+        <div class="container top-meta-inner">
+          <span class="live-indicator">
+            <span class="live-dot"></span>
+            <span class="interactive-word" onclick="goToPage('capabilities')" data-i18n="top_status">GLOBAL NETWORK: 5 CONTINENTS • SEA • AIR • LAND • MULTIMODAL</span>
+          </span>
+          <div style="display:flex; align-items:center; gap:12px;">
+            <button class="replay-btn" onclick="playUnveil()" data-i18n="replay_btn">✦ REPLAY UNVEIL</button>
+            <span class="interactive-word" onclick="goToPage('company')" data-i18n="top_since">INSTITUTIONAL LOGISTICS • EST. 2016</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="container navbar">
+        <div class="brand" onclick="goToPage('home')">
+          <div class="brand-monogram">SLS</div>
+          <div class="brand-text">
+            <strong>SMART LOGISTICS</strong>
+            <span>SOLUTIONS • GLOBAL</span>
+          </div>
+        </div>
+
+        <div class="nav-links" id="navLinks">
+          <button class="nav-item active" data-page="home" onclick="goToPage('home')" data-i18n="nav_home">OVERVIEW</button>
+          <button class="nav-item" data-page="company" onclick="goToPage('company')" data-i18n="nav_company">01 COMPANY</button>
+          <button class="nav-item" data-page="leadership" onclick="goToPage('leadership')" data-i18n="nav_leader">02 LEADERSHIP</button>
+          <button class="nav-item" data-page="impact" onclick="goToPage('impact')" data-i18n="nav_impact">03 IMPACT</button>
+          <button class="nav-item" data-page="capabilities" onclick="goToPage('capabilities')" data-i18n="nav_cap">04 CAPABILITIES</button>
+        </div>
+
+        <div class="nav-actions">
+          <button class="lang-switch" id="langBtn">AR / EN</button>
+          <button class="btn btn-primary" onclick="openQuote()" data-i18n="nav_cta">STRATEGIC DESK</button>
+          <button class="mobile-menu-btn" onclick="toggleMobileNav()">MENU</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         PAGE 0: OVERVIEW
+         ========================================================= -->
+    <main class="page-view active" id="page-home">
+      <section class="container hero-stage">
+        <div class="hero-left">
+          <div class="eyebrow interactive-word" onclick="goToPage('company')" data-i18n="hero_eye">GLOBAL MULTIMODAL TRADE INSTITUTION</div>
+          <h1 class="hero-h1" data-i18n="hero_h1">
+            Commanding <em>Every</em><br>
+            Global Corridor &amp;<br>
+            Freight Mode.
+          </h1>
+          <p class="hero-desc" data-i18n="hero_p">
+            From ocean vessels and express air charters to cross-border trucking, cold chain, and heavy project engineering—SLS commands end-to-end global logistics connecting Egypt to all five continents since 2016.
+          </p>
+
+          <div class="modes-strip">
+            <span class="mode-chip" onclick="setGlobeMode('sea')">● OCEAN (FCL/LCL/BULK)</span>
+            <span class="mode-chip" onclick="setGlobeMode('air')">● AIR EXPRESS &amp; CHARTER</span>
+            <span class="mode-chip" onclick="setGlobeMode('land')">● OVERLAND &amp; GCC</span>
+            <span class="mode-chip" onclick="goToPage('capabilities')">● REEFER &amp; DG / IMO</span>
+            <span class="mode-chip" onclick="goToPage('capabilities')">● 7-STAGE CONTROL</span>
+          </div>
+
+          <div class="hero-cta-row">
+            <button class="btn btn-primary" onclick="goToPage('capabilities')" data-i18n="hero_btn1">SHIPMENT CONTROL &amp; MODES</button>
+            <button class="btn btn-ghost" onclick="goToPage('company')" data-i18n="hero_btn2">INTERNAL &amp; GLOBAL NETWORK</button>
+          </div>
+        </div>
+
+        <div class="globe-wrap" id="globeStage">
+          <div class="globe-aura"></div>
+          <div class="globe-hover-hint" data-i18n="globe_hint">HOVER ANY PORT FOR AGENT &amp; TRANSIT INTEL</div>
+          <canvas id="globeCanvas"></canvas>
+          <div class="globe-controls">
+            <button class="gc-btn active" data-mode="all" onclick="setGlobeMode('all')">ALL ROUTES (20+)</button>
+            <button class="gc-btn" data-mode="sea" onclick="setGlobeMode('sea')">OCEAN SEA</button>
+            <button class="gc-btn" data-mode="air" onclick="setGlobeMode('air')">AIR CARGO</button>
+            <button class="gc-btn" data-mode="land" onclick="setGlobeMode('land')">LAND / GCC</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="container">
+        <div class="glass scale-ribbon">
+          <div class="scale-item"><strong>5 CONTINENTS</strong><span data-i18n="sc_1">CERTIFIED PARTNER HUBS</span></div>
+          <div class="scale-item"><strong>ALL MODES</strong><span data-i18n="sc_2">SEA • AIR • LAND • MULTIMODAL</span></div>
+          <div class="scale-item"><strong>6,000+ OPS*</strong><span data-i18n="sc_3">EXECUTED SINCE 2016</span></div>
+          <div class="scale-item"><strong>5 EGYPT HUBS</strong><span data-i18n="sc_4">ALEX • SOKHNA • DAMIETTA • CAIRO • SAFAGA</span></div>
+        </div>
+      </section>
+
+      <section class="container">
+        <div class="pillars-dock">
+          <div class="glass pillar-card" onclick="goToPage('company')">
+            <span class="pillar-num">01 — THE COMPANY</span>
+            <h3 data-i18n="pil1_t">Internal Sync &amp; DNA</h3>
+            <p data-i18n="pil1_d">Unified Cairo HQ, Port Taskforce &amp; Field Proof since 2016.</p>
+          </div>
+          <div class="glass pillar-card" onclick="goToPage('leadership')">
+            <span class="pillar-num">02 — THE LEADERSHIP</span>
+            <h3 data-i18n="pil2_t">Waleed Aziz</h3>
+            <p data-i18n="pil2_d">Executive vision, briefing &amp; signature governance.</p>
+          </div>
+          <div class="glass pillar-card" onclick="goToPage('impact')">
+            <span class="pillar-num">03 — OUR IMPACT</span>
+            <h3 data-i18n="pil3_t">Alliances &amp; Cases</h3>
+            <p data-i18n="pil3_d">External global network, NAFEZA harmony &amp; projects.</p>
+          </div>
+          <div class="glass pillar-card" onclick="goToPage('capabilities')">
+            <span class="pillar-num">04 — CONTROL</span>
+            <h3 data-i18n="pil4_t">7-Stage Mastery</h3>
+            <p data-i18n="pil4_d">Risk prevention blueprint, crisis shield &amp; 10 divisions.</p>
+          </div>
+          <div class="glass pillar-card" onclick="goToPage('company')">
+            <span class="pillar-num">05 — DOCTRINE</span>
+            <h3 data-i18n="pil5_t">Shared Success</h3>
+            <p data-i18n="pil5_d">We don't broker space—we engineer supply chain certainty.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- =========================================================
+         PAGE 1: 01 COMPANY + INTERNAL COMMAND SYNC + FIELD PROOF
+         ========================================================= -->
+    <section class="page-view" id="page-company">
+      <div class="container">
+        <div class="subpage-header">
+          <div class="eyebrow">01 — INTERNAL ARCHITECTURE &amp; GOVERNANCE</div>
+          <h1 data-i18n="comp_h1">Synchronized Internal Command Since 2016</h1>
+          <p data-i18n="comp_sub">Why SLS never drops the baton between sales, customs, and port gates: every internal department operates inside one live chain of command.</p>
+        </div>
+
+        <!-- Synchronized Internal Relationships Diagram -->
+        <div class="glass sync-box">
+          <span class="eyebrow" style="margin-bottom:8px;">INTERNAL RELATIONSHIPS • ZERO DISCONNECT</span>
+          <h2 style="font-family:var(--font-display);" data-i18n="sync_title">How Our Internal Units Synchronize Around Your Shipment</h2>
+
+          <div class="sync-grid">
+            <div class="sync-diagram">
+              <div class="sync-core">● 1 SHIPMENT FILE • SINGLE ACCOUNTABLE COMMAND ●</div>
+              <div class="sync-nodes">
+                <div class="sync-node active" onclick="selectSyncUnit(0, this)">
+                  <small>UNIT 01</small>
+                  <strong>Cairo HQ &amp; Key Accounts</strong>
+                </div>
+                <div class="sync-node" onclick="selectSyncUnit(1, this)">
+                  <small>UNIT 02</small>
+                  <strong>Port &amp; Customs Taskforce</strong>
+                </div>
+                <div class="sync-node" onclick="selectSyncUnit(2, this)">
+                  <small>UNIT 03</small>
+                  <strong>ACID Desk &amp; Inland Fleet</strong>
+                </div>
+              </div>
+            </div>
+
+            <div style="padding:22px; border-radius:14px; background:rgba(255,255,255,0.03); border:1px solid var(--glass-border);" id="syncDetail">
+              <span style="font-family:var(--font-mono); font-size:10px; color:var(--ice); letter-spacing:0.12em;" id="syncTag">UNIT 01 • STRATEGIC OVERSIGHT</span>
+              <h3 style="font-family:var(--font-display); font-size:20px; margin:8px 0;" id="syncHead">Cairo HQ &amp; Executive Key Accounts</h3>
+              <p style="font-size:14px; color:var(--text-soft);" id="syncDesc">
+                Owns commercial alignment, overseas agent coordination, carrier contract rates, and executive reporting—ensuring clients speak to one decision-maker, not five disconnected clerks.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Real Operational Proof Slots (Replaces Unsplash) -->
+        <div class="eyebrow">FIELD VERIFICATION • REAL OPERATIONS</div>
+        <div class="proof-grid">
+          <div class="glass proof-card">
+            <div class="proof-frame">
+              <img src="https://images.unsplash.com/photo-1578575437130-527eed3abbec?auto=format&amp;fit=crop&amp;w=1200&amp;q=84" alt="Illustrative container port operations" loading="lazy">
+              <div class="proof-frame-copy">
+                <strong style="font-family:var(--font-display);">Alexandria &amp; Sokhna Port Gates</strong>
+                <span style="display:block;font-size:12px; color:#e2e8f0;">On-ground customs supervision</span>
+              </div>
+            </div>
+            <p style="font-size:12.5px; color:var(--text-soft);">Illustrative preview of container inspection and port clearance operations. Replace with verified company photography when available.</p>
+          </div>
+          <div class="glass proof-card">
+            <div class="proof-frame">
+              <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&amp;fit=crop&amp;w=1200&amp;q=84" alt="Illustrative logistics warehouse operations" loading="lazy">
+              <div class="proof-frame-copy">
+                <strong style="font-family:var(--font-display);">Cairo Operations Command</strong>
+                <span style="display:block;font-size:12px; color:#e2e8f0;">ACID &amp; NAFEZA pre-arrival desk</span>
+              </div>
+            </div>
+            <p style="font-size:12.5px; color:var(--text-soft);">Illustrative preview of warehouse and dispatch operations. Replace with authorized office and team photography later.</p>
+          </div>
+          <div class="glass proof-card">
+            <div class="proof-frame">
+              <img src="https://images.unsplash.com/photo-1565793298595-6a879b1d9492?auto=format&amp;fit=crop&amp;w=1200&amp;q=84" alt="Illustrative industrial logistics execution" loading="lazy">
+              <div class="proof-frame-copy">
+                <strong style="font-family:var(--font-display);">Documented Execution Proof</strong>
+                <span style="display:block;font-size:12px; color:#e2e8f0;">Redacted B/L &amp; Project Handovers</span>
+              </div>
+            </div>
+            <p style="font-size:12.5px; color:var(--text-soft);">Illustrative industrial and project-cargo visual. Verified loading and handover photos will replace this stock preview.</p>
+          </div>
+        </div>
+
+        <div class="glass shared-success-banner">
+          <div>
+            <span class="eyebrow" style="margin-bottom:10px;">05 — SHARED SUCCESS DOCTRINE</span>
+            <div class="quote-serif" data-i18n="shared_quote">
+              “Your cargo carries your market reputation. When we assume command of a trade lane, your deadlines and commercial risks become our own.”
+            </div>
+          </div>
+          <button class="btn btn-primary" onclick="openQuote()" data-i18n="partner_btn">INITIATE BRIEFING →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PAGE 2: LEADERSHIP (WALEED AZIZ + AUDIO BRIEFING + SIGNATURE)
+         ========================================================= -->
+    <section class="page-view" id="page-leadership">
+      <div class="container">
+        <div class="subpage-header">
+          <div class="eyebrow">02 — EXECUTIVE LEADERSHIP</div>
+          <h1 data-i18n="lead_h1">Waleed Aziz — The Vision Behind SLS</h1>
+          <p data-i18n="lead_sub">Replacing fragmented shipping habits with disciplined corporate governance and accountable leadership.</p>
+        </div>
+
+        <div class="leader-grid">
+          <div class="glass portrait-vault">
+            <div class="corner-mark cm-tl"></div><div class="corner-mark cm-tr"></div>
+            <div class="corner-mark cm-bl"></div><div class="corner-mark cm-br"></div>
+
+            <div class="portrait-stage">
+              <div class="orbit-ring"></div>
+              <div class="orbit-ring-2"></div>
+              <div class="portrait-avatar">
+                <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;">
+                  <svg width="86" height="86" viewBox="0 0 80 80" fill="none">
+                    <circle cx="40" cy="28" r="14" stroke="#dfb277" stroke-width="1.4" opacity="0.88"/>
+                    <path d="M16 66C16 52.7 26.7 44 40 44C53.3 44 64 52.7 64 66" stroke="#dfb277" stroke-width="1.4" opacity="0.88"/>
+                  </svg>
+                  <span style="font-family:var(--font-mono); font-size:9px; color:var(--gold); letter-spacing:0.16em;">EXECUTIVE PORTRAIT</span>
+                </div>
+              </div>
+              <div class="portrait-badge-bottom">
+                <div>
+                  <strong style="display:block; font-family:var(--font-display); font-size:15px;">Waleed Aziz</strong>
+                  <span style="font-family:var(--font-mono); font-size:10px; color:var(--gold); letter-spacing:0.1em;">FOUNDER &amp; CEO • SLS</span>
+                </div>
+                <span style="font-family:var(--font-mono); font-size:10px; color:var(--ice); border:1px solid rgba(125,211,252,0.3); padding:4px 8px; border-radius:6px;">EST. 2016</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="glass editorial-box">
+            <div class="quote-serif" style="font-size:25px; margin-bottom:18px; color:var(--gold);" data-i18n="lead_quote">
+              “Scale means nothing without discipline. True logistics leadership is proven when the most complex shipment arrives silently, cleanly, and right on schedule.”
+            </div>
+            <p data-i18n="lead_bio1">
+              Waleed Aziz founded Smart Logistics Solutions in 2016 to build an Egyptian logistics institution operating with multinational rigor across every freight mode—sea, air, overland, and specialized project cargo.
+            </p>
+
+            <!-- Executive Voice Briefing Player (Replaces Robotic Web Speech API) -->
+            <div class="audio-briefing" id="audioPlayer">
+              <button class="play-circle" id="playBtn" onclick="toggleBriefing()">▶</button>
+              <div style="min-width:170px;">
+                <strong style="display:block; font-size:13px;" data-i18n="audio_title">Executive Voice Briefing (0:30)</strong>
+                <span style="font-family:var(--font-mono); font-size:10px; color:var(--gold);" id="audioSub">WALEED AZIZ • LEADERSHIP NOTE</span>
+              </div>
+              <div class="wave-bars">
+                <span class="wave-bar"></span><span class="wave-bar"></span><span class="wave-bar"></span><span class="wave-bar"></span>
+                <span class="wave-bar"></span><span class="wave-bar"></span><span class="wave-bar"></span><span class="wave-bar"></span>
+                <span class="wave-bar"></span><span class="wave-bar"></span><span class="wave-bar"></span><span class="wave-bar"></span>
+                <span class="wave-bar"></span><span class="wave-bar"></span><span class="wave-bar"></span><span class="wave-bar"></span>
+              </div>
+            </div>
+
+            <div class="timeline-list">
+              <div class="tl-item">
+                <div class="tl-year">2016 — INSTITUTIONAL LAUNCH</div>
+                <strong class="interactive-word">Founding of Smart Logistics Solutions</strong>
+                <p style="font-size:13px; margin:4px 0 0;">Established Cairo &amp; Alexandria command linking Egyptian industry to global sea &amp; air networks.</p>
+              </div>
+              <div class="tl-item">
+                <div class="tl-year">2019–2022 — FULL-SPECTRUM EXPANSION</div>
+                <strong class="interactive-word">5 Egyptian Gateways &amp; Specialized Divisions</strong>
+                <p style="font-size:13px; margin:4px 0 0;">Expanded into Reefer Cold Chain, Dangerous Goods, Heavy OOG Projects, and GCC overland corridors.</p>
+              </div>
+              <div class="tl-item">
+                <div class="tl-year">PRESENT — GLOBAL ENTERPRISE ERA</div>
+                <strong class="interactive-word">5-Continent Network &amp; Digital Clarity</strong>
+                <p style="font-size:13px; margin:4px 0 0;">Directing multi-continent trade corridors backed by modern tracking &amp; compliance workflows.</p>
+              </div>
+            </div>
+
+            <div class="signature-block">
+              <div>
+                <svg class="sig-svg" viewBox="0 0 280 80">
+                  <defs>
+                    <linearGradient id="sigGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                      <stop offset="0%" stop-color="#ffffff" /><stop offset="55%" stop-color="#dfb277" /><stop offset="100%" stop-color="#eb6b2d" />
+                    </linearGradient>
+                  </defs>
+                  <path class="sig-path" d="M18,52 C24,22 30,18 32,52 C36,34 42,20 46,52 C52,32 58,14 66,46 C72,38 78,48 84,42 C88,38 92,48 98,42 C104,22 108,16 105,46 C110,44 116,36 122,42 C128,48 134,34 140,42 C146,48 156,14 162,48 M174,48 C182,16 190,14 196,48 M178,36 L196,34 M204,36 L220,34 L204,48 L222,46 M228,36 L230,47 M228,27 L230,28 M236,36 L252,34 L236,48 L256,46 C262,45 268,42 272,38" />
+                  <path class="sig-path" d="M22,63 C88,58 175,57 260,60" style="stroke-width:1.4; opacity:0.65;" />
+                </svg>
+                <div style="font-family:var(--font-mono); font-size:10px; color:var(--text-dim); letter-spacing:0.14em;">
+                  SIGNED: WALEED AZIZ — FOUNDER &amp; CEO, SLS
+                </div>
+              </div>
+              <button class="btn btn-ghost" onclick="goToPage('impact')">EXTERNAL ALLIANCES &amp; IMPACT →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PAGE 3: IMPACT + EXTERNAL ECOSYSTEM MATRIX
+         ========================================================= -->
+    <section class="page-view" id="page-impact">
+      <div class="container">
+        <div class="subpage-header">
+          <div class="eyebrow">03 — EXTERNAL ECOSYSTEM &amp; MEASURED IMPACT</div>
+          <h1 data-i18n="imp_h1">Global Alliances &amp; Proven Industrial Execution</h1>
+          <p data-i18n="imp_sub">Our operational strength rests on trusted external partnerships—across international agents, shipping corridors, and Egyptian regulatory bodies.</p>
+        </div>
+
+        <div class="kpi-row">
+          <div class="glass kpi-card"><div class="kpi-num">6,000+</div><div style="font-size:13px; color:var(--text-soft);">Operations Executed Since 2016*</div></div>
+          <div class="glass kpi-card"><div class="kpi-num">20+</div><div style="font-size:13px; color:var(--text-soft);">Active Global Trade Corridors</div></div>
+          <div class="glass kpi-card"><div class="kpi-num">5 Hubs</div><div style="font-size:13px; color:var(--text-soft);">Alexandria • Sokhna • Damietta • Cairo • Safaga</div></div>
+          <div class="glass kpi-card"><div class="kpi-num">All Modes</div><div style="font-size:13px; color:var(--text-soft);">Sea, Air, Land, Reefer, DG &amp; OOG</div></div>
+        </div>
+
+        <!-- External Relationships Matrix -->
+        <div class="eyebrow">EXTERNAL RELATIONSHIPS • GLOBAL &amp; REGULATORY MESH</div>
+        <div class="eco-grid" style="margin-bottom:34px;">
+          <div class="glass eco-card">
+            <span style="font-family:var(--font-mono); font-size:10px; color:var(--gold);">01 • OVERSEAS NETWORK</span>
+            <h3 style="font-family:var(--font-display); margin:8px 0;">5-Continent Partner Agencies</h3>
+            <p style="font-size:13px; color:var(--text-soft);">Vetted origin agents handling factory pickup, export clearance, and LCL consolidation at source.</p>
+            <div class="eco-badges">
+              <span class="eco-pill">SHANGHAI • BUSAN</span>
+              <span class="eco-pill">ROTTERDAM • HAMBURG</span>
+              <span class="eco-pill">NEW YORK • SANTOS</span>
+              <span class="eco-pill">JEBEL ALI • JEDDAH</span>
+            </div>
+          </div>
+
+          <div class="glass eco-card">
+            <span style="font-family:var(--font-mono); font-size:10px; color:var(--ice);">02 • CARRIER &amp; AIRLINE ACCESS</span>
+            <h3 style="font-family:var(--font-display); margin:8px 0;">Multi-Carrier Space Allocation</h3>
+            <p style="font-size:13px; color:var(--text-soft);">Direct booking agility across Tier-1 ocean lines &amp; air freighters (ready for verified partner logos).</p>
+            <div class="eco-badges">
+              <span class="eco-pill">CONTAINER LINES (FCL)</span>
+              <span class="eco-pill">BREAKBULK &amp; RO-RO</span>
+              <span class="eco-pill">CARGO AIRLINES</span>
+              <span class="eco-pill">VERIFIED PARTNER SLOTS</span>
+            </div>
+          </div>
+
+          <div class="glass eco-card">
+            <span style="font-family:var(--font-mono); font-size:10px; color:var(--copper);">03 • REGULATORY HARMONY</span>
+            <h3 style="font-family:var(--font-display); margin:8px 0;">Egyptian Trade Authorities</h3>
+            <p style="font-size:13px; color:var(--text-soft);">Daily operational fluency across Egypt's mandatory digital trade and inspection frameworks.</p>
+            <div class="eco-badges">
+              <span class="eco-pill">NAFEZA PLATFORM</span>
+              <span class="eco-pill">ACID PRE-CLEARANCE</span>
+              <span class="eco-pill">EGYPTIAN CUSTOMS</span>
+              <span class="eco-pill">GOEIC INSPECTION</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="filter-bar">
+          <button class="filter-btn active" onclick="filterCases('all', this)">ALL CASE FILES</button>
+          <button class="filter-btn" onclick="filterCases('sea', this)">OCEAN &amp; HEAVY PROJECT</button>
+          <button class="filter-btn" onclick="filterCases('air', this)">AIR &amp; COLD CHAIN</button>
+          <button class="filter-btn" onclick="filterCases('customs', this)">MULTIMODAL &amp; ACID</button>
+        </div>
+
+        <div class="cases-grid" id="casesGrid">
+          <div class="glass case-card" data-cat="sea">
+            <div>
+              <span class="case-tag">CASE 01 • SHANGHAI → AIN SOKHNA • PROJECT OOG</span>
+              <h3 class="interactive-word" style="margin:10px 0;">Heavy Industrial Plant Deployment</h3>
+              <p style="font-size:13px; color:var(--text-soft);">Flat Rack &amp; Low-Bed multimodal execution for oversized factory turbines to 10th of Ramadan Industrial City.</p>
+            </div>
+            <div style="border-top:1px solid rgba(255,255,255,0.1); padding-top:14px; font-family:var(--font-mono); font-size:11px; color:var(--gold);">
+              RESULT: ZERO DEMURRAGE • DELIVERED ON COMMISSIONING DATE
+            </div>
+          </div>
+          <div class="glass case-card" data-cat="air">
+            <div>
+              <span class="case-tag">CASE 02 • FRANKFURT → CAIRO • AIR &amp; TEMP-CONTROLLED</span>
+              <h3 class="interactive-word" style="margin:10px 0;">Priority Pharma &amp; Precision Spares</h3>
+              <p style="font-size:13px; color:var(--text-soft);">Express air consolidation with active thermal monitoring and pre-cleared customs release at Cairo Air Cargo.</p>
+            </div>
+            <div style="border-top:1px solid rgba(255,255,255,0.1); padding-top:14px; font-family:var(--font-mono); font-size:11px; color:var(--ice);">
+              RESULT: 48-HOUR RUNWAY-TO-FACILITY HANDOVER
+            </div>
+          </div>
+          <div class="glass case-card" data-cat="customs">
+            <div>
+              <span class="case-tag">CASE 03 • ROTTERDAM &amp; JEDDAH → ALEXANDRIA / SAFAGA</span>
+              <h3 class="interactive-word" style="margin:10px 0;">Multi-Corridor Sea + GCC Land Flow</h3>
+              <p style="font-size:13px; color:var(--text-soft);">Synchronized European FCL imports and Safaga overland trucking backed by automated NAFEZA/ACID auditing.</p>
+            </div>
+            <div style="border-top:1px solid rgba(255,255,255,0.1); padding-top:14px; font-family:var(--font-mono); font-size:11px; color:var(--copper);">
+              RESULT: 35% FASTER TERMINAL TURNAROUND
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PAGE 4: 7-STAGE CONTROL BLUEPRINT + CRISIS SHIELD + 10 DIVISIONS
+         ========================================================= -->
+    <section class="page-view" id="page-capabilities">
+      <div class="container">
+        <div class="subpage-header">
+          <div class="eyebrow">04 — SHIPMENT MASTERY &amp; CAPABILITIES</div>
+          <h1 data-i18n="cap_h1">How SLS Commands Every Mile—Even Under Pressure</h1>
+          <p data-i18n="cap_sub">Click any of the 7 lifecycle stages below to inspect how SLS neutralizes operational risks before they ever reach your balance sheet.</p>
+        </div>
+
+        <!-- 7-Stage Interactive Shipment Control Blueprint -->
+        <div class="glass blueprint-box">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+            <div>
+              <span class="eyebrow" style="margin-bottom:4px;">SHIPMENT ANATOMY • INTERACTIVE CONTROL MAP</span>
+              <h3 style="font-family:var(--font-display); font-size:22px;" data-i18n="bp_title">7-Stage Risk &amp; Control Protocol</h3>
+            </div>
+            <span style="font-family:var(--font-mono); font-size:11px; color:var(--text-dim);">SELECT A STAGE TO INSPECT PROTOCOL</span>
+          </div>
+
+          <div class="stages-track">
+            <div class="stage-node active" onclick="selectStage(0, this)"><small>STAGE 01</small><strong>Supplier Pickup</strong></div>
+            <div class="stage-node" onclick="selectStage(1, this)"><small>STAGE 02</small><strong>ACID &amp; Docs Audit</strong></div>
+            <div class="stage-node" onclick="selectStage(2, this)"><small>STAGE 03</small><strong>Vessel / Air Uplift</strong></div>
+            <div class="stage-node" onclick="selectStage(3, this)"><small>STAGE 04</small><strong>Corridor Transit</strong></div>
+            <div class="stage-node" onclick="selectStage(4, this)"><small>STAGE 05</small><strong>Port Arrival</strong></div>
+            <div class="stage-node" onclick="selectStage(5, this)"><small>STAGE 06</small><strong>Customs &amp; GOEIC</strong></div>
+            <div class="stage-node" onclick="selectStage(6, this)"><small>STAGE 07</small><strong>Factory Handover</strong></div>
+          </div>
+
+          <div class="stage-diagnostic">
+            <div class="diag-panel diag-risk">
+              <span style="font-family:var(--font-mono); font-size:10px; color:var(--copper); letter-spacing:0.12em;">COMMON INDUSTRY VULNERABILITY</span>
+              <h4 style="margin:8px 0;" id="stRiskTitle">Unverified Supplier Packing &amp; Late Export Docs</h4>
+              <p style="font-size:13.5px; color:var(--text-soft);" id="stRiskDesc">
+                Discrepancies in commercial invoices, HS codes, or container stuffing lead to rolled bookings and customs rejection upon arrival.
+              </p>
+            </div>
+            <div class="diag-panel diag-sls">
+              <span style="font-family:var(--font-mono); font-size:10px; color:var(--emerald); letter-spacing:0.12em;">SLS SOVEREIGN CONTROL PROTOCOL</span>
+              <h4 style="margin:8px 0;" id="stSlsTitle">Origin Agent Inspection &amp; 72h Pre-Gate Audit</h4>
+              <p style="font-size:13.5px; color:var(--text-soft);" id="stSlsDesc">
+                Our overseas partner verifies cargo readiness, weight, and draft B/L against Egyptian customs rules before cargo even leaves the supplier floor.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Contingency & Crisis Shield -->
+        <div class="eyebrow">RESILIENCE &amp; CONTINGENCY • WHEN CORRIDORS SHIFT</div>
+        <div class="crisis-grid">
+          <div class="glass crisis-card">
+            <span style="font-family:var(--font-mono); font-size:10px; color:var(--copper);">PROTOCOL A • ROUTE DISRUPTION</span>
+            <h4>Multi-Port Redundancy</h4>
+            <p style="font-size:13px; color:var(--text-soft);">Rapid cargo diversion across Alexandria, Sokhna, Damietta, or Safaga when maritime schedules shift unexpectedly.</p>
+          </div>
+          <div class="glass crisis-card">
+            <span style="font-family:var(--font-mono); font-size:10px; color:var(--ice);">PROTOCOL B • URGENT DEADLINES</span>
+            <h4>Sea-to-Air Split Uplift</h4>
+            <p style="font-size:13px; color:var(--text-soft);">Detaching critical components onto Cairo Air Cargo express flights to keep industrial assembly lines running.</p>
+          </div>
+          <div class="glass crisis-card">
+            <span style="font-family:var(--font-mono); font-size:10px; color:var(--gold);">PROTOCOL C • DEMURRAGE SHIELD</span>
+            <h4>Pre-Arrival Detention Control</h4>
+            <p style="font-size:13px; color:var(--text-soft);">Negotiated container free-time extensions and pre-cleared NAFEZA files to eliminate costly port storage penalties.</p>
+          </div>
+        </div>
+
+        <!-- All 10 Divisions -->
+        <div class="cap-layout">
+          <div class="srv-list">
+            <button class="srv-btn active" onclick="selectService(0, this)"><small>01 • SEA</small>Ocean Freight (FCL / LCL / Bulk)</button>
+            <button class="srv-btn" onclick="selectService(1, this)"><small>02 • AIR</small>Air Freight (Express &amp; Charter)</button>
+            <button class="srv-btn" onclick="selectService(2, this)"><small>03 • LAND</small>Overland &amp; GCC Trucking</button>
+            <button class="srv-btn" onclick="selectService(3, this)"><small>04 • MULTIMODAL</small>Sea-Air &amp; Sea-Land Combined</button>
+            <button class="srv-btn" onclick="selectService(4, this)"><small>05 • COLD CHAIN</small>Reefer &amp; Temperature-Controlled</button>
+            <button class="srv-btn" onclick="selectService(5, this)"><small>06 • HEAVY</small>Project, Breakbulk &amp; OOG</button>
+            <button class="srv-btn" onclick="selectService(6, this)"><small>07 • HAZMAT</small>Dangerous Goods (IMO / IATA)</button>
+            <button class="srv-btn" onclick="selectService(7, this)"><small>08 • CUSTOMS</small>ACID, NAFEZA &amp; Compliance</button>
+            <button class="srv-btn" onclick="selectService(8, this)"><small>09 • STORAGE</small>Bonded Warehousing &amp; Packing</button>
+            <button class="srv-btn" onclick="selectService(9, this)"><small>10 • TURNKEY</small>DDP Door-to-Door &amp; Insurance</button>
+          </div>
+
+          <div class="glass srv-detail">
+            <div>
+              <span class="eyebrow" id="sdTag">DIVISION 01 • MARITIME COMMAND</span>
+              <h2 id="sdTitle" style="font-family:var(--font-display); font-size:28px; margin-bottom:14px;">Ocean Freight (FCL / LCL / Bulk)</h2>
+              <p id="sdDesc" style="color:var(--text-soft); margin-bottom:20px;">
+                Global carrier contracts covering 20ft, 40ft, High Cube, Open Top, and Breakbulk vessels linking Asia, Europe, Americas, and Africa to Alexandria, Sokhna, Damietta, and Safaga.
+              </p>
+              <div style="font-family:var(--font-mono); font-size:12px; color:var(--ice);" id="sdMeta">
+                CORRIDORS: ASIA • EUROPE • AMERICAS • AFRICA • GCC
+              </div>
+            </div>
+            <div style="margin-top:26px;">
+              <button class="btn btn-primary" onclick="openQuote()">INITIATE DIVISION BRIEFING →</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Client Utilities Dock -->
+        <div class="glass tools-dock">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; margin-bottom:22px;">
+            <div>
+              <span class="eyebrow" style="margin-bottom:4px;">CLIENT UTILITIES</span>
+              <h3 style="font-family:var(--font-display);">Demo Tracking &amp; Volumetric Estimator</h3>
+            </div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <input type="text" id="capTrack" class="glass-input" style="width:205px;" value="SLS-2510007">
+              <button class="btn btn-ghost" onclick="alert('Demo Preview: Shipment SLS-2510007 is IN TRANSIT via Red Sea Corridor → Ain Sokhna Port (ETA 48h).')">VERIFY DEMO STATUS</button>
+            </div>
+          </div>
+          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(145px, 1fr)); gap:12px; align-items:end;">
+            <div><label style="font-size:11px; color:var(--text-dim);">L (cm)</label><input type="number" id="cL" class="glass-input" value="120" oninput="calcCapCBM()"></div>
+            <div><label style="font-size:11px; color:var(--text-dim);">W (cm)</label><input type="number" id="cW" class="glass-input" value="100" oninput="calcCapCBM()"></div>
+            <div><label style="font-size:11px; color:var(--text-dim);">H (cm)</label><input type="number" id="cH" class="glass-input" value="100" oninput="calcCapCBM()"></div>
+            <div><label style="font-size:11px; color:var(--text-dim);">Qty</label><input type="number" id="cQ" class="glass-input" value="4" oninput="calcCapCBM()"></div>
+            <div style="padding:12px 16px; border-radius:10px; background:rgba(125,211,252,0.08); border:1px solid rgba(125,211,252,0.28);">
+              <small style="display:block; font-size:10px; color:var(--text-soft);">VOLUME / AIR WT</small>
+              <strong id="cRes" style="font-family:var(--font-mono); color:var(--ice);">4.80 CBM / 800 kg</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Strategic Desk Modal -->
+    <div class="modal-backdrop" id="quoteModal">
+      <div class="glass modal-card">
+        <button class="modal-close" onclick="closeQuote()">✕</button>
+        <div class="eyebrow">EXECUTIVE COMMERCIAL DESK</div>
+        <h2 style="font-family:var(--font-display); margin-bottom:8px;">Strategic Operations Briefing</h2>
+        <p style="font-size:13px; color:var(--text-soft); margin-bottom:20px;">Submit your trade corridor requirements for evaluation by our Cairo &amp; Alexandria leadership.</p>
+        <div style="display:grid; gap:12px; margin-bottom:18px;">
+          <input type="text" class="glass-input" placeholder="Enterprise Name & Executive Contact">
+          <input type="text" class="glass-input" placeholder="Global Corridor (Origin Hub → Egyptian / Regional Destination)">
+          <input type="text" class="glass-input" placeholder="Freight Mode (Sea / Air / Land / Reefer / DG / OOG) & Volume">
+          <input type="text" class="glass-input" placeholder="Corporate Email or Direct Executive Line">
+        </div>
+        <button class="btn btn-primary" style="width:100%;" onclick="closeQuote(); alert('Briefing parameters prepared for WhatsApp / Corporate Email dispatch.');">SUBMIT BRIEFING PARAMETERS →</button>
+      </div>
+    </div>
+
+    <footer>
+      <div class="container footer-inner">
+        <span class="footer-link" onclick="goToPage('home')">© SMART LOGISTICS SOLUTIONS (SLS) — GLOBAL TRADE • EST. 2016</span>
+        <span class="footer-link" onclick="goToPage('leadership')">LEADERSHIP: WALEED AZIZ</span>
+        <span>* Demo tracking, transit estimates &amp; sample metrics shown for visual prototype</span>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    /* ============================================================
+       1. GIFT-OPENING UNVEILING SEQUENCE
+       ============================================================ */
+    function playUnveil() {
+      const overlay = document.getElementById('unveilOverlay');
+      document.body.classList.add('is-veiled');
+      overlay.classList.remove('done', 'opening');
+      setTimeout(() => { overlay.classList.add('opening'); document.body.classList.remove('is-veiled'); }, 600);
+      setTimeout(() => { overlay.classList.add('done'); }, 1450);
+    }
+    window.addEventListener('DOMContentLoaded', playUnveil);
+
+    /* ============================================================
+       2. GLASS SPOTLIGHT + CLICK RIPPLES
+       ============================================================ */
+    document.addEventListener('mousemove', (e) => {
+      document.querySelectorAll('.glass').forEach(card => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+        card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+      });
+    });
+
+    document.addEventListener('click', (e) => {
+      const target = e.target.closest('.btn, .pillar-card, .srv-btn, .filter-btn, .nav-item, .gc-btn, .mode-chip, .stage-node, .sync-node');
+      if (!target) return;
+      const rect = target.getBoundingClientRect();
+      const ripple = document.createElement('span');
+      const size = Math.max(rect.width, rect.height);
+      ripple.className = 'ripple-dot';
+      ripple.style.width = ripple.style.height = `${size}px`;
+      ripple.style.left = `${e.clientX - rect.left - size / 2}px`;
+      ripple.style.top = `${e.clientY - rect.top - size / 2}px`;
+      target.appendChild(ripple);
+      setTimeout(() => ripple.remove(), 600);
+    });
+
+    /* ============================================================
+       3. MULTI-PAGE ROUTER + INTERACTIVE MODULES
+       ============================================================ */
+    function goToPage(pageId) {
+      document.querySelectorAll('.page-view').forEach(p => p.classList.remove('active'));
+      document.getElementById('page-' + pageId).classList.add('active');
+      document.querySelectorAll('.nav-item').forEach(btn => btn.classList.toggle('active', btn.dataset.page === pageId));
+      document.getElementById('navLinks').classList.remove('mobile-open');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (pageId === 'home') setTimeout(resizeGlobe, 50);
+    }
+    function toggleMobileNav() { document.getElementById('navLinks').classList.toggle('mobile-open'); }
+    function openQuote() { document.getElementById('quoteModal').classList.add('open'); }
+    function closeQuote() { document.getElementById('quoteModal').classList.remove('open'); }
+
+    // Internal Sync Units (Page 1)
+    const syncUnits = [
+      { tag: "UNIT 01 • STRATEGIC OVERSIGHT", head: "Cairo HQ & Executive Key Accounts", desc: "Owns commercial alignment, overseas agent coordination, carrier contract rates, and executive reporting—ensuring clients speak to one decision-maker, not five disconnected clerks." },
+      { tag: "UNIT 02 • ON-GROUND PORT COMMAND", head: "Port & Customs Taskforce", desc: "Dedicated SLS field officers stationed across Alexandria, Ain Sokhna, Damietta, Safaga, and Cairo Airport—handling inspections, gate releases, and live exception resolution." },
+      { tag: "UNIT 03 • COMPLIANCE & DELIVERY", head: "ACID Desk & Inland Fleet", desc: "Manages pre-arrival NAFEZA / ACID validation, GOEIC compliance files, and GPS-monitored container trailers directly to your industrial zone." }
+    ];
+    const syncUnitsAr = [
+      { tag: "الوحدة 01 • إشراف استراتيجي", head: "مكتب القاهرة والحسابات الرئيسية", desc: "تدير مواءمة الخدمات، تنسيق الوكلاء بالخارج، عروض شركات النقل والتقارير التنفيذية؛ ليكون للعميل قرار مسؤول واحد بدل عدة جهات منفصلة." },
+      { tag: "الوحدة 02 • قيادة الموانئ ميدانياً", head: "قوة الموانئ والجمارك", desc: "ضباط ميدانيون لدى الإسكندرية والسخنة ودمياط وسفاجا ومطار القاهرة، يتابعون المعاينات والخروج والإفراج وحل الاستثناءات لحظياً." },
+      { tag: "الوحدة 03 • الامتثال والتوصيل", head: "فريق ACID والأسطول الداخلي", desc: "يدير التحقق المسبق من نافذة وACID وملفات GOEIC، ويخطط حركات التريلات المراقبة حتى وصولها لمصنعك." }
+    ];
+    function selectSyncUnit(idx, el) {
+      document.querySelectorAll('.sync-node').forEach(n => n.classList.remove('active'));
+      el.classList.add('active');
+      const data = lang === 'ar' ? syncUnitsAr[idx] : syncUnits[idx];
+      document.getElementById('syncTag').textContent = data.tag;
+      document.getElementById('syncHead').textContent = data.head;
+      document.getElementById('syncDesc').textContent = data.desc;
+    }
+
+    // Executive Audio Briefing Player (Page 2)
+    let audioPlaying = false;
+    function toggleBriefing() {
+      audioPlaying = !audioPlaying;
+      const box = document.getElementById('audioPlayer');
+      const btn = document.getElementById('playBtn');
+      const sub = document.getElementById('audioSub');
+      box.classList.toggle('playing', audioPlaying);
+      btn.textContent = audioPlaying ? '❚❚' : '▶';
+      sub.textContent = audioPlaying ? 'PLAYING BRIEFING • READY FOR STUDIO MP3' : 'WALEED AZIZ • LEADERSHIP NOTE';
+    }
+
+    // 7-Stage Shipment Control Blueprint (Page 4)
+    const stagesData = [
+      { rt: "Unverified Supplier Packing & Late Export Docs", rd: "Discrepancies in commercial invoices, HS codes, or container stuffing lead to rolled bookings and customs rejection.", st: "Origin Agent Inspection & 72h Pre-Gate Audit", sd: "Our overseas partner verifies cargo readiness, weight, and draft B/L against Egyptian rules before cargo leaves the factory." },
+      { rt: "ACID Rejection or NAFEZA Mismatch", rd: "Incorrect HS codes or delayed ACID numbers block vessel loading at origin or freeze containers upon arrival.", st: "Zero-Friction ACID & HS Compliance Lock", sd: "SLS compliance desk validates ACID registration, exporter ID, and NAFEZA uploads well before departure." },
+      { rt: "Rolled Bookings & Peak-Season Space Loss", rd: "Spot-market bookings get bumped by carriers during peak global shipping windows.", st: "Allocated Carrier Contracts & Priority Uplift", sd: "Multi-carrier allocations across ocean lines and airlines guarantee space continuity under tight deadlines." },
+      { rt: "Blind Transit & Unannounced Schedule Shifts", rd: "Transshipment delays or vessel rerouting go unnoticed until it is too late to adjust factory schedules.", st: "Proactive Corridor Monitoring & Contingency Trigger", sd: "Continuous tracking flags schedule shifts early so SLS can activate Sea-to-Air split shipments or port diversions." },
+      { rt: "Terminal Congestion & Mounting Demurrage", rd: "Slow document handover after vessel arrival triggers rapid port storage and container detention penalties.", st: "Pre-Arrival Clearance & Free-Time Protection", sd: "Delivery orders and customs files are staged prior to berthing with pre-negotiated container free days." },
+      { rt: "Customs Valuation & GOEIC Inspection Bottlenecks", rd: "Missing certificates or uncoordinated inspection queues stall release inside port yards for weeks.", st: "On-Ground Port Officers & GOEIC Coordination", sd: "SLS port taskforce physically escorts inspection steps and resolves documentation queries on the spot." },
+      { rt: "Unscheduled Inland Haulage & Factory Bottlenecks", rd: "Disconnected local truckers cause late gate-out or uncoordinated arrivals at client warehouses.", st: "GPS-Tracked Fleet & Synchronized Handover", sd: "Dedicated trailers deliver straight from terminal to your plant with live ETA confirmation and POD closure." }
+    ];
+    const stagesDataAr = [
+      { rt: "تغليف المورد غير المؤكد وتأخر مستندات التصدير", rd: "اختلاف الفاتورة أو رمز HS أو ترتيب الحاوية يؤدي لرفض الحجز والجمارك عند الوصول.", st: "فحص وكيل المنشأ وتدقيق قبل الميناء بـ72 ساعة", sd: "يتحقق الوكيل في بلد المنشأ من جاهزية البضاعة والوزن ومسودة البوليصة وفق قواعد مصر قبل خروج الشحنة." },
+      { rt: "رفض ACID أو عدم تطابق نافذة", rd: "خطأ رمز HS أو تأخر ACID يوقف تحميل السفينة أو يحجز الحاوية عند الوصول.", st: "إغلاق امتثالي خالي من التعقيد لـACID وHS", sd: "يتحقق فريق الامتثال من تسجيل ACID ورقم المصدر ورقمنة نافذة قبل الرحلة بوقت كافٍ." },
+      { rt: "إلغاءات الحجز وفقد مساحة الشحن في المواسم", rd: "حجز السوق الفوري قد يُلغى من شركة الملاحة في فترات الذروة.", st: "عقود ناقلات مخصصة وأولوية التحميل", sd: "تعمل تخصيصات متعددة بين خطوط وسفن وطيران للحفاظ على الاستمرارية والمواعيد." },
+      { rt: "الرحلة الأعمى وتغيرات الجدول غير المعلنة", rd: "تأخير الترانزيت أو تغيير خط السير قد يؤثر في جدول المصنع دون تنبيه مبكر.", st: "متابعة المسار وتنبيه طوارئ مسبق", sd: "ترصدنا تغيرات الجدول مبكراً ونفعّل نقل جوي تقطاعي أو تغيير ميناء عند الحاجة." },
+      { rt: "ازدحام المحطة وتأخر الأرضيات والحجز", rd: "بطء تسليم الأوراق بعد رسو السفينة يسبب غرامات أرضيات وحجز حاويات.", st: "تخليص قبل الوصول وحماية أيام السماح", sd: "نجهز أوامر التسليم وملفات الجمارك قبل الرسو ونفاوض على أيام حرة إضافية للحاويات." },
+      { rt: "تقييم جمركي واختناق معاينات GOEIC", rd: "الشهادات الناقصة أو ضعف تنسيق المعاينة يوقف الإفراج داخل الميناء.", st: "ضباط موانئ ومنسقو GOEIC", sd: "فريق الموانئ يتابع المعاينات ميدانياً ويحل استفسارات المستندات فوراً." },
+      { rt: "النقل الداخلي غير المنظم وازدحام المصانع", rd: "تشتت التريلات يسبب خروجاً متأخراً أو وصولاً غير منسق للمخازن.", st: "أسطول متتبع بـGPS وتسليم متزامن", sd: "تصل التريلات المخصصة مباشرة من المحطة للمصنع مع ETA وإقرار التسليم." }
+    ];
+    function selectStage(idx, el) {
+      document.querySelectorAll('.stage-node').forEach(n => n.classList.remove('active'));
+      el.classList.add('active');
+      const d = lang === 'ar' ? stagesDataAr[idx] : stagesData[idx];
+      document.getElementById('stRiskTitle').textContent = d.rt;
+      document.getElementById('stRiskDesc').textContent = d.rd;
+      document.getElementById('stSlsTitle').textContent = d.st;
+      document.getElementById('stSlsDesc').textContent = d.sd;
+    }
+
+    function filterCases(cat, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('#casesGrid .case-card').forEach(card => {
+        card.style.display = (cat === 'all' || card.dataset.cat === cat) ? 'flex' : 'none';
+      });
+    }
+
+    const servicesData = [
+      { tag: "DIVISION 01 • MARITIME COMMAND", title: "Ocean Freight (FCL / LCL / Bulk)", desc: "Global carrier contracts covering 20ft, 40ft, High Cube, Open Top, and Breakbulk vessels linking Asia, Europe, Americas, and Africa to Alexandria, Sokhna, Damietta, and Safaga.", meta: "CORRIDORS: ASIA • EUROPE • AMERICAS • AFRICA • GCC" },
+      { tag: "DIVISION 02 • AVIATION DESK", title: "Air Freight (Express & Charter)", desc: "Priority uplift and air charter solutions via Cairo International Airport for urgent industrial lines, high-value electronics, and pharmaceuticals.", meta: "HUB: CAIRO AIR CARGO • 24–72H GLOBAL TRANSIT" },
+      { tag: "DIVISION 03 • OVERLAND FLEET", title: "Overland & GCC Cross-Border Trucking", desc: "GPS-tracked FTL, LTL, and cross-border fleet operations connecting Egyptian ports to all industrial cities as well as GCC and Levant corridors via Safaga & Nuweiba.", meta: "COVERAGE: ALL EGYPT + SAUDI & GCC LANES" },
+      { tag: "DIVISION 04 • INTEGRATED CORRIDORS", title: "Multimodal (Sea-Air & Sea-Land)", desc: "Engineered hybrid routing balancing speed and freight economics by synchronizing maritime vessels with rapid air or overland relay legs.", meta: "OPTIMIZATION: COST VS. LEAD-TIME ENGINEERING" },
+      { tag: "DIVISION 05 • THERMAL INTEGRITY", title: "Reefer & Cold Chain Logistics", desc: "Active temperature-controlled containers (-25°C to +25°C) with continuous telemetry for food exports, agriculture, and sensitive pharmaceuticals.", meta: "EQUIPMENT: REEFER 20'/40'HC + THERMAL AIR" },
+      { tag: "DIVISION 06 • HEAVY ENGINEERING", title: "Project, Breakbulk & OOG Cargo", desc: "End-to-end engineering, route surveys, and low-bed transport for oversized turbines, factory lines, and heavy industrial equipment.", meta: "EQUIPMENT: FLAT-RACK • OPEN-TOP • LOW-BED" },
+      { tag: "DIVISION 07 • SPECIALIZED COMPLIANCE", title: "Dangerous Goods (IMO / IATA DG)", desc: "Certified handling, UN-approved packaging verification, and MSDS regulatory clearance for Class 1–9 hazardous industrial chemicals and materials.", meta: "STANDARDS: IMDG CODE & IATA DGR" },
+      { tag: "DIVISION 08 • REGULATORY GOVERNANCE", title: "Customs, ACID & NAFEZA Brokerage", desc: "Pre-arrival ACID validation, HS code optimization, and licensed customs clearance ensuring zero terminal bottlenecks.", meta: "PORTALS: NAFEZA • ACID • EGYPTIAN CUSTOMS" },
+      { tag: "DIVISION 09 • STORAGE ARCHITECTURE", title: "Bonded Warehousing & Consolidation", desc: "Secure bonded and non-bonded hubs near Alexandria and Cairo for staging, palletizing, labeling, and just-in-time industrial distribution.", meta: "HUBS: ALEXANDRIA & GREATER CAIRO" },
+      { tag: "DIVISION 10 • TURNKEY PROTECTION", title: "Door-to-Door (DDP) & All-Risk Insurance", desc: "Single-invoice turnkey trade execution from overseas supplier factory floor straight to your facility—protected by Institute Cargo Clauses (A).", meta: "ACCOUNTABILITY: 100% END-TO-END OWNERSHIP" }
+    ];
+    const servicesDataAr = [
+      { tag: "قطاع 01 • قيادة بحرية", title: "الشحن البحري (FCL / LCL / Bulk)", desc: "عقود بحرية دولية للحاويات 20 و40 وHigh Cube وOpen Top والبضائع العامة تصل آسيا وأوروبا والأمريكتين وأفريقيا لمواني الإسكندرية والسخنة ودمياط وسفاجا.", meta: "المسارات: آسيا • أوروبا • الأمريكتين • أفريقيا • الخليج" },
+      { tag: "قطاع 02 • مكتب الطيران", title: "الشحن الجوي السريع والعارض", desc: "حجز عاجل وناقلات جوية عبر مطار القاهرة للشحنات الصناعية العاجلة والإلكترونيات والأدوية.", meta: "المحور: مطار القاهرة • 24–72 ساعة عالمياً" },
+      { tag: "قطاع 03 • أسطول بري", title: "النقل البري والتوصيل عبر الخليج", desc: "أسطول FTL وLTL عابر للحدود متتبع بـGPS يربط الموانئ المصرية بالمناطق الصناعية وممرات الخليج والشام.", meta: "التغطية: مصر وشوارع النقل للسعودية والخليج" },
+      { tag: "قطاع 04 • ممرات متكاملة", title: "النقل المتعدد الوسائط بحر-جوي وبحر-بري", desc: "مسارات هجينة مبنية هندسياً توازن السرعة والتكلفة عبر مزامنة السفن والجوي أو النقل البري.", meta: "التحسين: هندسة التكلفة مقابل مدة التسليم" },
+      { tag: "قطاع 05 • سلامة الحرارة", title: "سلاسل التبريد والشحن المبرد", desc: "حاويات مبردة نشطة من -25 إلى +25 درجة مع مراقبة مستمرة للأغذية والصادرات والحساسات الدوائية.", meta: "المعدات: Reefer 20/40HC وشحن جوي حراري" },
+      { tag: "قطاع 06 • هندسة المشروعات", title: "مشروعات وشحنات ثقيلة وغير قياسية", desc: "حساب المسارات والرافعات والنقل المنخفض للأجزاء الضخمة وآلات المصانع والمعدات الصناعية.", meta: "المعدات: Flat Rack • Open Top • Low-bed" },
+      { tag: "قطاع 07 • الامتثال للمواد الخطرة", title: "البضائع الخطرة (IMO / IATA DG)", desc: "فحص التعبئة المعتمدة وMSDS والتصريح للمواد والفئات الخطرة 1–9 حسب القواعد الدولية.", meta: "المعايير: IMDG وIATA DGR" },
+      { tag: "قطاع 08 • حوكمة الجمارك", title: "التخليص الجمركي وACID ونافذة", desc: "تحقق ACID قبل الوصول ورموز HS والتخليص لتقليل توقفات المحطات.", meta: "المنصات: نافذة • ACID • الجمارك المصرية" },
+      { tag: "قطاع 09 • تخزين مؤسسي", title: "التخزين الجمركي والتجميع والتعبئة", desc: "مخازن جمركية وغير جمركية قرب الإسكندرية والقاهرة للتجهيز والتعبئة والنقل الصناعي الآجل.", meta: "المحاور: الإسكندرية والقاهرة الكبرى" },
+      { tag: "قطاع 10 • تسليم متكامل", title: "توصيل الباب للباب DDP والتأمين الشامل", desc: "تنفيذ متكامل بفاتورة واحدة من مصنع المصدر إلى منشأتك بموجب شروط تسليم وتأمين يناقش وفق احتياج الشحنة.", meta: "المسؤولية: إدارة سلسلة التوريد من البداية للنهاية" }
+    ];
+    function selectService(idx, btn) {
+      document.querySelectorAll('.srv-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const s = lang === 'ar' ? servicesDataAr[idx] : servicesData[idx];
+      document.getElementById('sdTag').textContent = s.tag;
+      document.getElementById('sdTitle').textContent = s.title;
+      document.getElementById('sdDesc').textContent = s.desc;
+      document.getElementById('sdMeta').textContent = s.meta;
+    }
+
+    function calcCapCBM() {
+      const l = +document.getElementById('cL').value || 0, w = +document.getElementById('cW').value || 0,
+            h = +document.getElementById('cH').value || 0, q = +document.getElementById('cQ').value || 0;
+      document.getElementById('cRes').textContent = `${(((l*w*h)/1e6)*q).toFixed(2)} CBM / ${(((l*w*h)/6000)*q).toFixed(0)} kg`;
+    }
+
+    /* ============================================================
+       4. REALISTIC CRYSTAL 3D GLOBE + HOVER AGENT CARDS
+       ============================================================ */
+    const canvas = document.getElementById('globeCanvas');
+    const ctx = canvas.getContext('2d');
+    const stage = document.getElementById('globeStage');
+    let width, height, radius, cx, cy;
+    let activeGlobeMode = 'all';
+
+    function setGlobeMode(mode) {
+      activeGlobeMode = mode;
+      document.querySelectorAll('.gc-btn').forEach(b => b.classList.toggle('active', b.dataset.mode === mode));
+    }
+
+    function resizeGlobe() {
+      const rect = stage.getBoundingClientRect();
+      if (!rect.width) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = rect.width; height = rect.height;
+      canvas.width = width * dpr; canvas.height = height * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      radius = Math.min(width, height) * 0.42;
+      cx = width * 0.5; cy = height * 0.48;
+    }
+    window.addEventListener('resize', resizeGlobe);
+    resizeGlobe();
+
+    const maskW = 720, maskH = 360;
+    const offCanvas = document.createElement('canvas');
+    offCanvas.width = maskW; offCanvas.height = maskH;
+    const offCtx = offCanvas.getContext('2d', { willReadFrequently: true });
+    let globePoints = [], coastlineRings = [];
+
+    function buildGlobePointsFromMask() {
+      const imgData = offCtx.getImageData(0, 0, maskW, maskH).data;
+      const pts = [], TOTAL = 2800, gr = (1 + Math.sqrt(5)) / 2;
+      for (let i = 0; i < TOTAL; i++) {
+        const y = 1 - (i / (TOTAL - 1)) * 2, r = Math.sqrt(1 - y * y), th = 2 * Math.PI * i / gr;
+        const lat = Math.asin(y) * 180 / Math.PI, lon = Math.atan2(Math.sin(th) * r, Math.cos(th) * r) * 180 / Math.PI;
+        const px = Math.min(maskW - 1, Math.max(0, Math.floor((lon + 180) * (maskW / 360))));
+        const py = Math.min(maskH - 1, Math.max(0, Math.floor((90 - lat) * (maskH / 180))));
+        if (imgData[(py * maskW + px) * 4 + 3] > 100) pts.push({ lat, lon });
+      }
+      globePoints = pts;
+    }
+
+    const fallbackPolys = [
+      [[35,-6],[37,10],[32,20],[31,32],[22,37],[12,44],[11,51],[2,45],[-10,40],[-26,33],[-34,20],[-22,14],[-6,12],[4,9],[5,-8],[15,-17],[28,-13]],
+      [[36,-9],[43,-9],[44,-2],[48,-5],[51,2],[54,8],[58,5],[64,10],[70,25],[68,38],[56,36],[46,38],[41,29],[38,24],[40,18],[44,12],[43,5],[37,-2]],
+      [[50,-5],[58,-6],[58,1],[51,2]],
+      [[31,32],[37,36],[42,42],[46,50],[55,60],[68,75],[72,125],[65,168],[50,142],[35,130],[22,114],[10,105],[1,103],[8,77],[22,68],[25,56],[13,44]],
+      [[15,-92],[25,-97],[30,-85],[25,-80],[40,-74],[48,-53],[60,-65],[69,-100],[70,-160],[55,-135],[32,-117],[19,-105]],
+      [[11,-75],[10,-62],[0,-50],[-10,-35],[-23,-42],[-38,-58],[-54,-68],[-40,-74],[-18,-71],[-4,-81]]
+    ];
+    offCtx.fillStyle = '#fff';
+    fallbackPolys.forEach(poly => {
+      offCtx.beginPath();
+      poly.forEach(([lat, lon], idx) => { const x = (lon + 180) * (maskW / 360), y = (90 - lat) * (maskH / 180); if (idx === 0) offCtx.moveTo(x, y); else offCtx.lineTo(x, y); });
+      offCtx.closePath(); offCtx.fill();
+    });
+    buildGlobePointsFromMask();
+
+    fetch('https://cdn.jsdelivr.net/npm/world-atlas@2/land-110m.json')
+      .then(res => res.json())
+      .then(topo => {
+        const tr = topo.transform;
+        const decodedArcs = topo.arcs.map(arc => {
+          let x = 0, y = 0;
+          return arc.map(([dx, dy]) => { x += dx; y += dy; return [x * tr.scale[0] + tr.translate[0], y * tr.scale[1] + tr.translate[1]]; });
+        });
+        offCtx.clearRect(0, 0, maskW, maskH);
+        const ringsForOutline = [];
+        function renderRings(rings) {
+          offCtx.beginPath();
+          rings.forEach(ring => {
+            let coords = [];
+            ring.forEach(idx => { const arc = idx >= 0 ? decodedArcs[idx] : decodedArcs[~idx].slice().reverse(); coords = coords.concat(coords.length ? arc.slice(1) : arc); });
+            if (coords.length > 8) { const step = Math.max(1, Math.floor(coords.length / 45)); ringsForOutline.push(coords.filter((_, k) => k % step === 0)); }
+            coords.forEach(([lon, lat], i) => { const x = (lon + 180) * (maskW / 360), y = (90 - lat) * (maskH / 180); if (i === 0) offCtx.moveTo(x, y); else offCtx.lineTo(x, y); });
+            offCtx.closePath();
+          });
+          offCtx.fill('evenodd');
+        }
+        function walkGeom(g) { if (!g) return; if (g.type === 'GeometryCollection') g.geometries.forEach(walkGeom); else if (g.type === 'Polygon') renderRings(g.arcs); else if (g.type === 'MultiPolygon') g.arcs.forEach(renderRings); }
+        walkGeom(topo.objects.land);
+        coastlineRings = ringsForOutline;
+        buildGlobePointsFromMask();
+      }).catch(() => {});
+
+    // Global Hubs WITH External Relationship & Transit Metadata
+    const hubs = {
+      alex: { name: 'ALEXANDRIA', lat: 31.2, lon: 29.9, main: true, role: 'SLS Mediterranean Port Command', transit: 'Primary Clearance & FCL/LCL Hub' },
+      sokhna: { name: 'SOKHNA', lat: 29.6, lon: 32.3, main: true, role: 'SLS Red Sea Gateway', transit: 'Direct Asia & Gulf Maritime Hub' },
+      damietta: { name: 'DAMIETTA', lat: 31.4, lon: 31.8, main: true, role: 'SLS Container & Reefer Terminal', transit: 'Med & European Feeder Hub' },
+      cairo: { name: 'CAIRO', lat: 30.0, lon: 31.2, main: true, role: 'SLS HQ & Air Cargo Desk', transit: '24–72h Global Air Clearance' },
+      safaga: { name: 'SAFAGA', lat: 26.7, lon: 33.9, main: false, role: 'SLS Red Sea & Overland Hub', transit: '24–48h GCC Land Corridor' },
+      rotterdam: { name: 'ROTTERDAM', lat: 51.9, lon: 4.5, main: false, role: 'European Partner Agency', transit: 'Est. 11–14 Days → Alexandria' },
+      hamburg: { name: 'HAMBURG', lat: 53.5, lon: 10.0, main: false, role: 'German Consolidation Desk', transit: 'Est. 13–16 Days → Alexandria' },
+      genoa: { name: 'GENOA', lat: 44.4, lon: 8.9, main: false, role: 'Southern Europe Sea Partner', transit: 'Est. 5–7 Days → Alexandria' },
+      valencia: { name: 'VALENCIA', lat: 39.4, lon: -0.3, main: false, role: 'Iberian Maritime Partner', transit: 'Est. 7–9 Days → Damietta' },
+      london: { name: 'LONDON', lat: 51.5, lon: -0.1, main: false, role: 'UK Air & Express Partner', transit: 'Est. 5h Air → Cairo Airport' },
+      shanghai: { name: 'SHANGHAI', lat: 31.2, lon: 121.5, main: false, role: 'East China Certified Hub', transit: 'Est. 18–22 Days → Ain Sokhna' },
+      singapore: { name: 'SINGAPORE', lat: 1.3, lon: 103.8, main: false, role: 'ASEAN Transshipment Partner', transit: 'Est. 14–17 Days → Ain Sokhna' },
+      busan: { name: 'BUSAN', lat: 35.1, lon: 129.0, main: false, role: 'Korea Industrial Agency', transit: 'Est. 21–25 Days → Ain Sokhna' },
+      mumbai: { name: 'MUMBAI', lat: 19.0, lon: 72.8, main: false, role: 'India Sea & Air Desk', transit: 'Est. 10–13 Days → Ain Sokhna' },
+      jebelali: { name: 'JEBEL ALI', lat: 25.0, lon: 55.1, main: false, role: 'GCC Maritime & Air Relay', transit: 'Est. 7–9 Days → Sokhna / 4h Air' },
+      jeddah: { name: 'JEDDAH', lat: 21.5, lon: 39.1, main: false, role: 'Red Sea & Land Partner', transit: 'Est. 2–3 Days → Safaga / Sokhna' },
+      newyork: { name: 'NEW YORK', lat: 40.7, lon: -74.0, main: false, role: 'US East Coast Agency', transit: 'Est. 18–22 Days → Alex / 11h Air' },
+      houston: { name: 'HOUSTON', lat: 29.7, lon: -95.3, main: false, role: 'US Gulf Project Cargo Hub', transit: 'Est. 22–26 Days → Alexandria' },
+      santos: { name: 'SANTOS', lat: -23.9, lon: -46.3, main: false, role: 'LATAM Agri & Bulk Partner', transit: 'Est. 24–28 Days → Alexandria' },
+      durban: { name: 'DURBAN', lat: -29.8, lon: 31.0, main: false, role: 'Southern Africa Port Partner', transit: 'Est. 14–18 Days → Ain Sokhna' },
+      casablanca: { name: 'CASABLANCA', lat: 33.5, lon: -7.6, main: false, role: 'North Africa Partner Desk', transit: 'Est. 6–8 Days → Alexandria' }
+    };
+
+    const routes = [
+      { a: hubs.alex, b: hubs.rotterdam, type: 'sea' }, { a: hubs.alex, b: hubs.hamburg, type: 'sea' },
+      { a: hubs.alex, b: hubs.genoa, type: 'sea' }, { a: hubs.damietta, b: hubs.valencia, type: 'sea' },
+      { a: hubs.alex, b: hubs.newyork, type: 'sea' }, { a: hubs.alex, b: hubs.houston, type: 'sea' },
+      { a: hubs.alex, b: hubs.santos, type: 'sea' }, { a: hubs.alex, b: hubs.casablanca, type: 'sea' },
+      { a: hubs.sokhna, b: hubs.shanghai, type: 'sea' }, { a: hubs.sokhna, b: hubs.singapore, type: 'sea' },
+      { a: hubs.sokhna, b: hubs.busan, type: 'sea' }, { a: hubs.sokhna, b: hubs.mumbai, type: 'sea' },
+      { a: hubs.sokhna, b: hubs.jebelali, type: 'sea' }, { a: hubs.sokhna, b: hubs.durban, type: 'sea' },
+      { a: hubs.cairo, b: hubs.london, type: 'air' }, { a: hubs.cairo, b: hubs.hamburg, type: 'air' },
+      { a: hubs.cairo, b: hubs.newyork, type: 'air' }, { a: hubs.cairo, b: hubs.shanghai, type: 'air' },
+      { a: hubs.cairo, b: hubs.jebelali, type: 'air' }, { a: hubs.cairo, b: hubs.mumbai, type: 'air' },
+      { a: hubs.cairo, b: hubs.alex, type: 'land' }, { a: hubs.cairo, b: hubs.sokhna, type: 'land' },
+      { a: hubs.cairo, b: hubs.safaga, type: 'land' }, { a: hubs.safaga, b: hubs.jeddah, type: 'land' },
+      { a: hubs.jeddah, b: hubs.jebelali, type: 'land' }
+    ];
+
+    let rotY = -0.52, rotX = 0.42, drag = false, lx = 0, ly = 0, pulse = 0;
+    let gMouseX = -999, gMouseY = -999, hoveredHub = null;
+
+    const globeCanvasEl = document.getElementById('globeCanvas');
+    globeCanvasEl.addEventListener('pointerdown', e => { drag = true; lx = e.clientX; ly = e.clientY; });
+    window.addEventListener('pointerup', () => drag = false);
+    globeCanvasEl.addEventListener('pointermove', e => {
+      const r = globeCanvasEl.getBoundingClientRect();
+      gMouseX = e.clientX - r.left;
+      gMouseY = e.clientY - r.top;
+    });
+    globeCanvasEl.addEventListener('pointerleave', () => { gMouseX = -999; gMouseY = -999; hoveredHub = null; });
+    window.addEventListener('pointermove', e => {
+      if (!drag) return;
+      rotY += (e.clientX - lx) * 0.005;
+      rotX = Math.max(-1.1, Math.min(1.1, rotX + (e.clientY - ly) * 0.005));
+      lx = e.clientX; ly = e.clientY;
+    });
+
+    function latLonVec(lat, lon) {
+      const phi = (90 - lat) * Math.PI / 180, theta = (lon + 180) * Math.PI / 180;
+      return [-Math.sin(phi) * Math.cos(theta), Math.cos(phi), Math.sin(phi) * Math.sin(theta)];
+    }
+    function projVec(vx, vy, vz, alt = 1) {
+      const x = vx * radius * alt, y = vy * radius * alt, z = vz * radius * alt;
+      const x1 = x * Math.cos(rotY) - z * Math.sin(rotY), z1 = z * Math.cos(rotY) + x * Math.sin(rotY);
+      const y2 = y * Math.cos(rotX) - z1 * Math.sin(rotX), z2 = z1 * Math.cos(rotX) + y * Math.sin(rotX);
+      return { x: cx + x1, y: cy - y2, z: z2 };
+    }
+    function proj(lat, lon, alt = 1) { const [vx, vy, vz] = latLonVec(lat, lon); return projVec(vx, vy, vz, alt); }
+
+    function drawGlobe() {
+      if (document.getElementById('page-home').classList.contains('active')) {
+        ctx.clearRect(0, 0, width, height);
+        // Pause rotation smoothly when inspecting a port card
+        if (!drag && !hoveredHub) rotY += 0.0014;
+        pulse = (pulse + 0.0065) % 1;
+
+        const glassSphere = ctx.createRadialGradient(cx - radius * 0.35, cy - radius * 0.35, radius * 0.05, cx, cy, radius);
+        glassSphere.addColorStop(0, 'rgba(125, 211, 252, 0.09)');
+        glassSphere.addColorStop(0.55, 'rgba(15, 28, 62, 0.14)');
+        glassSphere.addColorStop(0.88, 'rgba(37, 99, 235, 0.22)');
+        glassSphere.addColorStop(1, 'rgba(235, 107, 45, 0.28)');
+        ctx.beginPath(); ctx.arc(cx, cy, radius, 0, Math.PI * 2); ctx.fillStyle = glassSphere; ctx.fill();
+
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.04)'; ctx.lineWidth = 0.8;
+        for (let lat = -60; lat <= 60; lat += 30) {
+          ctx.beginPath(); let st = false;
+          for (let lon = -180; lon <= 180; lon += 10) { const p = proj(lat, lon); if (p.z > 0) { if (!st) { ctx.moveTo(p.x, p.y); st = true; } else ctx.lineTo(p.x, p.y); } else st = false; }
+          ctx.stroke();
+        }
+        for (let lon = -150; lon <= 180; lon += 30) {
+          ctx.beginPath(); let st = false;
+          for (let lat = -80; lat <= 80; lat += 8) { const p = proj(lat, lon); if (p.z > 0) { if (!st) { ctx.moveTo(p.x, p.y); st = true; } else ctx.lineTo(p.x, p.y); } else st = false; }
+          ctx.stroke();
+        }
+
+        for (let i = 0; i < globePoints.length; i++) {
+          const p = globePoints[i], pr = proj(p.lat, p.lon);
+          if (pr.z >= 0) { ctx.fillStyle = `rgba(241, 245, 249, ${Math.min(0.9, (pr.z / radius) * 0.72 + 0.22)})`; ctx.fillRect(pr.x, pr.y, 1.5, 1.5); }
+          else { ctx.fillStyle = 'rgba(125, 211, 252, 0.085)'; ctx.fillRect(pr.x, pr.y, 1.15, 1.15); }
+        }
+
+        if (coastlineRings.length) {
+          ctx.strokeStyle = 'rgba(125, 211, 252, 0.24)'; ctx.lineWidth = 0.85;
+          coastlineRings.forEach(ring => {
+            ctx.beginPath(); let st = false;
+            ring.forEach(([lon, lat]) => { const p = proj(lat, lon, 1.001); if (p.z > 0) { if (!st) { ctx.moveTo(p.x, p.y); st = true; } else ctx.lineTo(p.x, p.y); } else st = false; });
+            ctx.stroke();
+          });
+        }
+
+        const rimGrad = ctx.createLinearGradient(cx - radius, cy + radius, cx + radius, cy - radius);
+        rimGrad.addColorStop(0, 'rgba(125, 211, 252, 0.85)'); rimGrad.addColorStop(0.45, 'rgba(37, 99, 235, 0.35)');
+        rimGrad.addColorStop(0.8, 'rgba(223, 178, 119, 0.7)'); rimGrad.addColorStop(1, 'rgba(235, 107, 45, 0.95)');
+        ctx.beginPath(); ctx.arc(cx, cy, radius, 0, Math.PI * 2); ctx.lineWidth = 1.9; ctx.strokeStyle = rimGrad; ctx.stroke();
+
+        ctx.beginPath(); ctx.arc(cx, cy, radius * 0.94, Math.PI * 1.08, Math.PI * 1.42);
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.22)'; ctx.lineWidth = 2.5; ctx.lineCap = 'round'; ctx.stroke();
+
+        routes.forEach((rt, idx) => {
+          if (activeGlobeMode !== 'all' && rt.type !== activeGlobeMode) return;
+          const vA = latLonVec(rt.a.lat, rt.a.lon), vB = latLonVec(rt.b.lat, rt.b.lon);
+          const peak = rt.type === 'air' ? 0.22 : (rt.type === 'sea' ? 0.13 : 0.04);
+          const strokeColor = rt.type === 'sea' ? 'rgba(125, 211, 252, 0.52)' : (rt.type === 'air' ? 'rgba(223, 178, 119, 0.62)' : 'rgba(235, 107, 45, 0.85)');
+          ctx.beginPath(); let st = false;
+          for (let s = 0; s <= 30; s++) {
+            const t = s / 30;
+            let vx = vA[0]*(1-t)+vB[0]*t, vy = vA[1]*(1-t)+vB[1]*t, vz = vA[2]*(1-t)+vB[2]*t;
+            const len = Math.hypot(vx, vy, vz) || 1;
+            const p = projVec(vx/len, vy/len, vz/len, 1 + Math.sin(t * Math.PI) * peak);
+            if (p.z > -radius * 0.05) { if (!st) { ctx.moveTo(p.x, p.y); st = true; } else ctx.lineTo(p.x, p.y); } else st = false;
+          }
+          ctx.strokeStyle = strokeColor; ctx.lineWidth = rt.type === 'land' ? 1.8 : 1.15; ctx.stroke();
+
+          const tp = (pulse + idx * 0.13) % 1;
+          let pvx = vA[0]*(1-tp)+vB[0]*tp, pvy = vA[1]*(1-tp)+vB[1]*tp, pvz = vA[2]*(1-tp)+vB[2]*tp;
+          const plen = Math.hypot(pvx, pvy, pvz) || 1;
+          const pp = projVec(pvx/plen, pvy/plen, pvz/plen, 1 + Math.sin(tp * Math.PI) * peak);
+          if (pp.z > 0) {
+            ctx.beginPath(); ctx.arc(pp.x, pp.y, 2.4, 0, Math.PI * 2); ctx.fillStyle = '#fff';
+            ctx.shadowColor = rt.type === 'sea' ? '#7dd3fc' : '#eb6b2d'; ctx.shadowBlur = 10; ctx.fill(); ctx.shadowBlur = 0;
+          }
+        });
+
+        // Detect Hover over Visible Ports
+        let closestHub = null, closestDist = 26;
+        const visiblePorts = [];
+        Object.values(hubs).forEach(port => {
+          const pr = proj(port.lat, port.lon, 1.015);
+          if (pr.z > radius * 0.14) {
+            visiblePorts.push({ port, pr });
+            const d = Math.hypot(gMouseX - pr.x, gMouseY - pr.y);
+            if (d < closestDist) { closestDist = d; closestHub = { port, pr }; }
+          }
+        });
+        hoveredHub = closestHub;
+        globeCanvasEl.style.cursor = hoveredHub ? 'pointer' : (drag ? 'grabbing' : 'grab');
+
+        visiblePorts.forEach(({ port, pr }) => {
+          const isHov = hoveredHub && hoveredHub.port === port;
+          ctx.beginPath(); ctx.arc(pr.x, pr.y, isHov ? 13 : (port.main ? 8.5 : 5.5), 0, Math.PI * 2);
+          ctx.fillStyle = isHov ? 'rgba(255, 255, 255, 0.3)' : (port.main ? 'rgba(235, 107, 45, 0.28)' : 'rgba(125, 211, 252, 0.18)'); ctx.fill();
+          ctx.beginPath(); ctx.arc(pr.x, pr.y, isHov ? 5 : (port.main ? 3.8 : 2.5), 0, Math.PI * 2);
+          ctx.fillStyle = isHov ? '#fff' : (port.main ? '#eb6b2d' : '#7dd3fc'); ctx.fill();
+
+          if (!isHov && (port.main || pr.z > radius * 0.45)) {
+            ctx.font = '600 9.5px "JetBrains Mono", monospace';
+            const bw = ctx.measureText(port.name).width + 13, bh = 18, bx = pr.x - bw / 2, by = pr.y - 24;
+            ctx.fillStyle = 'rgba(6, 10, 18, 0.56)';
+            ctx.strokeStyle = port.main ? 'rgba(223, 178, 119, 0.72)' : 'rgba(255,255,255,0.2)';
+            ctx.lineWidth = 0.9;
+            ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(bx, by, bw, bh, 4); else ctx.rect(bx, by, bw, bh);
+            ctx.fill(); ctx.stroke();
+            ctx.fillStyle = '#f8fafc'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+            ctx.fillText(port.name, pr.x, by + bh / 2 + 0.5);
+          }
+        });
+
+        // Draw Floating Glass Agent & Transit Card for Hovered Port
+        if (hoveredHub) {
+          const { port, pr } = hoveredHub;
+          const cw = 228, ch = 66;
+          const cxBox = Math.min(width - cw - 12, Math.max(12, pr.x - cw / 2));
+          const cyBox = Math.max(46, pr.y - ch - 16);
+
+          ctx.fillStyle = 'rgba(7, 11, 20, 0.88)';
+          ctx.strokeStyle = 'rgba(223, 178, 119, 0.85)';
+          ctx.lineWidth = 1.2;
+          ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(cxBox, cyBox, cw, ch, 10); else ctx.rect(cxBox, cyBox, cw, ch);
+          ctx.fill(); ctx.stroke();
+
+          ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+          ctx.font = '700 11px "JetBrains Mono", monospace';
+          ctx.fillStyle = '#dfb277';
+          ctx.fillText(port.name, cxBox + 12, cyBox + 10);
+
+          ctx.font = '500 10.5px "Plus Jakarta Sans", sans-serif';
+          ctx.fillStyle = '#f8fafc';
+          ctx.fillText(port.role, cxBox + 12, cyBox + 27);
+
+          ctx.font = '500 10px "JetBrains Mono", monospace';
+          ctx.fillStyle = '#7dd3fc';
+          ctx.fillText(port.transit, cxBox + 12, cyBox + 44);
+        }
+      }
+    }
+    let lastGlobeFrame = 0;
+    function drawGlobeFrame(time){
+      if(time-lastGlobeFrame>=40 && !document.hidden){
+        lastGlobeFrame=time;
+        drawGlobe();
+        requestAnimationFrame(drawGlobeFrame);
+      }else if(!document.hidden){
+        requestAnimationFrame(drawGlobeFrame);
+      }
+    }
+    document.addEventListener('visibilitychange',()=>{
+      if(!document.hidden)requestAnimationFrame(drawGlobeFrame);
+    });
+    requestAnimationFrame(drawGlobeFrame);
+
+    /* ============================================================
+       5. BILINGUAL DICTIONARY (EN / AR)
+       ============================================================ */
+    const dict = {
+      en: {
+        top_status: "GLOBAL NETWORK: 5 CONTINENTS • SEA • AIR • LAND • MULTIMODAL",
+        replay_btn: "✦ REPLAY UNVEIL",
+        top_since: "INSTITUTIONAL LOGISTICS • EST. 2016",
+        nav_home: "OVERVIEW", nav_company: "01 COMPANY", nav_leader: "02 LEADERSHIP", nav_impact: "03 IMPACT", nav_cap: "04 CAPABILITIES", nav_cta: "STRATEGIC DESK",
+        hero_eye: "GLOBAL MULTIMODAL TRADE INSTITUTION",
+        hero_h1: "Commanding <em>Every</em><br>Global Corridor &amp;<br>Freight Mode.",
+        hero_p: "From ocean vessels and express air charters to cross-border trucking, cold chain, and heavy project engineering—SLS commands end-to-end global logistics connecting Egypt to all five continents since 2016.",
+        hero_btn1: "SHIPMENT CONTROL & MODES", hero_btn2: "INTERNAL & GLOBAL NETWORK",
+        globe_hint: "HOVER ANY PORT FOR AGENT & TRANSIT INTEL",
+        sc_1: "CERTIFIED PARTNER HUBS", sc_2: "SEA • AIR • LAND • MULTIMODAL", sc_3: "EXECUTED SINCE 2016", sc_4: "ALEX • SOKHNA • DAMIETTA • CAIRO • SAFAGA",
+        pil1_t: "Internal Sync & DNA", pil1_d: "Unified Cairo HQ, Port Taskforce & Field Proof since 2016.",
+        pil2_t: "Waleed Aziz", pil2_d: "Executive vision, briefing & signature governance.",
+        pil3_t: "Alliances & Cases", pil3_d: "External global network, NAFEZA harmony & projects.",
+        pil4_t: "7-Stage Mastery", pil4_d: "Risk prevention blueprint, crisis shield & 10 divisions.",
+        pil5_t: "Shared Success", pil5_d: "We don't broker space—we engineer supply chain certainty.",
+        comp_h1: "Synchronized Internal Command Since 2016",
+        comp_sub: "Why SLS never drops the baton between sales, customs, and port gates: every internal department operates inside one live chain of command.",
+        sync_title: "How Our Internal Units Synchronize Around Your Shipment",
+        lead_h1: "Waleed Aziz — The Vision Behind SLS",
+        lead_sub: "Replacing fragmented shipping habits with disciplined corporate governance and accountable leadership.",
+        lead_quote: "“Scale means nothing without discipline. True logistics leadership is proven when the most complex shipment arrives silently, cleanly, and right on schedule.”",
+        lead_bio1: "Waleed Aziz founded Smart Logistics Solutions in 2016 to build an Egyptian logistics institution operating with multinational rigor across every freight mode—sea, air, overland, and specialized project cargo.",
+        audio_title: "Executive Voice Briefing (0:30)",
+        imp_h1: "Global Alliances & Proven Industrial Execution",
+        imp_sub: "Our operational strength rests on trusted external partnerships—across international agents, shipping corridors, and Egyptian regulatory bodies.",
+        cap_h1: "How SLS Commands Every Mile—Even Under Pressure",
+        cap_sub: "Click any of the 7 lifecycle stages below to inspect how SLS neutralizes operational risks before they ever reach your balance sheet.",
+        bp_title: "7-Stage Risk & Control Protocol",
+        shared_quote: "“Your cargo carries your market reputation. When we assume command of a trade lane, your deadlines and commercial risks become our own.”"
+      },
+      ar: {
+        top_status: "شبكة عالمية: 5 قارات • بحري • جوي • بري • متعدد الوسائط",
+        replay_btn: "✦ إعادة عرض الفتح",
+        top_since: "لوجستيات مؤسسية • تأسست 2016",
+        nav_home: "الرئيسية", nav_company: "01 الشركة", nav_leader: "02 القيادة", nav_impact: "03 الأثر", nav_cap: "04 القدرات", nav_cta: "مكتب العمليات",
+        hero_eye: "مؤسسة عالمية متعددة الوسائط للتجارة الدولية",
+        hero_h1: "قيادة <em>كافة</em><br>المسارات العالمية<br>وأنواع الشحن.",
+        hero_p: "من خطوط الملاحة البحرية والطيران السريع إلى النقل البري العابر للحدود، والشحن المبرد، والمشاريع الثقيلة—تُدير SLS سلاسل الإمداد بين مصر والـ 5 قارات منذ عام 2016.",
+        hero_btn1: "السيطرة على الشحنة والخدمات", hero_btn2: "الترابط الداخلي والخارجي",
+        globe_hint: "قف بالماوس على أي ميناء لعرض الوكيل وزمن العبور",
+        sc_1: "مراكز وكلاء معتمدين", sc_2: "بحري • جوي • بري • متعدد الوسائط", sc_3: "عملية منفذة منذ 2016", sc_4: "الإسكندرية • السخنة • دمياط • القاهرة • سفاجا",
+        pil1_t: "التناغم الداخلي", pil1_d: "ترابط مكتب القاهرة وفرق الموانئ والتوثيق الميداني.",
+        pil2_t: "وليد عزيز", pil2_d: "الرسالة القيادية الصوتية، الرؤية والتوقيع الرسمي.",
+        pil3_t: "التحالفات والأثر", pil3_d: "شبكة الوكلاء الخارجية، نافذة، وقصص النجاح.",
+        pil4_t: "السيطرة في 7 محطات", pil4_d: "منع المخاطر، خطط الطوارئ و10 قطاعات شحن.",
+        pil5_t: "النجاح المشترك", pil5_d: "نحن لا نسمسر مساحات شحن—نحن نصنع يقين سلاسل الإمداد.",
+        comp_h1: "غرفة قيادة داخلية متزامنة منذ عام 2016",
+        comp_sub: "لماذا لا تفقد SLS الاتصال بين المبيعات والجمارك وبوابات الموانئ؟ لأن كل الأقسام تعمل داخل سلسلة قيادة موحدة لحظة بلحظة.",
+        sync_title: "كيف تترابط فرقنا الداخلية لحظياً حول ملف شحنتك",
+        lead_h1: "وليد عزيز — الرؤية القيادية وراء SLS",
+        lead_sub: "استبدال أساليب الشحن المتفرقة بحوكمة مؤسسية منضبطة ومسؤولية تنفيذية واضحة.",
+        lead_quote: "«الحجم وحده لا يكفي بدون انضباط. القيادة الحقيقية تظهر عندما تصل أكثر الشحنات تعقيداً بهدوء ودقة وفي موعدها.»",
+        lead_bio1: "أسس وليد عزيز شركة سمارت لوجيستيكس في عام 2016 لبناء مؤسسة مصرية تعمل بمعايير دولية عبر الشحن البحري والجوي والبري والمشروعات المتخصصة.",
+        audio_title: "الرسالة الصوتية للقيادة (0:30)",
+        imp_h1: "التحالفات العالمية والتنفيذ الصناعي الموثق",
+        imp_sub: "قوة تشغيلنا مبنية على شراكات خارجية موثوقة تشمل الوكلاء الدوليين والمسارات البحرية والجهات المصرية المنظمة.",
+        cap_h1: "كيف تسيطر SLS على كل مرحلة — حتى وقت الأزمات",
+        cap_sub: "اضغط على أي محطة من محطات دورة الشحنة السبعة لاستعراض كيف تمنع SLS المخاطر قبل وصولها لميزان التكلفة.",
+        bp_title: "بروتوكول السيطرة ومنع المخاطر (7 محطات)",
+        shared_quote: "«شحنتك تحمل اسمك في السوق. بمجرد تولينا قيادة مسار شحنتك، تصبح مواعيد تسليمك وتحدياتك التجارية مسؤوليتنا الكاملة.»"
+      }
+    };
+
+    let lang = 'en';
+    const arabicTextMap = {
+      "INTERNAL RELATIONSHIPS • ZERO DISCONNECT":"الترابط الداخلي • صفر انفصال",
+      "UNIT 01":"الوحدة 01",
+      "Cairo HQ & Key Accounts":"مكتب القاهرة والحسابات الرئيسية",
+      "UNIT 02":"الوحدة 02",
+      "Port & Customs Taskforce":"فريق الموانئ والجمارك",
+      "UNIT 03":"الوحدة 03",
+      "ACID Desk & Inland Fleet":"فريق ACID والأسطول الداخلي",
+      "FIELD VERIFICATION • REAL OPERATIONS":"التحقق الميداني • عمليات حقيقية",
+      "Alexandria & Sokhna Port Gates":"بوابات الإسكندرية والسخنة",
+      "On-ground customs supervision":"إشراف جمركي ميداني",
+      "Cairo Operations Command":"قيادة العمليات بالقاهرة",
+      "ACID & NAFEZA pre-arrival desk":"مكتب ACID ونافذة قبل الوصول",
+      "Documented Execution Proof":"إثبات توثيق التنفيذ",
+      "Redacted B/L & Project Handovers":"بوليصات محررة وتسليمات مشروعات",
+      "ILLUSTRATIVE STOCK PREVIEW":"معاينة مخزونية توضيحية",
+      "Illustrative preview of container inspection and port clearance operations. Replace with verified company photography when available.":"معاينة توضيحية لفحص حاوية وتخليص موانئ؛ تُستبدل بصور الشركة المعتمدة عند توفرها.",
+      "Illustrative preview of warehouse and dispatch operations. Replace with authorized office and team photography later.":"معاينة توضيحية للتخزين والتوزيع؛ تُستبدل بصور المكتب والفريق المصرح بها لاحقاً.",
+      "Illustrative industrial and project-cargo visual. Verified loading and handover photos will replace this stock preview.":"صورة توضيحية لمشروعات وشحنات صناعية؛ تُستبدل بصور تحميل وتسليم موثقة.",
+      "05 — SHARED SUCCESS DOCTRINE":"05 — عقيدة النجاح المشترك",
+      "EXECUTIVE LEADERSHIP":"القيادة التنفيذية",
+      "Executive Voice Briefing (0:30)":"الرسالة الصوتية للقيادة (0:30)",
+      "WALEED AZIZ • LEADERSHIP NOTE":"وليد عزيز • كلمة قيادية",
+      "FOUNDER & CEO • SLS":"المؤسس والرئيس التنفيذي • SLS",
+      "2016 — INSTITUTIONAL LAUNCH":"2016 • الانطلاق المؤسسي",
+      "Founding of Smart Logistics Solutions":"تأسيس سمارت لوجيستيكس",
+      "2019–2022 — FULL-SPECTRUM EXPANSION":"2019–2022 • توسع متكامل",
+      "5 Egyptian Gateways & Specialized Divisions":"خمس بوابات مصرية وأقسام متخصصة",
+      "PRESENT — GLOBAL ENTERPRISE ERA":"الحاضر • عصر المؤسسة العالمية",
+      "5-Continent Network & Digital Clarity":"شبكة خمس قارات ووضوح رقمي",
+      "EXTERNAL ALLIANCES & IMPACT":"تحالفات خارجية وأثر",
+      "03 — EXTERNAL ECOSYSTEM & MEASURED IMPACT":"03 — النظام الخارجي والأثر القابل للقياس",
+      "EXTERNAL RELATIONSHIPS • GLOBAL & REGULATORY MESH":"العلاقات الخارجية • شبكة عالمية وتنظيمية",
+      "ALL CASE FILES":"كل ملفات الحالات",
+      "OCEAN & HEAVY PROJECT":"البحري والمشروعات الثقيلة",
+      "AIR & COLD CHAIN":"الجوي والسلاسل المبردة",
+      "MULTIMODAL & ACID":"متعدد الوسائط وACID",
+      "04 — SHIPMENT MASTERY & CAPABILITIES":"04 — إتقان الشحن والقدرات",
+      "SHIPMENT ANATOMY • INTERACTIVE CONTROL MAP":"تشريح الشحنة • خريطة سيطرة تفاعلية",
+      "SELECT A STAGE TO INSPECT PROTOCOL":"اختر مرحلة لفحص البروتوكول",
+      "Supplier Pickup":"استلام المورد",
+      "ACID & Docs Audit":"تدقيق ACID والمستندات",
+      "Vessel / Air Uplift":"تحميل سفينة أو طائرة",
+      "Corridor Transit":"عبور المسار",
+      "Port Arrival":"الوصول للميناء",
+      "Customs & GOEIC":"الجمارك وGOEIC",
+      "Factory Handover":"تسليم المصنع",
+      "COMMON INDUSTRY VULNERABILITY":"نقاط ضعف متكررة في السوق",
+      "SLS SOVEREIGN CONTROL PROTOCOL":"بروتوكول السيطرة لدى SLS",
+      "RESILIENCE & CONTINGENCY • WHEN CORRIDORS SHIFT":"المرونة والطوارئ • عند تغير المسارات",
+      "CLIENT UTILITIES":"أدوات العميل",
+      "Demo Tracking & Volumetric Estimator":"تتبع تجريبي وحاسبة الحجم",
+      "VERIFY DEMO STATUS":"تحقق من الحالة التجريبية",
+      "VOLUME / AIR WT":"الحجم / الوزن الجوي",
+      "EXECUTIVE COMMERCIAL DESK":"مكتب التواصل التنفيذي",
+      "Strategic Operations Briefing":"إحاطة عمليات استراتيجية",
+      "INITIATE DIVISION BRIEFING →":"ابدأ إحاطة القسم ←",
+      "KPI Snapshot":"ملخص المؤشرات",
+      "All Modes":"كل الوسائط",
+      "5 Hubs":"5 محاور",
+      "Operations Executed Since 2016*":"عمليات منفذة منذ عام 2016*",
+      "Active Global Trade Corridors":"ممرات تجارية عالمية نشطة",
+      "Alexandria • Sokhna • Damietta • Cairo • Safaga":"الإسكندرية • السخنة • دمياط • القاهرة • سفاجا",
+      "Sea, Air, Land, Reefer, DG & OOG":"بحري • جوي • بري • مبرد • مواد خطرة • غير قياسي",
+      "01 • OVERSEAS NETWORK":"01 • شبكة خارجية",
+      "5-Continent Partner Agencies":"وكالات شريكة في خمس قارات",
+      "02 • CARRIER & AIRLINE ACCESS":"02 • خطوط وناقلات جوية",
+      "Multi-Carrier Space Allocation":"تخصيص مساحة لعدة ناقلات",
+      "03 • REGULATORY HARMONY":"03 • التنسيق التنظيمي",
+      "Egyptian Trade Authorities":"الجهات المصرية المنظمة للتجارة",
+      "NAFEZA PLATFORM":"منصة نافذة",
+      "ACID PRE-CLEARANCE":"تخليص ACID مسبق",
+      "EGYPTIAN CUSTOMS":"الجمارك المصرية",
+      "GOEIC INSPECTION":"معاينة GOEIC",
+      "PROTOCOL A • ROUTE DISRUPTION":"البروتوكول أ • تعطل المسار",
+      "Multi-Port Redundancy":"تنويع الموانئ",
+      "PROTOCOL B • URGENT DEADLINES":"البروتوكول ب • مواعيد عاجلة",
+      "Sea-to-Air Split Uplift":"تحويل جوي تقسيمياً من البحر",
+      "PROTOCOL C • DEMURRAGE SHIELD":"البروتوكول ج • درع الأرضيات",
+      "Pre-Arrival Detention Control":"التحكم في الحجز قبل الوصول",
+      "Ocean Freight (FCL / LCL / Bulk)":"الشحن البحري (FCL / LCL / Bulk)",
+      "Air Freight (Express & Charter)":"الشحن الجوي السريع والعارض",
+      "Overland & GCC Cross-Border Trucking":"النقل البري عبر الخليج والحدود",
+      "Multimodal (Sea-Air & Sea-Land)":"النقل متعدد الوسائط",
+      "Reefer & Cold Chain Logistics":"سلاسل التبريد والشحن المبرد",
+      "Project, Breakbulk & OOG Cargo":"مشروعات وبضائع ثقيلة وغير قياسية",
+      "Dangerous Goods (IMO / IATA DG)":"البضائع الخطرة (IMO / IATA DG)",
+      "Customs, ACID & NAFEZA Brokerage":"التخليص الجمركي وACID ونافذة",
+      "Bonded Warehousing & Consolidation":"التخزين الجمركي والتجميع",
+      "Door-to-Door (DDP) & All-Risk Insurance":"من الباب للباب DDP والتأمين الشامل"
+    };
+    function applyArabicStaticText(){
+      document.querySelectorAll('h1,h2,h3,h4,p,strong,small,span,button,label,div.eyebrow').forEach(el=>{
+        if(el.closest('script,style'))return;
+        if(el.hasAttribute('data-i18n'))return;
+        if(el.children.length)return;
+        const text=el.textContent.trim();
+        if(!el.dataset.englishText)el.dataset.englishText=text;
+        if(lang==='ar'&&arabicTextMap[text])el.textContent=arabicTextMap[text];
+        else if(lang==='en')el.textContent=el.dataset.englishText;
+      });
+    }
+    document.getElementById('langBtn').addEventListener('click', () => {
+      lang = lang === 'en' ? 'ar' : 'en';
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const k = el.getAttribute('data-i18n');
+        if (dict[lang][k]) el.innerHTML = dict[lang][k];
+      });
+      applyArabicStaticText();
+      const syncActive=document.querySelector('.sync-node.active');
+      if(syncActive)selectSyncUnit([...document.querySelectorAll('.sync-node')].indexOf(syncActive),syncActive);
+      const stageActive=document.querySelector('.stage-node.active');
+      if(stageActive)selectStage([...document.querySelectorAll('.stage-node')].indexOf(stageActive),stageActive);
+      const serviceActive=document.querySelector('.srv-btn.active');
+      if(serviceActive)selectService([...document.querySelectorAll('.srv-btn')].indexOf(serviceActive),serviceActive);
+    });
+  </script>
+</body>
+</html>
