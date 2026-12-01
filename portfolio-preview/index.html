@@ -7,78 +7,79 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <link rel="preload" as="image" href="portfolio-assets/mohamed-taher.jpeg" fetchpriority="high">
   <style>
     :root {
-      --bg: #03040b;
-      --glass: rgba(8, 12, 30, 0.74);
-      --border: rgba(137, 153, 255, 0.18);
-      --accent: #8b7cff;
-      --accent-rgb: 139, 124, 255;
-      --accent-hi: #c5c6ff;
-      --glow: rgba(119, 96, 255, 0.28);
-      --aborder: rgba(143, 130, 255, 0.45);
-      --soft: #aab3d2;
-      --nebula-a: rgba(92, 63, 255, 0.24);
-      --nebula-b: rgba(37, 173, 255, 0.17);
-      --nebula-c: rgba(188, 65, 225, 0.13);
-      --pointer-x: 50%;
-      --pointer-y: 32%;
+      --bg: #000;
+      --glass: rgba(13, 13, 13, .92);
+      --border: rgba(255, 255, 255, .11);
+      --accent: #d6d6d6;
+      --accent-rgb: 214, 214, 214;
+      --accent-hi: #f5f5f5;
+      --glow: rgba(255, 255, 255, .08);
+      --aborder: rgba(255, 255, 255, .27);
+      --soft: #a1a1a1;
       --fd: 'Syne', 'Cairo', system-ui, sans-serif;
       --fb: 'Plus Jakarta Sans', 'Cairo', system-ui, sans-serif;
       --fm: 'JetBrains Mono', ui-monospace, monospace;
     }
-    body[data-theme="cosmic"] { --accent: #8b7cff; --accent-rgb: 139, 124, 255; --accent-hi: #c5c6ff; --glow: rgba(119,96,255,.28); --aborder: rgba(143,130,255,.45); --nebula-a: rgba(92,63,255,.24); --nebula-b: rgba(37,173,255,.17); --nebula-c: rgba(188,65,225,.13); }
-    body[data-theme="sapphire"] { --accent: #55dcff; --accent-rgb: 85, 220, 255; --accent-hi: #c4f6ff; --glow: rgba(39,180,255,.26); --aborder: rgba(85,220,255,.42); --nebula-a: rgba(23,110,255,.22); --nebula-b: rgba(30,220,235,.16); --nebula-c: rgba(98,86,255,.13); }
-    body[data-theme="crimson"] { --accent: #ff65bd; --accent-rgb: 255, 101, 189; --accent-hi: #ffd1ed; --glow: rgba(255,70,167,.23); --aborder: rgba(255,101,189,.4); --nebula-a: rgba(145,43,207,.23); --nebula-b: rgba(43,119,255,.15); --nebula-c: rgba(255,70,167,.13); }
-    body[data-theme="champagne"] { --accent: #d9b678; --accent-rgb: 217, 182, 120; --accent-hi: #f2dab0; --glow: rgba(217,182,120,.24); --aborder: rgba(217,182,120,.36); }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { overflow-x: hidden; background: var(--bg); scroll-behavior: smooth; }
     html.scene-nav-scroll { scroll-behavior: auto !important; }
     body { position: relative; isolation: isolate; font-family: var(--fb); background: transparent; color: #f8fafc; font-size: 13.5px; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
-    .galaxy-wash, .galaxy-canvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-    .galaxy-wash { z-index: 0; background: radial-gradient(circle at var(--pointer-x) var(--pointer-y), rgba(var(--accent-rgb),.11), transparent 25%), radial-gradient(ellipse at 16% 18%, var(--nebula-a), transparent 42%), radial-gradient(ellipse at 84% 60%, var(--nebula-b), transparent 44%), radial-gradient(ellipse at 48% 108%, var(--nebula-c), transparent 45%), linear-gradient(180deg,#03040b 0%,#080b1b 52%,#03040b 100%); background-size: 140% 140%; animation: nebula-drift 34s ease-in-out infinite alternate; }
-    .galaxy-canvas { z-index: 1; opacity: .8; mix-blend-mode: screen; }
-    .site-shell { position: relative; z-index: 2; min-height: 100vh; opacity: 0; filter: blur(7px); transition: opacity .9s ease, filter 1s ease; }
-    body.site-ready .site-shell { opacity: 1; filter: none; }
-    .cosmic-progress { position: fixed; inset: 0 auto auto 0; z-index: 1001; width: 100%; height: 2px; transform: scaleX(var(--scroll-progress,0)); transform-origin: left center; background: linear-gradient(90deg,#61e7ff,var(--accent),#d47dff); box-shadow: 0 0 12px var(--accent), 0 0 24px rgba(var(--accent-rgb),.55); pointer-events: none; }
+    .galaxy-wash { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; background: radial-gradient(ellipse at 50% 0%,rgba(255,255,255,.035),transparent 38%),linear-gradient(180deg,#050505 0%,#000 55%,#050505 100%); }
+    .galaxy-wash::before,.galaxy-wash::after { content: ''; position: absolute; inset: -12% 0; pointer-events: none; }
+    .galaxy-wash::before { opacity: .24; transform: translate3d(0,var(--bg-drift,0px),0); background-image: radial-gradient(1px 1px at 12% 18%,rgba(255,255,255,.76) 50%,transparent 100%),radial-gradient(1px 1px at 76% 34%,rgba(255,255,255,.62) 50%,transparent 100%),radial-gradient(1.5px 1.5px at 42% 73%,rgba(255,255,255,.58) 50%,transparent 100%),radial-gradient(1px 1px at 91% 82%,rgba(255,255,255,.7) 50%,transparent 100%),radial-gradient(1px 1px at 28% 52%,rgba(255,255,255,.48) 50%,transparent 100%); background-size: 340px 310px,430px 390px,520px 470px,390px 420px,470px 360px; }
+    .galaxy-wash::after { opacity: .12; background-image: linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px); background-size: 72px 72px; mask-image: radial-gradient(ellipse at 50% 45%,#000 0%,transparent 78%); }
+    .pointer-glow { position: fixed; z-index: 1; top: 0; left: 0; width: min(52vw,560px); height: min(52vw,560px); border-radius: 50%; pointer-events: none; opacity: .3; transform: translate3d(-1000px,-1000px,0); background: radial-gradient(circle,rgba(232,232,232,.16) 0%,rgba(162,162,162,.07) 34%,transparent 72%); will-change: transform,opacity; transition: opacity .32s ease; }
+    body.pointer-active .pointer-glow { opacity: .88; }
+    .site-shell { position: relative; z-index: 2; min-height: 100vh; opacity: 0; transition: opacity .42s ease; }
+    body.site-ready .site-shell { opacity: 1; }
+    .cosmic-progress { position: fixed; inset: 0 auto auto 0; z-index: 1001; width: 100%; height: 2px; transform: scaleX(var(--scroll-progress,0)); transform-origin: left center; background: linear-gradient(90deg,#777,var(--accent),#fff); box-shadow: 0 0 8px rgba(255,255,255,.18); pointer-events: none; }
     html[dir="rtl"] .cosmic-progress { transform-origin: right center; }
-    @keyframes nebula-drift { from { background-position: 0% 0%; } to { background-position: 100% 100%; } }
     .container { width: 100%; max-width: 1060px; margin: 0 auto; padding: 0 22px; position: relative; z-index: 2; }
 
     /* Preloader */
-    .preloader { position: fixed; inset: 0; z-index: 999; overflow: hidden; background: radial-gradient(ellipse at 50% 40%,rgba(37,34,94,.32),transparent 48%),rgba(3,4,11,.97); display: flex; flex-direction: column; align-items: center; justify-content: center; transition: opacity .75s, visibility .75s; }
+    .preloader { position: fixed; inset: 0; z-index: 999; overflow: hidden; background: #000; display: flex; flex-direction: column; align-items: center; justify-content: center; transition: opacity .38s, visibility .38s; }
     .preloader.hide { opacity: 0; visibility: hidden; pointer-events: none; }
-    .pre-spot { position: absolute; width: min(62vw,560px); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, var(--glow), transparent 70%); filter: blur(65px); }
-    .intro-canvas { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; }
-    .intro-lockup { position: absolute; z-index: 2; top: 72%; left: 50%; width: min(90vw,540px); text-align: center; opacity: 0; filter: blur(8px); transform: translate(-50%,12px); transition: opacity .8s ease,filter .8s ease,transform .8s cubic-bezier(.16,1,.3,1); }
-    .intro-lockup.revealed { opacity: 1; filter: blur(0); transform: translate(-50%,0); }
-    .intro-kicker { color: #72eaff; font: 9px var(--fm); letter-spacing: .28em; margin-bottom: 10px; }
-    .intro-name { color: #f4f3ff; font: 800 clamp(18px,3vw,27px)/1.1 var(--fd); letter-spacing: .2em; }
-    .intro-name span { background: linear-gradient(100deg,#67eaff,var(--accent),#d98cff); color: transparent; background-clip: text; }
+    .intro-portrait { position: absolute; z-index: 1; top: 40%; left: 50%; width: min(30vw,260px); max-width: 76vw; aspect-ratio: 3/4; overflow: hidden; transform: translate(-50%,-50%); border: 1px solid rgba(255,255,255,.24); background: #090909; box-shadow: 0 22px 64px rgba(0,0,0,.72),0 0 0 7px rgba(255,255,255,.018); }
+    .intro-portrait img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 26%; opacity: 0; clip-path: inset(100% 0 0); }
+    .intro-placeholder { position: absolute; inset: 0; display: grid; place-items: center; color: rgba(255,255,255,.4); font: 800 24px var(--fd); letter-spacing: .18em; }
+    .intro-portrait.is-ready img { animation: portrait-reveal 1.1s cubic-bezier(.2,.8,.2,1) both; }
+    .intro-portrait::before,.intro-portrait::after { content: ''; position: absolute; z-index: 2; inset: 0; pointer-events: none; opacity: 0; }
+    .intro-portrait::before { background: repeating-linear-gradient(0deg,transparent 0 7px,rgba(255,255,255,.16) 7px 8px); }
+    .intro-portrait::after { background: linear-gradient(180deg,transparent 36%,rgba(255,255,255,.42) 50%,transparent 64%); transform: translateY(-100%); }
+    .intro-portrait.is-ready::before { animation: portrait-lines 1.1s ease both; }
+    .intro-portrait.is-ready::after { animation: portrait-scan 1.1s cubic-bezier(.2,.8,.2,1) both; }
+    @keyframes portrait-reveal { 0% { opacity: 0; clip-path: inset(100% 0 0); } 55% { opacity: .8; clip-path: inset(28% 0 0); } 100% { opacity: 1; clip-path: inset(0); } }
+    @keyframes portrait-lines { 0%,35% { opacity: .42; } 100% { opacity: 0; } }
+    @keyframes portrait-scan { 0% { opacity: 0; transform: translateY(-100%); } 30% { opacity: .8; } 100% { opacity: 0; transform: translateY(100%); } }
+    .intro-lockup { position: absolute; z-index: 2; top: 71%; left: 50%; width: min(90vw,540px); text-align: center; opacity: 0; transform: translate3d(-50%,8px,0); transition: opacity .42s ease,transform .5s cubic-bezier(.2,.8,.2,1); }
+    .intro-lockup.revealed { opacity: 1; transform: translate3d(-50%,0,0); }
+    .intro-kicker { color: #aaa; font: 9px var(--fm); letter-spacing: .24em; margin-bottom: 10px; }
+    .intro-name { color: #f4f4f4; font: 800 clamp(18px,3vw,27px)/1.1 var(--fd); letter-spacing: .18em; }
+    .intro-name span { background: linear-gradient(100deg,#fff,#aaa,#eee); color: transparent; background-clip: text; }
     .intro-sub { color: var(--soft); font: 9px var(--fm); letter-spacing: .18em; margin-top: 9px; }
     .intro-status { color: var(--accent-hi); font: 8px var(--fm); letter-spacing: .16em; margin-top: 14px; min-height: 12px; }
     .pre-foot { position: absolute; z-index: 3; bottom: 24px; left: 28px; right: 28px; display: flex; justify-content: space-between; align-items: center; gap: 18px; font-family: var(--fm); font-size: 9px; color: var(--soft); }
     .intro-progress { display: grid; grid-template-columns: auto minmax(70px,220px) 32px; align-items: center; gap: 11px; }
-    .intro-progress-label { color: rgba(210,220,255,.58); letter-spacing: .14em; }
+    .intro-progress-label { color: rgba(255,255,255,.56); letter-spacing: .14em; }
     .pre-bar { width: 100%; height: 2px; background: rgba(255,255,255,.12); overflow: hidden; }
-    .pre-fill { width: 0; height: 100%; background: linear-gradient(90deg,#61e7ff,var(--accent),#d98cff); box-shadow: 0 0 10px var(--accent); transition: width .1s linear; }
+    .pre-fill { width: 100%; height: 100%; transform: scaleX(0); transform-origin: left; background: linear-gradient(90deg,#777,var(--accent),#fff); transition: transform .08s linear; }
+    html[dir="rtl"] .pre-fill { transform-origin: right; }
     .intro-percent { color: var(--accent-hi); text-align: right; }
-    .skip-btn { border: 1px solid rgba(255,255,255,.18); border-radius: 999px; padding: 8px 13px; background: rgba(9,12,30,.55); color: #fff; font: 9px var(--fm); letter-spacing: .12em; cursor: pointer; transition: border-color .25s,color .25s; }
+    .skip-btn { border: 1px solid rgba(255,255,255,.22); border-radius: 999px; padding: 8px 13px; background: #080808; color: #fff; font: 9px var(--fm); letter-spacing: .12em; cursor: pointer; transition: border-color .2s,color .2s; }
     .skip-btn:hover { border-color: var(--accent); color: var(--accent-hi); }
-    .scene-warp { position: fixed; inset: 0; z-index: 998; overflow: hidden; opacity: 0; visibility: hidden; pointer-events: none; background: radial-gradient(ellipse at 50% 48%,rgba(var(--accent-rgb),.14),transparent 55%); }
-    .scene-warp::before,.scene-warp::after { content: ''; position: absolute; inset: 0; opacity: 0; }
-    .scene-warp::before { background: repeating-linear-gradient(90deg,transparent 0 7.5vw,rgba(130,225,255,.17) 7.55vw,transparent 7.62vw),linear-gradient(110deg,transparent 34%,rgba(111,231,255,.62) 49%,rgba(174,130,255,.34) 51%,transparent 66%); transform: translateX(-8%); }
-    .scene-warp::after { background: repeating-linear-gradient(0deg,transparent 0 8px,rgba(164,176,255,.055) 9px,transparent 10px); transform: scaleY(.1); }
-    .scene-warp.active { visibility: visible; animation: warp-flash .95s ease both; }
-    .scene-warp.active::before { animation: warp-threads .95s cubic-bezier(.16,1,.3,1) both; }
-    .scene-warp.active::after { animation: warp-grid .95s ease both; }
-    @keyframes warp-flash { 0%,100% { opacity: 0; } 20%,62% { opacity: 1; } }
-    @keyframes warp-threads { 0% { opacity: 0; transform: translateX(-18%); } 25% { opacity: .8; } 100% { opacity: 0; transform: translateX(18%); } }
-    @keyframes warp-grid { 0%,100% { opacity: 0; transform: scaleY(.1); } 30%,65% { opacity: .75; transform: scaleY(1); } }
+    .scene-warp { position: fixed; inset: 0; z-index: 998; overflow: hidden; opacity: 0; visibility: hidden; pointer-events: none; }
+    .scene-warp::before { content: ''; position: absolute; inset: 0; opacity: 0; background: repeating-linear-gradient(90deg,transparent 0 8vw,rgba(255,255,255,.035) 8.08vw,transparent 8.16vw),linear-gradient(110deg,transparent 43%,rgba(255,255,255,.3) 49.8%,rgba(255,255,255,.07) 50.3%,transparent 58%); transform: translateX(-18%); }
+    .scene-warp.active { visibility: visible; animation: warp-flash .58s ease both; }
+    .scene-warp.active::before { animation: warp-threads .58s cubic-bezier(.2,.8,.2,1) both; }
+    @keyframes warp-flash { 0%,100% { opacity: 0; } 28%,60% { opacity: .8; } }
+    @keyframes warp-threads { 0% { opacity: 0; transform: translateX(-18%); } 24% { opacity: .7; } 100% { opacity: 0; transform: translateX(18%); } }
 
     /* Glass Cards */
-    .glass { position: relative; overflow: hidden; background: var(--glass); backdrop-filter: blur(22px) saturate(145%); -webkit-backdrop-filter: blur(22px) saturate(145%); border: 1px solid var(--border); border-top-color: rgba(255,255,255,.2); box-shadow: 0 18px 46px rgba(0,0,0,.86), inset 0 1px 0 rgba(255,255,255,.12); border-radius: 16px; transition: transform .35s cubic-bezier(.16,1,.3,1), border-color .35s; }
+    .glass { position: relative; overflow: hidden; background: var(--glass); border: 1px solid var(--border); border-top-color: rgba(255,255,255,.16); box-shadow: 0 14px 34px rgba(0,0,0,.62), inset 0 1px 0 rgba(255,255,255,.08); border-radius: 16px; transition: transform .28s cubic-bezier(.2,.8,.2,1), border-color .28s; }
     .glass::before { content: ''; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(260px circle at var(--mx,50%) var(--my,50%), var(--glow), transparent 55%); opacity: 0; transition: opacity .3s; }
     .glass:hover::before { opacity: 1; }
     .glass:hover { border-color: var(--aborder); }
@@ -91,23 +92,21 @@
     .rail a:hover { background: var(--accent); color: #050507; border-color: var(--accent); }
 
     .nav-wrap { position: sticky; top: 12px; z-index: 60; padding: 0 18px; }
-    .nav-pill { max-width: 1040px; margin: 0 auto; padding: 6px 12px; border-radius: 999px; background: rgba(9,10,14,.8); backdrop-filter: blur(22px); border: 1px solid rgba(255,255,255,.14); box-shadow: 0 12px 35px rgba(0,0,0,.85); display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .nav-pill { max-width: 1040px; margin: 0 auto; padding: 6px 12px; border-radius: 999px; background: rgba(8,8,8,.96); border: 1px solid rgba(255,255,255,.14); box-shadow: 0 10px 28px rgba(0,0,0,.72); display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .nav-logo { width: 30px; height: 30px; border-radius: 50%; background: rgba(255,255,255,.06); border: 1px solid var(--aborder); display: grid; place-items: center; font-family: var(--fd); font-weight: 800; font-size: 11px; color: var(--accent-hi); text-decoration: none; }
     .nav-links { display: flex; gap: 2px; }
     .nav-a { color: var(--soft); text-decoration: none; font-family: var(--fm); font-size: 10px; padding: 6px 11px; border-radius: 999px; cursor: pointer; transition: .25s; }
     .nav-a:hover { color: #fff; }
-    .nav-a.active { background: var(--accent); color: #050507; font-weight: 700; }
+    .nav-a.active { background: var(--accent); color: #050507; font-weight: 700; transform: translateY(-1px) scale(1.03); box-shadow: 0 3px 12px rgba(255,255,255,.14); }
     .nav-right { display: flex; align-items: center; gap: 6px; }
-    .dots { display: flex; gap: 5px; padding: 4px 7px; border-radius: 999px; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.1); }
-    .dot { width: 10px; height: 10px; border-radius: 50%; border: 1px solid rgba(255,255,255,.45); cursor: pointer; }
     .nbtn { padding: 6px 10px; border-radius: 999px; border: 1px solid rgba(255,255,255,.18); background: rgba(255,255,255,.05); color: #fff; font-family: var(--fm); font-size: 9.5px; cursor: pointer; text-decoration: none; }
     .nbtn-acc { background: var(--accent); color: #050507; font-weight: 700; border-color: var(--accent); }
 
     /* Hero + Hanging 3D Lanyard */
     .hero-sec { position: relative; padding: 20px 0 14px; }
-    .hero-spot { position: absolute; right: -30px; top: 20px; width: 480px; height: 450px; border-radius: 50%; background: radial-gradient(circle, var(--glow), transparent 70%); filter: blur(55px); pointer-events: none; z-index: 0; }
+    .hero-spot { position: absolute; right: -30px; top: 20px; width: 480px; height: 450px; border-radius: 50%; background: radial-gradient(circle,rgba(255,255,255,.045),transparent 70%); pointer-events: none; z-index: 0; }
     html[dir="rtl"] .hero-spot { right: auto; left: -30px; }
-    .hero-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 28px; align-items: center; min-height: 500px; will-change: transform, opacity, filter; transform: translate3d(var(--hero-x,0px),calc(var(--scroll-y,0px) + var(--hero-y,0px)),0) scale(var(--scroll-scale,1)); opacity: var(--scroll-opacity,1); filter: blur(var(--scroll-blur,0px)); }
+    .hero-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 28px; align-items: center; min-height: 500px; }
     .kicker { font-family: var(--fm); font-size: 10px; color: var(--accent); letter-spacing: .14em; margin-bottom: 10px; display: inline-flex; align-items: center; gap: 8px; }
     .kicker::before { content: ''; width: 18px; height: 1px; background: var(--accent); }
     .hero-h1 { font-family: var(--fd); font-size: clamp(1.8rem, 3.2vw, 2.75rem); font-weight: 800; line-height: 1.12; letter-spacing: -.02em; margin-bottom: 14px; }
@@ -131,19 +130,12 @@
     @keyframes sway { 0%,100% { transform: rotate(-1.4deg); } 50% { transform: rotate(1.4deg); } }
     .flipper { width: 255px; height: 350px; position: relative; transform-style: preserve-3d; transition: transform .8s cubic-bezier(.16,1,.3,1); }
     .pendulum:hover .flipper, .pendulum.flipped .flipper { transform: rotateY(180deg); }
-    .id-face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 16px; padding: 14px; background: rgba(10,11,15,.86); backdrop-filter: blur(22px); border: 1px solid var(--aborder); box-shadow: 0 24px 60px rgba(0,0,0,.9), inset 0 1px 0 rgba(255,255,255,.18); display: flex; flex-direction: column; justify-content: space-between; }
+    .id-face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 16px; padding: 14px; background: rgba(10,10,10,.98); border: 1px solid var(--aborder); box-shadow: 0 20px 48px rgba(0,0,0,.78), inset 0 1px 0 rgba(255,255,255,.12); display: flex; flex-direction: column; justify-content: space-between; }
     .id-slot { width: 44px; height: 5px; border-radius: 99px; background: #030305; border: 1px solid rgba(255,255,255,.25); margin: 0 auto 8px; }
     .id-pic { position: relative; width: 100%; height: 185px; border-radius: 10px; overflow: hidden; background: #06070a; border: 1px solid rgba(255,255,255,.14); }
     .id-pic img { width: 100%; height: 100%; object-fit: cover; object-position: center 32%; filter: saturate(.9) contrast(1.03); }
     .id-vig { position: absolute; inset: 0; background: radial-gradient(circle at 50% 35%, transparent 45%, rgba(5,5,7,.88) 98%); pointer-events: none; }
     .id-empty { position: absolute; inset: 0; z-index: 2; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 6px; font-family: var(--fm); font-size: 9px; color: var(--accent-hi); }
-    .portrait-mesh { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; pointer-events: none; mix-blend-mode: screen; opacity: .78; }
-    .sync-photo.portrait-assembling { animation: portrait-build 2.4s cubic-bezier(.16,1,.3,1) both; }
-    @keyframes portrait-build {
-      0% { opacity: .08; filter: grayscale(1) contrast(1.7) brightness(1.8) blur(12px); clip-path: inset(100% 0 0 0); }
-      42% { opacity: .72; filter: grayscale(.5) contrast(1.35) brightness(1.25) blur(2px); clip-path: inset(0 0 24% 0); }
-      100% { opacity: 1; filter: saturate(.9) contrast(1.03); clip-path: inset(0); }
-    }
     .id-back { transform: rotateY(180deg); align-items: center; text-align: center; }
     .card-contact { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 16px; border: 1px solid var(--aborder); border-radius: 999px; background: rgba(var(--accent-rgb),.12); color: var(--accent-hi); font-family: var(--fm); font-size: 10px; text-decoration: none; }
     .chips { display: flex; gap: 5px; flex-wrap: wrap; justify-content: center; }
@@ -161,30 +153,25 @@
 
     /* Sections & Scroll Animations */
     .sec { padding: 48px 0; position: relative; z-index: 4; }
-    .scroll-sec::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: linear-gradient(90deg,transparent,#61e7ff,var(--accent),transparent); box-shadow: 0 0 14px var(--glow); transform: scaleX(0); transform-origin: left; transition: transform 1.1s cubic-bezier(.16,1,.3,1); pointer-events: none; }
-    .scroll-sec::after { content: ''; position: absolute; z-index: 5; top: 0; bottom: 0; left: -3%; width: 1px; opacity: 0; background: linear-gradient(180deg,transparent,#83eaff 18%,#fff 50%,var(--accent) 82%,transparent); box-shadow: 0 0 10px #83eaff,0 0 24px var(--accent); pointer-events: none; }
-    .scroll-sec.in-view { animation: section-materialize .9s cubic-bezier(.16,1,.3,1) both; }
+    .scroll-sec::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: linear-gradient(90deg,transparent,#777,var(--accent),transparent); transform: scaleX(0); transform-origin: left; transition: transform .48s cubic-bezier(.2,.8,.2,1); pointer-events: none; }
+    .scroll-sec.in-view { animation: section-materialize .68s cubic-bezier(.2,.8,.2,1) both; }
     .scroll-sec.in-view::before { transform: scaleX(1); }
-    .scroll-sec.in-view::after { animation: section-weave .95s cubic-bezier(.16,1,.3,1) both; }
     html[dir="rtl"] .scroll-sec::before { transform-origin: right; }
-    @keyframes section-materialize { 0% { opacity: .42; filter: blur(9px) brightness(1.5); } 100% { opacity: 1; filter: blur(0) brightness(1); } }
-    @keyframes section-weave { 0% { left: -3%; opacity: 0; } 24% { opacity: .9; } 100% { left: 103%; opacity: 0; } }
-    html[dir="rtl"] .scroll-sec.in-view::after { animation-name: section-weave-rtl; }
-    @keyframes section-weave-rtl { 0% { left: 103%; opacity: 0; } 24% { opacity: .9; } 100% { left: -3%; opacity: 0; } }
+    @keyframes section-materialize { 0% { opacity: .45; transform: translateY(24px) scale(.99); } 100% { opacity: 1; transform: translateY(0) scale(1); } }
     .s-eye { font-family: var(--fm); font-size: 9.5px; color: var(--accent); letter-spacing: .14em; margin-bottom: 4px; display: block; text-transform: uppercase; }
     .s-title { font-family: var(--fd); font-size: clamp(1.3rem, 2.1vw, 1.75rem); font-weight: 800; margin-bottom: 18px; }
-    .sl { opacity: 0; transform: translateX(-48px) scale(.95); filter: blur(6px); transition: all .85s cubic-bezier(.16,1,.3,1); }
-    .sr { opacity: 0; transform: translateX(48px) scale(.95); filter: blur(6px); transition: all .85s cubic-bezier(.16,1,.3,1) .08s; }
-    .in-view .sl, .in-view .sr { opacity: 1; transform: translateX(0) scale(1); filter: blur(0); }
-    .rise { opacity: 0; transform: translateY(34px) scale(.96); filter: blur(5px); transition: all .7s cubic-bezier(.16,1,.3,1); }
-    .in-view .rise { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+    .sl { opacity: 0; transform: translateX(-34px); transition: opacity .58s ease,transform .64s cubic-bezier(.2,.8,.2,1); }
+    .sr { opacity: 0; transform: translateX(34px); transition: opacity .58s ease,transform .64s cubic-bezier(.2,.8,.2,1) .08s; }
+    .in-view .sl, .in-view .sr { opacity: 1; transform: translateX(0); }
+    .rise { opacity: 0; transform: translateY(24px); transition: opacity .58s ease,transform .64s cubic-bezier(.2,.8,.2,1); }
+    .in-view .rise { opacity: 1; transform: translateY(0); }
     .in-view .rise:nth-child(2) { transition-delay: .07s; } .in-view .rise:nth-child(3) { transition-delay: .14s; }
     .in-view .rise:nth-child(4) { transition-delay: .21s; } .in-view .rise:nth-child(5) { transition-delay: .28s; }
 
     /* Who + Tools */
     .who-grid { display: grid; grid-template-columns: 260px 1fr; gap: 28px; align-items: center; }
     .who-orb { position: relative; width: 220px; height: 220px; margin: 0 auto; display: grid; place-items: center; }
-    .who-aura { position: absolute; inset: -14px; border-radius: 50%; background: radial-gradient(circle, var(--glow), transparent 68%); filter: blur(22px); }
+    .who-aura { position: absolute; inset: -14px; border-radius: 50%; background: radial-gradient(circle,rgba(255,255,255,.045),transparent 68%); }
     .who-circle { width: 205px; height: 205px; border-radius: 50%; overflow: hidden; position: relative; z-index: 2; border: 1.5px solid var(--aborder); background: #07080d; }
     .who-circle img { width: 100%; height: 100%; object-fit: cover; object-position: center 28%; filter: saturate(.9) contrast(1.03); }
     .who-card { padding: 26px; }
@@ -288,7 +275,7 @@
     .fcols a:hover { color: var(--accent-hi); }
 
     /* Modal */
-    .mbg { position: fixed; inset: 0; z-index: 120; background: rgba(2,2,4,.84); backdrop-filter: blur(18px); display: none; place-items: center; padding: 18px; }
+    .mbg { position: fixed; inset: 0; z-index: 120; background: rgba(0,0,0,.96); display: none; place-items: center; padding: 18px; }
     .mbg.open { display: grid; }
     .mcard { width: 100%; max-width: 600px; padding: 26px; position: relative; }
     .mclose { position: absolute; top: 14px; right: 14px; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.28); color: #fff; width: 28px; height: 28px; border-radius: 50%; cursor: pointer; }
@@ -296,17 +283,18 @@
     @media (max-width: 1150px) { .rail { display: none; } }
     @media (max-width: 1020px) { .hero-grid, .who-grid, .cgrid, .tgrid, .fcols { grid-template-columns: 1fr; } .srv-4 { grid-template-columns: repeat(2,1fr); } .tools-5 { grid-template-columns: repeat(3,1fr); } .work-3, .stats-3 { grid-template-columns: 1fr; } }
     @media (max-width: 700px) {
+      .pointer-glow { width: min(74vw,380px); height: min(74vw,380px); }
       .nav-pill { position: relative; }
       .nav-links { display: none; position: absolute; top: calc(100% + 8px); left: 12px; right: 12px; padding: 10px; border: 1px solid var(--border); border-radius: 14px; background: rgba(9,10,14,.97); box-shadow: 0 18px 40px rgba(0,0,0,.7); flex-direction: column; align-items: stretch; }
       .nav-links.open { display: flex; }
       .nav-a { padding: 10px 12px; }
       .mobile-menu-btn { display: inline-flex; }
-      .nav-right .dots { display: none; }
       .srv-4, .erp-kpis, .cpair, .tools-5, .approach-grid { grid-template-columns: 1fr; }
       .nrow { grid-template-columns: 48px 1fr; }
       .ntag { display: none; }
       .intro-lockup { top: 69%; }
-      .intro-progress { width: min(58vw,230px); grid-template-columns: minmax(70px,1fr) 30px; gap: 8px; }
+      .intro-portrait { top: 39%; width: min(66vw,240px); }
+      .intro-progress { width: min(54vw,215px); grid-template-columns: minmax(70px,1fr) 30px; gap: 8px; }
       .intro-progress-label { display: none; }
       .pre-foot { left: 16px; right: 16px; bottom: 18px; gap: 10px; }
     }
@@ -315,19 +303,21 @@
     }
   </style>
 </head>
-<body data-theme="cosmic">
+<body>
   <div class="galaxy-wash" aria-hidden="true"></div>
-  <canvas class="galaxy-canvas" id="galaxyCanvas" aria-hidden="true"></canvas>
+  <div class="pointer-glow" aria-hidden="true"></div>
   <div class="cosmic-progress" aria-hidden="true"></div>
 
   <div class="preloader" id="preloader">
-    <div class="pre-spot"></div>
-    <canvas class="intro-canvas" id="introCanvas" aria-hidden="true"></canvas>
+    <div class="intro-portrait" id="introPortrait">
+      <div class="intro-placeholder" aria-hidden="true">MT</div>
+      <img id="introPhoto" src="portfolio-assets/mohamed-taher.jpeg" alt="" fetchpriority="high" decoding="async">
+    </div>
     <div class="intro-lockup" id="introLockup">
       <div class="intro-kicker">SIGNAL / 001 • PERSONAL PROFILE</div>
       <div class="intro-name">MOHAMED <span>TAHER</span></div>
       <div class="intro-sub">ACCOUNTING • ERP • DIGITAL</div>
-      <div class="intro-status" id="introStatus" aria-live="polite">WEAVING YOUR PROFILE</div>
+      <div class="intro-status" id="introStatus" aria-live="polite">PREPARING YOUR PORTRAIT</div>
     </div>
     <div class="pre-foot">
       <div class="intro-progress" role="progressbar" aria-label="Portfolio assembly" aria-valuemin="0" aria-valuemax="100">
@@ -358,11 +348,6 @@
       </nav>
       <div class="nav-right">
         <button class="nbtn mobile-menu-btn" id="mobileMenuBtn" aria-expanded="false" aria-controls="navLinks">Menu</button>
-        <div class="dots" title="Color Theme">
-          <span class="dot" style="background:#8b7cff" onclick="setTheme('cosmic')"></span>
-          <span class="dot" style="background:#55dcff" onclick="setTheme('sapphire')"></span>
-          <span class="dot" style="background:#ff65bd" onclick="setTheme('crimson')"></span>
-        </div>
         <button class="nbtn" id="langBtn">AR / EN</button>
         <a class="nbtn nbtn-acc" onclick="smoothTo('contact')" data-i18n="cv">Start ↓</a>
       </div>
@@ -397,7 +382,7 @@
                   <span style="font-family:var(--fm); font-size:8.5px; color:var(--soft); border:1px solid var(--aborder); padding:2px 7px; border-radius:99px;">FLIP ↻</span>
                 </div>
                 <div class="id-pic">
-                  <img class="sync-photo" src="portfolio-assets/mohamed-taher.jpeg" alt="Mohamed Taher portrait" onerror="noPhoto()">
+                  <img class="sync-photo" src="portfolio-assets/mohamed-taher.jpeg" alt="Mohamed Taher portrait" fetchpriority="high" decoding="async" onerror="noPhoto()">
                   <div class="id-vig"></div>
                   <div class="id-empty" id="idEmpty"><span>PORTRAIT UNAVAILABLE</span></div>
                 </div>
@@ -428,7 +413,7 @@
 
   <section class="container sec scroll-sec" id="who" data-section="who">
     <div class="who-grid">
-      <div class="who-orb sl"><div class="who-aura"></div><div class="who-circle"><img class="sync-photo" src="portfolio-assets/mohamed-taher.jpeg" alt="Mohamed Taher portrait"></div></div>
+      <div class="who-orb sl"><div class="who-aura"></div><div class="who-circle"><img class="sync-photo" src="portfolio-assets/mohamed-taher.jpeg" alt="Mohamed Taher portrait" loading="lazy" decoding="async"></div></div>
       <div class="glass who-card sr">
         <span class="exp-pill">Age 29 • 3 Core Disciplines</span>
         <h2 class="s-title" style="margin-bottom:8px;" data-i18n="who_t">WHO IS MOHAMED?</h2>
@@ -622,8 +607,6 @@
   </div>
 
   <script>
-    const cosmicState = {x:.5, y:.32, active:false, scroll:0, pulseAt:0, pulseX:.5, pulseY:.5};
-
     let introFrame=0, introTimer=0, introHidden=false;
     function hidePre(){
       if(introHidden) return;
@@ -635,277 +618,48 @@
     }
 
     function initCinematicIntro(){
-      const image=document.querySelector('.sync-photo');
-      const canvas=document.getElementById('introCanvas');
-      const context=canvas.getContext('2d');
-      if(!context){ hidePre(); return; }
+      const image=document.getElementById('introPhoto');
+      const portrait=document.getElementById('introPortrait');
       const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       const progressFill=document.getElementById('preFill');
       const progressLabel=document.getElementById('introPercent');
       const progressBar=document.querySelector('.intro-progress');
       const status=document.getElementById('introStatus');
       const lockup=document.getElementById('introLockup');
-      let width=0,height=0,dpr=1,points=[],rows=[],sampleWidth=0,sampleHeight=0;
-      const duration=reducedMotion?180:3100;
-
+      const duration=reducedMotion?0:1250;
       const start=()=>{
         if(introHidden||!image.naturalWidth) return;
-        sampleWidth=132;
-        sampleHeight=Math.max(64,Math.round(sampleWidth*image.naturalHeight/image.naturalWidth));
-        const sample=document.createElement('canvas');
-        sample.width=sampleWidth;
-        sample.height=sampleHeight;
-        const sampleContext=sample.getContext('2d');
-        if(!sampleContext){ hidePre(); return; }
-        const scale=Math.max(sampleWidth/image.naturalWidth,sampleHeight/image.naturalHeight);
-        const drawWidth=image.naturalWidth*scale,drawHeight=image.naturalHeight*scale;
-        sampleContext.drawImage(image,(sampleWidth-drawWidth)/2,(sampleHeight-drawHeight)*.28,drawWidth,drawHeight);
-        const pixels=sampleContext.getImageData(0,0,sampleWidth,sampleHeight).data;
-        for(let y=0;y<sampleHeight;y+=3){
-          const row=[];
-          for(let x=0;x<sampleWidth;x+=3){
-            const index=(y*sampleWidth+x)*4;
-            const nx=x/(sampleWidth-1),ny=y/(sampleHeight-1);
-            const brightness=(pixels[index]*.299+pixels[index+1]*.587+pixels[index+2]*.114)/255;
-            const point={
-              nx,ny,
-              startX:nx+(Math.random()-.5)*1.8,
-              startY:ny+(Math.random()-.5)*1.8,
-              delay:ny*.2+Math.random()*.14,
-              brightness,
-              x:0,y:0,progress:0
-            };
-            row.push(point);
-            points.push(point);
-          }
-          rows.push(row);
-        }
-        const resize=()=>{
-          width=window.innerWidth;
-          height=window.innerHeight;
-          dpr=Math.min(window.devicePixelRatio||1,1.5);
-          canvas.width=Math.round(width*dpr);
-          canvas.height=Math.round(height*dpr);
-          context.setTransform(dpr,0,0,dpr,0,0);
-        };
-        const clamp=value=>Math.max(0,Math.min(1,value));
-        const smooth=(from,to,value)=>{
-          const t=clamp((value-from)/(to-from));
-          return t*t*(3-2*t);
-        };
-        const draw=time=>{
-          const progress=reducedMotion?1:clamp((time-startedAt)/duration);
-          const aspect=image.naturalWidth/image.naturalHeight;
-          const frameHeight=Math.min(height*.47,380);
-          const frameWidth=Math.min(frameHeight*aspect,width*.7,340);
-          const frameActualHeight=frameWidth/aspect;
-          const left=(width-frameWidth)/2;
-          const top=height*.405-frameActualHeight/2;
-          const photoReveal=smooth(.56,.94,progress);
-          context.setTransform(dpr,0,0,dpr,0,0);
-          context.clearRect(0,0,width,height);
-          context.save();
-          context.beginPath();
-          context.rect(left,top,frameWidth,frameActualHeight);
-          context.clip();
-          context.fillStyle='rgba(6,9,25,.5)';
-          context.fillRect(left,top,frameWidth,frameActualHeight);
-          context.globalAlpha=photoReveal;
-          context.drawImage(image,left,top,frameWidth,frameActualHeight);
-          context.restore();
-
-          rows.forEach(row=>row.forEach(point=>{
-            const local=clamp((progress-point.delay)/(1-point.delay));
-            const eased=1-Math.pow(1-local,3);
-            point.progress=local;
-            point.x=left+(point.startX+(point.nx-point.startX)*eased)*frameWidth;
-            point.y=top+(point.startY+(point.ny-point.startY)*eased)*frameActualHeight;
-          }));
-          context.lineWidth=.55;
-          context.strokeStyle='#7ceaff';
-          context.globalAlpha=.3*(1-photoReveal*.62);
-          context.beginPath();
-          rows.forEach((row,rowIndex)=>{
-            row.forEach((point,columnIndex)=>{
-              if(point.progress<.46) return;
-              const right=row[columnIndex+1];
-              const below=rows[rowIndex+1]&&rows[rowIndex+1][columnIndex];
-              if(right&&right.progress>=.46){ context.moveTo(point.x,point.y); context.lineTo(right.x,right.y); }
-              if(below&&below.progress>=.46){ context.moveTo(point.x,point.y); context.lineTo(below.x,below.y); }
-            });
-          });
-          context.stroke();
-          points.forEach(point=>{
-            if(point.progress<.12) return;
-            context.globalAlpha=point.progress*(1-photoReveal*.82)*(.35+point.brightness*.65);
-            context.fillStyle=point.brightness>.68?'#e7f8ff':'#76eaff';
-            context.fillRect(point.x-.65,point.y-.65,1.3,1.3);
-          });
-          context.globalAlpha=1;
-
-          context.strokeStyle='rgba(130,234,255,.62)';
-          context.lineWidth=.7;
-          context.strokeRect(left,top,frameWidth,frameActualHeight);
-          const corner=Math.min(18,frameWidth*.08,frameActualHeight*.08);
-          context.strokeStyle='#8deaff';
-          context.lineWidth=1.2;
-          context.beginPath();
-          [[left,top,1,1],[left+frameWidth,top,-1,1],[left,top+frameActualHeight,1,-1],[left+frameWidth,top+frameActualHeight,-1,-1]].forEach(([x,y,dx,dy])=>{
-            context.moveTo(x+dx*corner,y);
-            context.lineTo(x,y);
-            context.lineTo(x,y+dy*corner);
-          });
-          context.stroke();
-          if(!reducedMotion&&progress<1){
-            const scanY=top+frameActualHeight*((progress*1.25)%1);
-            const beam=context.createLinearGradient(0,scanY-12,0,scanY+12);
-            beam.addColorStop(0,'rgba(97,231,255,0)');
-            beam.addColorStop(.5,'rgba(142,241,255,.48)');
-            beam.addColorStop(1,'rgba(97,231,255,0)');
-            context.fillStyle=beam;
-            context.fillRect(left,scanY-12,frameWidth,24);
-          }
-
-          progressFill.style.width=`${Math.round(progress*100)}%`;
+        portrait.classList.add('is-ready');
+        const startedAt=performance.now();
+        const update=time=>{
+          const progress=duration?Math.min(1,(time-startedAt)/duration):1;
+          progressFill.style.transform=`scaleX(${progress})`;
           progressLabel.textContent=`${String(Math.round(progress*100)).padStart(2,'0')}%`;
           progressBar.setAttribute('aria-valuenow',String(Math.round(progress*100)));
-          lockup.classList.toggle('revealed',progress>=.58);
-          const nextStatus=progress<.42?'WEAVING YOUR PROFILE':progress<.82?'RECONSTRUCTING THE IMAGE':'PROFILE ONLINE';
+          lockup.classList.toggle('revealed',progress>=.56);
+          const nextStatus=progress<.56?'ASSEMBLING PORTRAIT':'PROFILE READY';
           if(status.textContent!==nextStatus) status.textContent=nextStatus;
-          if(progress<1&&!reducedMotion) introFrame=requestAnimationFrame(draw);
-          else introTimer=window.setTimeout(hidePre,reducedMotion?420:520);
+          if(progress<1&&!reducedMotion) introFrame=requestAnimationFrame(update);
+          else{
+            introFrame=0;
+            introTimer=window.setTimeout(hidePre,reducedMotion?100:220);
+          }
         };
-        const startedAt=performance.now();
-        resize();
-        window.addEventListener('resize',resize,{passive:true});
-        if(reducedMotion) draw(startedAt+duration);
-        else introFrame=requestAnimationFrame(draw);
+        if(reducedMotion) update(startedAt+1);
+        else introFrame=requestAnimationFrame(update);
       };
 
       if(image.complete&&image.naturalWidth) start();
       else if(image.complete) hidePre();
       else{
+        status.textContent='LOADING PORTRAIT';
         image.addEventListener('load',start,{once:true});
-        image.addEventListener('error',hidePre,{once:true});
+        image.addEventListener('error',()=>{
+          status.textContent='PORTRAIT UNAVAILABLE';
+          hidePre();
+        },{once:true});
       }
     }
-
-    function setTheme(t){ const theme=t==='champagne'?'cosmic':t; document.body.setAttribute('data-theme', theme); try{localStorage.setItem('mt_thm', theme);}catch(e){} }
-    const st = localStorage.getItem('mt_thm'); if(st) document.body.setAttribute('data-theme', st==='champagne'?'cosmic':st);
-
-    function initGalaxy(){
-      const canvas = document.getElementById('galaxyCanvas');
-      const ctx = canvas.getContext('2d');
-      if(!ctx) return;
-      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      let width=0, height=0, dpr=1, stars=[], lastTime=0;
-      const resize = ()=>{
-        width=window.innerWidth;
-        height=window.innerHeight;
-        dpr=Math.min(window.devicePixelRatio||1,1.5);
-        canvas.width=Math.round(width*dpr);
-        canvas.height=Math.round(height*dpr);
-        stars=Array.from({length:Math.min(170,Math.max(52,Math.round(width*height/8500)))},()=>({
-          x:Math.random()*width,
-          y:Math.random()*height,
-          radius:.45+Math.random()*1.25,
-          alpha:.25+Math.random()*.65,
-          phase:Math.random()*Math.PI*2,
-          speed:.4+Math.random()*1.4,
-          vx:(Math.random()-.5)*3,
-          vy:(Math.random()-.5)*2
-        }));
-        ctx.setTransform(dpr,0,0,dpr,0,0);
-      };
-      const updatePointer = event=>{
-        cosmicState.x=event.clientX/window.innerWidth;
-        cosmicState.y=event.clientY/window.innerHeight;
-        cosmicState.active=event.pointerType!=='touch';
-        document.documentElement.style.setProperty('--pointer-x',`${cosmicState.x*100}%`);
-        document.documentElement.style.setProperty('--pointer-y',`${cosmicState.y*100}%`);
-      };
-      window.addEventListener('pointermove',updatePointer,{passive:true});
-      window.addEventListener('pointerleave',()=>{cosmicState.active=false;},{passive:true});
-      window.addEventListener('pointerdown',event=>{
-        updatePointer(event);
-        cosmicState.pulseX=cosmicState.x;
-        cosmicState.pulseY=cosmicState.y;
-        cosmicState.pulseAt=performance.now();
-      },{passive:true});
-
-      const render = time=>{
-        const dt=lastTime?Math.min((time-lastTime)/1000,.04):0;
-        lastTime=time;
-        ctx.setTransform(dpr,0,0,dpr,0,0);
-        ctx.clearRect(0,0,width,height);
-        const accent=getComputedStyle(document.body).getPropertyValue('--accent').trim()||'#8b7cff';
-        const scrollOffset=reducedMotion?0:cosmicState.scroll*height*.16;
-        const visible=stars.map(star=>{
-          if(!reducedMotion){
-            star.x+=star.vx*dt;
-            star.y+=star.vy*dt;
-            if(star.x<0) star.x=width;
-            if(star.x>width) star.x=0;
-            if(star.y<0) star.y=height;
-            if(star.y>height) star.y=0;
-          }
-          return {star,x:star.x,y:(star.y-scrollOffset+height)%height};
-        });
-        ctx.lineWidth=.65;
-        for(let i=0;i<visible.length;i++){
-          const a=visible[i];
-          for(let j=i+1;j<visible.length;j++){
-            const b=visible[j], dx=a.x-b.x, dy=a.y-b.y, distance=Math.hypot(dx,dy);
-            if(distance<112){
-              ctx.globalAlpha=(1-distance/112)*.16;
-              ctx.strokeStyle=accent;
-              ctx.beginPath();
-              ctx.moveTo(a.x,a.y);
-              ctx.lineTo(b.x,b.y);
-              ctx.stroke();
-            }
-          }
-        }
-        if(cosmicState.active){
-          const px=cosmicState.x*width, py=cosmicState.y*height;
-          visible.forEach(point=>{
-            const distance=Math.hypot(point.x-px,point.y-py);
-            if(distance<190){
-              ctx.globalAlpha=(1-distance/190)*.36;
-              ctx.strokeStyle='#63e7ff';
-              ctx.beginPath();
-              ctx.moveTo(px,py);
-              ctx.lineTo(point.x,point.y);
-              ctx.stroke();
-            }
-          });
-        }
-        visible.forEach(({star,x,y})=>{
-          const twinkle=reducedMotion?1:.72+.28*Math.sin(time*.001*star.speed+star.phase);
-          ctx.globalAlpha=star.alpha*twinkle;
-          ctx.fillStyle=star.radius>1.3?'#d9d7ff':'#8deaff';
-          ctx.beginPath();
-          ctx.arc(x,y,star.radius,0,Math.PI*2);
-          ctx.fill();
-        });
-        const pulseAge=time-cosmicState.pulseAt;
-        if(!reducedMotion && pulseAge>=0 && pulseAge<1100){
-          ctx.globalAlpha=(1-pulseAge/1100)*.55;
-          ctx.strokeStyle='#8deaff';
-          ctx.lineWidth=1;
-          ctx.beginPath();
-          ctx.arc(cosmicState.pulseX*width,cosmicState.pulseY*height,pulseAge*.22,0,Math.PI*2);
-          ctx.stroke();
-        }
-        ctx.globalAlpha=1;
-        if(!reducedMotion && !document.hidden) requestAnimationFrame(render);
-      };
-      resize();
-      window.addEventListener('resize',()=>{resize();if(reducedMotion)render(performance.now());},{passive:true});
-      document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!reducedMotion)requestAnimationFrame(render);});
-      requestAnimationFrame(render);
-    }
-    initGalaxy();
 
     let navFrame=0,navWarpTimer=0;
     function smoothTo(id){
@@ -917,9 +671,6 @@
       warp.classList.remove('active');
       void warp.offsetWidth;
       warp.classList.add('active');
-      cosmicState.pulseX=.5;
-      cosmicState.pulseY=.42;
-      cosmicState.pulseAt=performance.now();
       const root=document.documentElement;
       root.classList.add('scene-nav-scroll');
       const y0=window.scrollY;
@@ -927,7 +678,7 @@
       const y1=Math.max(0,Math.min(maxScroll,el.getBoundingClientRect().top+y0-70));
       const distance=y1-y0;
       const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      const duration=reducedMotion?0:900;
+      const duration=reducedMotion?0:Math.min(1350,Math.max(520,Math.abs(distance)*.32));
       const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
       let startedAt=0;
       const finish=()=>{
@@ -953,17 +704,57 @@
       });
     });
 
-    const hg = document.getElementById('heroGrid'), secs = document.querySelectorAll('[data-section]'), navs = document.querySelectorAll('.nav-a');
-    window.addEventListener('scroll', () => {
+    const secs = document.querySelectorAll('[data-section]'), navs = document.querySelectorAll('.nav-a');
+    const backdrop=document.querySelector('.galaxy-wash');
+    const motionPreference=window.matchMedia('(prefers-reduced-motion: reduce)');
+    let scrollFrame=0;
+    const updateScrollState=()=>{
+      scrollFrame=0;
       const y = window.scrollY;
       const scrollRange=document.documentElement.scrollHeight-window.innerHeight;
-      cosmicState.scroll=scrollRange>0?y/scrollRange:0;
-      document.documentElement.style.setProperty('--scroll-progress',cosmicState.scroll);
-      if(y < 620){ const t = Math.min(1, y/480); hg.style.setProperty('--scroll-y',`${t*28}px`); hg.style.setProperty('--scroll-scale',1-t*.06); hg.style.setProperty('--scroll-opacity',1-t*.85); hg.style.setProperty('--scroll-blur',`${t*5}px`); }
+      backdrop.style.setProperty('--bg-drift',motionPreference.matches?'0px':`${-Math.round(y*.035)}px`);
+      document.documentElement.style.setProperty('--scroll-progress',scrollRange>0?y/scrollRange:0);
       let cur = 'home';
       secs.forEach(s => { if(s.getBoundingClientRect().top <= window.innerHeight * .45) cur = s.dataset.section; });
       navs.forEach(a => a.classList.toggle('active', a.dataset.sec === cur));
-    }, {passive:true});
+    };
+    window.addEventListener('scroll',()=>{
+      if(!scrollFrame) scrollFrame=requestAnimationFrame(updateScrollState);
+    },{passive:true});
+
+    function initInteractiveBackdrop(){
+      const glow=document.querySelector('.pointer-glow');
+      if(!glow) return;
+      const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let x=window.innerWidth*.5,y=window.innerHeight*.38,frame=0,idleTimer=0;
+      const paint=()=>{
+        frame=0;
+        glow.style.transform=`translate3d(${Math.round(x-glow.offsetWidth/2)}px,${Math.round(y-glow.offsetHeight/2)}px,0)`;
+      };
+      paint();
+      if(reducedMotion) return;
+      const move=event=>{
+        x=event.clientX;
+        y=event.clientY;
+        document.body.classList.add('pointer-active');
+        if(idleTimer){ clearTimeout(idleTimer); idleTimer=0; }
+        if(!frame) frame=requestAnimationFrame(paint);
+      };
+      const settle=()=>{
+        if(idleTimer) clearTimeout(idleTimer);
+        idleTimer=window.setTimeout(()=>document.body.classList.remove('pointer-active'),420);
+      };
+      window.addEventListener('pointermove',move,{passive:true});
+      window.addEventListener('pointerdown',move,{passive:true});
+      window.addEventListener('pointerup',settle,{passive:true});
+      document.documentElement.addEventListener('pointerleave',settle,{passive:true});
+      window.addEventListener('blur',settle,{passive:true});
+      window.addEventListener('resize',()=>{
+        x=Math.min(x,window.innerWidth);
+        y=Math.min(y,window.innerHeight);
+        if(!frame) frame=requestAnimationFrame(paint);
+      },{passive:true});
+    }
 
     const obs = new IntersectionObserver(es => es.forEach(e => {
       if(e.isIntersecting) e.target.classList.add('in-view');
@@ -971,151 +762,9 @@
     }), {threshold: [0,.08]});
     document.querySelectorAll('.scroll-sec').forEach(s => obs.observe(s));
 
-    function noPhoto(){ document.querySelectorAll('.sync-photo').forEach(i=>i.style.display='none'); document.querySelectorAll('.portrait-mesh').forEach(c=>c.hidden=true); document.getElementById('idEmpty').style.display='flex'; }
+    function noPhoto(){ document.querySelectorAll('.sync-photo').forEach(i=>i.style.display='none'); document.getElementById('idEmpty').style.display='flex'; }
 
-    function initPortraitMesh(){
-      const canvases = [];
-      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      document.querySelectorAll('.sync-photo').forEach(image=>{
-        const stage = image.parentElement;
-        if(!stage || !stage.matches('.id-pic, .who-circle')) return;
-        const canvas = document.createElement('canvas');
-        canvas.className = 'portrait-mesh';
-        canvas.setAttribute('aria-hidden','true');
-        stage.insertBefore(canvas, stage.querySelector('.id-empty'));
-        const context = canvas.getContext('2d');
-        if(!context) return;
-        image.classList.add('portrait-assembling');
-        const portrait={
-          canvas,
-          context,
-          width: 0,
-          height: 0,
-          buildStarted: performance.now(),
-          pointerX: .5,
-          pointerY: .5,
-          pointerActive: false,
-          pulseAt: 0,
-          pulseX: .5,
-          pulseY: .5,
-          particles: Array.from({length: 28}, ()=>{
-            const x=Math.random(), y=Math.random();
-            return {
-              x,
-              y,
-              startX: Math.random()*1.8-.4,
-              startY: Math.random()*1.8-.4,
-              speed: .025 + Math.random() * .045,
-              phase: Math.random() * Math.PI * 2,
-              size: .7 + Math.random() * 1.2
-            };
-          })
-        };
-        stage.addEventListener('pointermove',event=>{
-          const bounds=stage.getBoundingClientRect();
-          portrait.pointerX=(event.clientX-bounds.left)/bounds.width;
-          portrait.pointerY=(event.clientY-bounds.top)/bounds.height;
-          portrait.pointerActive=event.pointerType!=='touch';
-        },{passive:true});
-        stage.addEventListener('pointerleave',()=>{portrait.pointerActive=false;},{passive:true});
-        stage.addEventListener('pointerdown',event=>{
-          const bounds=stage.getBoundingClientRect();
-          portrait.pulseX=(event.clientX-bounds.left)/bounds.width;
-          portrait.pulseY=(event.clientY-bounds.top)/bounds.height;
-          portrait.pulseAt=performance.now();
-        },{passive:true});
-        canvases.push(portrait);
-      });
-
-      if(!canvases.length) return;
-      const resize = ()=>{
-        canvases.forEach(stage=>{
-          const bounds = stage.canvas.parentElement.getBoundingClientRect();
-          const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-          stage.width = bounds.width;
-          stage.height = bounds.height;
-          stage.canvas.width = Math.round(bounds.width * dpr);
-          stage.canvas.height = Math.round(bounds.height * dpr);
-          stage.context.setTransform(dpr, 0, 0, dpr, 0, 0);
-        });
-      };
-      const render = time=>{
-        const accent = getComputedStyle(document.body).getPropertyValue('--accent').trim() || '#60a5fa';
-        canvases.forEach(stage=>{
-          const {context:ctx, width, height, particles} = stage;
-          if(!width || !height) return;
-          ctx.clearRect(0, 0, width, height);
-          ctx.strokeStyle = accent;
-          ctx.fillStyle = accent;
-          const buildProgress=Math.min(1,Math.max(0,(time-stage.buildStarted)/2400));
-          const buildEase=1-Math.pow(1-buildProgress,3);
-          const pulseAge=time-stage.pulseAt;
-          const pulseStrength=!reducedMotion&&pulseAge>=0&&pulseAge<1200?1-pulseAge/1200:0;
-          const cols = Math.max(4, Math.ceil(width / 28));
-          const rows = Math.max(4, Math.ceil(height / 28));
-          const points = [];
-          for(let row=0; row<=rows; row++){
-            points[row] = [];
-            for(let col=0; col<=cols; col++){
-              const x = col * width / cols;
-              const y = row * height / rows;
-              const focus=stage.pointerActive?Math.max(0,1-Math.hypot(x/width-stage.pointerX,y/height-stage.pointerY)*2.5):0;
-              const wave = reducedMotion ? 0 : Math.sin(time * .0014 + row * .7 + col * .45 + cosmicState.x*3) * 1.5 + focus*2 + pulseStrength*Math.max(0,1-Math.hypot(x/width-stage.pulseX,y/height-stage.pulseY)*2)*3;
-              points[row][col] = {x:x + wave, y:y + wave};
-            }
-          }
-          ctx.globalAlpha = .2;
-          ctx.lineWidth = .65;
-          ctx.beginPath();
-          for(let row=0; row<=rows; row++){
-            for(let col=0; col<=cols; col++){
-              const point = points[row][col];
-              if(col<cols){ ctx.moveTo(point.x,point.y); ctx.lineTo(points[row][col+1].x,points[row][col+1].y); }
-              if(row<rows){ ctx.moveTo(point.x,point.y); ctx.lineTo(points[row+1][col].x,points[row+1][col].y); }
-              if(row<rows && col<cols){ ctx.moveTo(point.x,point.y); ctx.lineTo(points[row+1][col+1].x,points[row+1][col+1].y); }
-            }
-          }
-          ctx.stroke();
-          ctx.globalAlpha = .48;
-          for(let row=0; row<=rows; row+=2){
-            for(let col=0; col<=cols; col+=2){
-              const point = points[row][col];
-              ctx.beginPath();
-              ctx.arc(point.x, point.y, 1, 0, Math.PI * 2);
-              ctx.fill();
-            }
-          }
-          ctx.globalAlpha = .72*(.35+.65*buildProgress);
-          particles.forEach(particle=>{
-            const drift = reducedMotion ? 0 : Math.max(0,time-stage.buildStarted-2400)/1000*particle.speed;
-            let x = (particle.startX+(particle.x-particle.startX)*buildEase)*width;
-            let y = (particle.startY+(particle.y-particle.startY)*buildEase+drift)*height;
-            if(!reducedMotion){
-              x+=Math.sin(time*.001+particle.phase)*5;
-              if(stage.pointerActive){
-                const dx=x-stage.pointerX*width, dy=y-stage.pointerY*height, distance=Math.hypot(dx,dy);
-                if(distance>0&&distance<55){ const push=(1-distance/55)*7; x+=dx/distance*push; y+=dy/distance*push; }
-              }
-            }
-            ctx.beginPath();
-            ctx.moveTo(x, y - 5);
-            ctx.lineTo(x, y + 1);
-            ctx.stroke();
-            ctx.fillStyle='#82eaff';
-            ctx.beginPath();
-            ctx.arc(x, y, particle.size, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.fillStyle=accent;
-          });
-          ctx.globalAlpha = 1;
-        });
-        if(!reducedMotion) requestAnimationFrame(render);
-      };
-      resize();
-      window.addEventListener('resize', resize, {passive:true});
-      requestAnimationFrame(render);
-    }
-    initPortraitMesh();
+    initInteractiveBackdrop();
     initCinematicIntro();
 
     let ap = 0;
