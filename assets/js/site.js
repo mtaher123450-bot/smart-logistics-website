@@ -13,6 +13,7 @@ const SERVICES=[
   {id:'Air Freight',en:'Air Freight',ar:'الشحن الجوي',sub:'Express · Consolidated',icon:'<path d="M22 16.9L13.5 12V4.5a1.5 1.5 0 0 0-3 0V12L2 16.9V19l8.5-2.5V21l-2.5 1.5V24l4-1 4 1v-1.5L13.5 21v-4.5L22 19z"/>',descEn:'Priority air uplift from global airports to Cairo (CAI) with fast tarmac release.',descAr:'حجز جوي سريع من مطارات العالم لمطار القاهرة مع سرعة الإفراج.',tagsEn:['Priority Uplift','Airport Clearance','Express'],tagsAr:['أولوية حجز','تخليص مطار','سريع'],idealEn:'Urgent cargo, spare parts & pharma',idealAr:'الشحنات العاجلة وقطع الغيار والأدوية',docsEn:'AWB, Invoice, Origin Certificate',docsAr:'بوليصة AWB، فاتورة، شهادة منشأ',group:'special'},
   {id:'Land Freight',en:'Land Freight',ar:'الشحن البري',sub:'FTL · LTL · GCC',icon:'<rect x="1" y="4" width="15" height="12" rx="1"/><path d="M16 8h4l3 4v4h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/>',descEn:'Port container haulage and cross-border trucking across Egypt, KSA & GCC.',descAr:'سحب حاويات من الموانئ ونقل بري دولي لمصر والسعودية والخليج.',tagsEn:['Port Haulage','FTL & LTL','GCC Routes'],tagsAr:['سحب حاويات','نقل كامل وجزئي','خطوط الخليج'],idealEn:'Factory deliveries & GCC trade',idealAr:'المصانع والتجارة الإقليمية',docsEn:'Waybill / CMR, Gate Pass',docsAr:'بوليصة بري، إذن تحميل',group:'logistics'},
   {id:'Customs Clearance',en:'Customs Clearance',ar:'التخليص الجمركي',sub:'Nafeza · ACID · HS',icon:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/>',descEn:'Nafeza filing, 48h ACID audit, HS review, and GOEIC/NFSA coordination.',descAr:'تخليص نافذة ومراجعة ACID قبل الشحن بـ 48 ساعة وموافقات الرقابة.',tagsEn:['ACID Audit','HS Review','Fast Gate-Out'],tagsAr:['مراجعة ACID','تدقيق البند','إفراج سريع'],idealEn:'Zero-hold port clearance',idealAr:'إفراج سريع بدون غرامات',docsEn:'Nafeza, ACID, Permits',docsAr:'نافذة، ACID، موافقات',group:'logistics'},
+  {id:'Shipping Agencies & Vessel Husbandry',en:'Shipping Agencies & Vessel Husbandry',ar:'التوكيلات الملاحية ورعاية السفن (Shipping Agencies)',sub:'Port Calls · Husbandry · 24/7',subAr:'زيارات الموانئ · رعاية السفن · 24/7',icon:'<path d="M12 22V8"/><circle cx="12" cy="5" r="3"/><path d="M5 12H2l3 6h14l3-6h-3"/><path d="M5 12a7 7 0 0 0 14 0"/>',descEn:'24/7 Egyptian port call coordination for ship owners, charterers, and offshore marine operators—from arrival notice to final sailing.',descAr:'دعم متكامل لرسو السفن في الموانئ المصرية لمُلاك ومشغلي السفن ومشاريع الإنشاءات البحرية — من إخطار الوصول حتى المغادرة.',tagsEn:['Service #09','Established 2016','Six Egyptian Ports','24/7 Port Call Desk'],tagsAr:['الخدمة رقم 09','تأسست 2016','6 موانئ مصرية','مكتب زيارات 24/7'],idealEn:'Ship owners, charterers & offshore marine operators',idealAr:'ملاك السفن والمستأجرون ومشغلو الأعمال البحرية',docsEn:'Vessel Particulars / Q88, ETA & Port, Crew List, Cargo Manifest, PDA Request',docsAr:'بيانات السفينة / Q88، موعد الوصول والميناء، قائمة الطاقم، بيان البضائع، طلب PDA',group:'logistics',searchEn:'PDA FDA pilotage towage Statement of Facts SOF cash to master ship spares bunkers lubricants provisions fresh water berth crew port call Alexandria El Dekheila Damietta Port Said Ain Sokhna Suez',searchAr:'PDA FDA إرشاد قطر رعاية السفن حساب مصروفات الميناء الطاقم تموين السفن الإسكندرية الدخيلة دمياط بورسعيد العين السخنة السويس'},
   {id:'Warehousing',en:'Warehousing',ar:'التخزين و3PL',sub:'Storage · Fulfillment',icon:'<path d="M3 10L12 3l9 7v11H3V10z"/><rect x="8" y="14" width="8" height="7"/>',descEn:'Commercial & bonded storage, palletizing, inventory control & B2B distribution.',descAr:'تخزين آمن وتجهيز باليتات وإدارة مخزون وتوزيع للشركات.',tagsEn:['Inventory','Palletizing','Cross-Dock'],tagsAr:['إدارة مخزون','باليتات','توزيع'],idealEn:'Distributors & stock buffers',idealAr:'الموزعون والمخزون',docsEn:'Warehouse Receipt, Dispatch',docsAr:'إيصال مخزني، أمر صرف',group:'logistics'},
   {id:'Door to Door',en:'Door to Door',ar:'من الباب للباب',sub:'Full DDP / DAP',icon:'<path d="M3 12h18"/><path d="M16 6l6 6-6 6"/><rect x="2" y="5" width="6" height="14" rx="1"/>',descEn:'Single-invoice turnkey execution from any global factory to your warehouse.',descAr:'تنفيذ متكامل بفاتورة واحدة من مصنع المورد لأي دولة حتى مخزنك.',tagsEn:['Single Invoice','DDP / DAP','Turnkey'],tagsAr:['فاتورة واحدة','DDP/DAP','شامل'],idealEn:'Hassle-free importing',idealAr:'استيراد متكامل',docsEn:'Pickup Note, Invoice, D/O',docsAr:'إذن استلام، فاتورة',group:'logistics'},
   {id:'Project Cargo',en:'Project Cargo',ar:'شحن المشروعات',sub:'Heavy Lift · OOG',icon:'<path d="M4 21h16"/><path d="M7 21V5h6l5 4v12"/><rect x="9" y="12" width="4" height="5"/>',descEn:'Flat-rack, open-top, breakbulk & low-bed transport for heavy machinery.',descAr:'نقل المعدات الثقيلة والأحجام الخاصة عبر Flat-Rack وOpen-Top.',tagsEn:['OOG & Breakbulk','Route Surveys','Rigging'],tagsAr:['أبعاد خاصة','معاينة مسار','أوناش'],idealEn:'Factories, energy & EPC',idealAr:'المصانع والطاقة',docsEn:'Drawings, Weight Sheet, Permits',docsAr:'رسومات، أوزان، تصاريح',group:'special'},
@@ -26,7 +27,8 @@ const SERVICE_IMAGES={
   'Warehousing':'./assets/services/warehouse.webp',
   'Door to Door':'./assets/services/land-freight.webp',
   'Project Cargo':'./assets/services/project-cargo.webp',
-  'International Logistics':'./assets/services/sea-freight.webp'
+  'International Logistics':'./assets/services/sea-freight.webp',
+  'Shipping Agencies & Vessel Husbandry':'./assets/services/sea-freight.webp'
 };
 const SERVICE_DETAILS={
   'Sea Freight':{
@@ -84,6 +86,59 @@ const SERVICE_DETAILS={
     stepsEn:['Map suppliers, buying terms, cargo and delivery needs','Design the coordination and insurance scope','Confirm services, exclusions and responsibilities','Coordinate bookings, documents and warehouse milestones','Review delivery performance and resolve shipment exceptions'],stepsAr:['حصر الموردين وشروط الشراء والبضائع واحتياجات التسليم','تصميم نطاق التنسيق والتأمين','تأكيد الخدمات والاستثناءات والمسؤوليات','تنسيق الحجوزات والمستندات ومراحل التخزين','مراجعة أداء التسليم ومعالجة استثناءات الشحن'],
     faqEn:[['What is Customer Implant Service?','A dedicated SLS coordinator can work alongside the customer team under an agreed scope.'],['Which cargo insurance modes can be requested?','Ocean, air and inland cover options are referred for confirmation based on the shipment and policy terms.'],['Can you manage customs-bonded storage?','We can coordinate suitable bonded-warehouse options subject to local approval and availability.']],faqAr:[['ما هي خدمة Customer Implant؟','يمكن تخصيص منسق من SLS للعمل بالتعاون مع فريق العميل وفق نطاق متفق عليه.'],['ما أنواع تأمين البضائع الممكن طلبها؟','يمكن طلب تغطية بحرية أو جوية أو برية وتأكيدها وفق الشحنة وشروط الوثيقة.'],['هل يمكن تنسيق التخزين الجمركي؟','يمكن تنسيق خيارات مخازن جمركية مناسبة حسب الموافقات المحلية والتوافر.']],
     related:['Sea Freight','Warehousing','Door to Door']
+  },
+  'Shipping Agencies & Vessel Husbandry':{
+    overview:{
+      en:'Smart Logistics Solutions (SLS), established in 2016, provides 24/7 Egyptian port-call coordination for ship owners, charterers, ship managers and offshore marine operators. Port coverage: Alexandria, El Dekheila, Damietta, Port Said, Ain Sokhna and Suez. The scope is confirmed against each port call and vessel requirements.',
+      ar:'تقدم Smart Logistics Solutions (SLS)، المؤسسة عام 2016، تنسيقًا لزيارات السفن بالموانئ المصرية على مدار 24 ساعة لملاك السفن والمستأجرين ومديري السفن ومشغلي الأعمال البحرية. تغطي الخدمة: الإسكندرية، الدخيلة، دمياط، بورسعيد، العين السخنة والسويس. يتم تأكيد نطاق التنسيق وفق متطلبات كل زيارة وميناء.'
+    },
+    portsCovered:{
+      en:'Alexandria, El Dekheila, Damietta, Port Said, Ain Sokhna and Suez',
+      ar:'الإسكندرية، الدخيلة، دمياط، بورسعيد، العين السخنة والسويس'
+    },
+    contactDesk:{
+      en:'142 Galal Eldesoky St., Office 4, Alexandria | (+2) 03 4049232/3 | +20 1280203030 | +20 1004194143 | info@sls-eg.com',
+      ar:'142 Galal Eldesoky St., Office 4, Alexandria | (+2) 03 4049232/3 | +20 1280203030 | +20 1004194143 | info@sls-eg.com'
+    },
+    whyChooseSLS:{
+      en:'Our Alexandria office is close to Alexandria Port, supporting local port-call coordination through a 24/7 desk. SLS also coordinates port and offshore marine construction support, aligning vessel services, cargo operations, crews and local stakeholders.',
+      ar:'يقع مكتبنا في الإسكندرية بالقرب من ميناء الإسكندرية، بما يدعم تنسيق زيارات الميناء عبر مكتب متاح على مدار 24 ساعة. كما تنسق SLS دعم سفن إنشاءات الموانئ والمشروعات البحرية، ومواءمة خدمات السفينة وعمليات البضائع والطاقم والجهات المحلية.'
+    },
+    cargoEn:['Container vessels','Bulk carriers','General cargo ships','Offshore support vessels','Marine construction vessels','Project and breakbulk vessels'],
+    cargoAr:['سفن الحاويات','سفن البضائع السائبة','سفن البضائع العامة','سفن الدعم البحري','سفن الإنشاءات البحرية','سفن المشروعات والبضائع السائبة'],
+    agencyServicesIncluded:{
+      en:['Berth coordination and port-call planning','Loading and discharging supervision','Statement of Facts (SOF) preparation and operational reporting','Crew handling, transfers and welfare coordination','Cash to Master arrangements and ship-spares clearance coordination','Bunkers, lubricants and provisions supply coordination','Fresh-water supply and port-service clearances','Liaison with local port, customs, immigration and maritime authorities','Offshore marine vessel support for construction and project operations'],
+      ar:['تنسيق الرصيف والتخطيط لزيارة الميناء','الإشراف على عمليات التحميل والتفريغ','إعداد بيان الحقائق (SOF) والتقارير التشغيلية','تنسيق شؤون الطاقم وانتقالاته واحتياجاته','تنسيق العهدة النقدية للربان وتخليص قطع غيار السفن','تنسيق توريد الوقود والزيوت والمؤن','تنسيق المياه العذبة وتصاريح الخدمات بالميناء','التواصل مع سلطات الميناء والجمارك والهجرة والجهات البحرية المحلية','دعم سفن الأعمال البحرية والإنشاءات والمشروعات']
+    },
+    whatWeHandle:{
+      en:['PDA/FDA disbursement accounts: preparation, follow-up and close-out','Pilotage and towage coordination','Port, customs, immigration and local-authority formalities','Vessel husbandry and local attendance','Terminal and stevedore alignment for cargo operations','Offshore construction vessel and marine-project support'],
+      ar:['إعداد ومتابعة وإقفال حسابات مصروفات الميناء التقديرية والنهائية (PDA/FDA)','تنسيق الإرشاد والقطر','إجراءات الميناء والجمارك والهجرة والجهات المحلية','رعاية السفينة والمتابعة المحلية','التنسيق مع المحطة وعمال الشحن والتفريغ لعمليات البضائع','دعم سفن الإنشاءات البحرية والمشروعات']
+    },
+    howItWorks:{
+      en:['Appoint SLS','Prepare the Call','Attend the Vessel','Support Cargo & Crew','Close the Call & Issue FDA'],
+      ar:['تعيين SLS وكيلًا للسفينة','التحضير للزيارة','استقبال ومتابعة السفينة','دعم البضائع والطاقم','إقفال الزيارة وإصدار FDA']
+    },
+    requiredDocs:{
+      en:['Vessel Particulars / Q88','ETA & Port','Crew List','Cargo Manifest','PDA Request'],
+      ar:['بيانات السفينة / Q88','موعد الوصول والميناء','قائمة الطاقم','بيان البضائع','طلب تقدير PDA']
+    },
+    serviceFaqs:{
+      en:[
+        ['Who can appoint SLS?','Ship owners, charterers, ship managers and offshore marine operators can request SLS appointment for a port call.'],
+        ['What does husbandry include?','It can include crew handling, Cash to Master, ship-spares, bunkers and provisions coordination, local clearances and vessel attendance, subject to the confirmed port-call scope.'],
+        ['How do I get a PDA estimate?','Send the vessel particulars or Q88, ETA, port, crew and cargo details, and requested services to info@sls-eg.com or call (+2) 03 4049232/3.']
+      ],
+      ar:[
+        ['من يمكنه تعيين SLS؟','يمكن لملاك السفن والمستأجرين ومديري السفن ومشغلي الأعمال البحرية طلب تعيين SLS لزيارة الميناء.'],
+        ['ماذا تشمل رعاية السفينة؟','قد تشمل تنسيق شؤون الطاقم والعهدة النقدية للربان وقطع الغيار والوقود والمؤن والتصاريح المحلية ومتابعة السفينة، حسب نطاق الزيارة المؤكد.'],
+        ['كيف أحصل على تقدير PDA؟','أرسل بيانات السفينة أو Q88 وموعد الوصول والميناء وبيانات الطاقم والبضائع والخدمات المطلوبة إلى info@sls-eg.com أو اتصل على (+2) 03 4049232/3.']
+      ]
+    },
+    relatedServices:[
+      {id:'Customs Clearance',en:'Customs Clearance',ar:'التخليص الجمركي'},
+      {id:'Sea Freight',en:'Sea Freight (FCL & LCL)',ar:'الشحن البحري (FCL وLCL)'},
+      {id:'Project Cargo',en:'Project Cargo & Marine Construction',ar:'شحن المشروعات والإنشاءات البحرية'}
+    ]
   }
 };
 const INDUSTRIES=[
@@ -100,7 +155,7 @@ const TRADE_GUIDES=[
   {en:'LCL vs 20ft vs air · the 167 kg rule',ar:'LCL أم 20 قدم أم جوي · قاعدة 167 كجم',descEn:'Compare CBM, chargeable air weight and shipment readiness; ask for a route-specific quote.',descAr:'قارن الحجم والوزن الجوي وموعد الجاهزية واطلب عرضًا خاصًا بالمسار.',href:'#tools'},
   {en:'Bonded warehousing & customer implants',ar:'المخازن الجمركية وخدمة Customer Implant',descEn:'Understand controlled storage, staged releases and an embedded operations coordinator.',descAr:'تعرف على التخزين الخاضع للرقابة والصرف المرحلي ومنسق العمليات لدى العميل.',href:'#services'}
 ];
-const DETAIL_TITLES={en:['Operational Overview','Cargo Examples','What We Handle','How It Works','Required Documents','Service FAQs','Related Services'],ar:['نظرة تشغيلية','أمثلة للبضائع','ما نتولاه','آلية العمل','المستندات المطلوبة','أسئلة الخدمة','خدمات ذات صلة']};
+const DETAIL_TITLES={en:['Operational Overview','Cargo Examples','What We Handle','How It Works','Required Documents','Service FAQs','Related Services','Why Choose SLS','Agency Services Included'],ar:['نظرة تشغيلية','أمثلة للبضائع','ما نتولاه','آلية العمل','المستندات المطلوبة','أسئلة الخدمة','خدمات ذات صلة','لماذا تختار SLS؟','خدمات التوكيل المشمولة']};
 const HERO_SLIDES=[
   {kEn:'GLOBAL FREIGHT & CUSTOMS PARTNER',kAr:'شريكك العالمي للشحن والجمارك',tEn:'SHIP SMARTER.<br>CLEAR WITH <em>ZERO DELAYS.</em>',tAr:'اشحن بذكاء.<br>وخلّص جماركك <em>بدون تأخير.</em>',dEn:'Avoid port demurrage, ACID rejections, and hidden destination fees. We coordinate shipments to most global ports through overseas agents; availability is confirmed per route.',dAr:'تجنب غرامات الأرضيات ورفض الـ ACID ومصاريف الوصول غير المتوقعة. ننسق الشحن إلى معظم الموانئ العالمية عبر وكلاء بالخارج، مع تأكيد التغطية لكل مسار.',bg:'./assets/services/port-operations.webp'},
   {kEn:'PRIORITY AIR CARGO & EXPRESS',kAr:'شحن جوي عاجل وأولوية حجز',tEn:'FLY FASTER.<br>CLEAR <em>WITHOUT DELAYS.</em>',tAr:'انقل أسرع.<br>وخلّص <em>بدون تأخير.</em>',dEn:'Time-definite air corridors connecting Asia, Europe, GCC & Americas directly to Cairo Airport with rapid tarmac customs clearance.',dAr:'ممرات شحن جوي تربط آسيا وأوروبا والخليج والأمريكتين بمطار القاهرة مع إنهاء سريع لإجراءات الإفراج.',bg:'./assets/services/air-cargo.webp'},
@@ -192,27 +247,40 @@ function renderHeroSlide(anim=true){
 function renderServices(anim=false){
   const g=document.getElementById('serviceGrid');
   const groupNames={ocean:['Ocean Freight & Containers','الشحن البحري والحاويات'],logistics:['Logistics & Port Services','الخدمات اللوجستية والموانئ'],special:['Specialized Cargo','الشحنات المتخصصة']};
-  g.innerHTML=['ocean','logistics','special'].map(group=>'<section class="service-group"><h3 class="service-group-label">'+groupNames[group][currentLang==='ar'?1:0]+'</h3><div class="service-group-cards">'+SERVICES.filter(s=>s.group===group).map((s,i)=>'<button type="button" class="srv-card '+(servicesRevealed?'reveal in':'reveal')+(s.id===activeServiceId?' active':'')+'" style="--d:'+(i*65)+'ms" data-srv="'+s.id+'"><img class="srv-card-photo" src="'+SERVICE_IMAGES[s.id]+'" width="1400" height="900" alt="" aria-hidden="true" loading="lazy" decoding="async"><div class="srv-icon"><svg viewBox="0 0 24 24">'+s.icon+'</svg></div><h3>'+(currentLang==='ar'?s.ar:s.en)+'</h3><small>'+s.sub+'</small></button>').join('')+'</div></section>').join('');
+  g.innerHTML=['ocean','logistics','special'].map(group=>'<section class="service-group"><h3 class="service-group-label">'+groupNames[group][currentLang==='ar'?1:0]+'</h3><div class="service-group-cards">'+SERVICES.filter(s=>s.group===group).map((s,i)=>'<button type="button" class="srv-card '+(servicesRevealed?'reveal in':'reveal')+(s.id===activeServiceId?' active':'')+'" style="--d:'+(i*65)+'ms" data-srv="'+s.id+'"><img class="srv-card-photo" src="'+SERVICE_IMAGES[s.id]+'" width="1400" height="900" alt="" aria-hidden="true" loading="lazy" decoding="async"><div class="srv-icon"><svg viewBox="0 0 24 24">'+s.icon+'</svg></div><h3>'+(currentLang==='ar'?s.ar:s.en)+'</h3><small>'+(currentLang==='ar'?(s.subAr||s.sub):s.sub)+'</small></button>').join('')+'</div></section>').join('');
   g.querySelectorAll('.srv-card').forEach(el=>el.onclick=()=>{activeServiceId=el.dataset.srv;servicesRevealed=true;renderServices(true);});
   if(!servicesRevealed)observeReveals(g);
   const s=SERVICES.find(x=>x.id===activeServiceId)||SERVICES[0];
   const details=SERVICE_DETAILS[s.id],lang=currentLang==='ar'?'Ar':'En',titles=DETAIL_TITLES[currentLang];
   const block=(index,content)=>'<section class="service-detail-block"><h4>'+titles[index]+'</h4>'+content+'</section>';
   const list=(items,ordered)=>{const tag=ordered?'ol':'ul';return '<'+tag+'>'+items.map(item=>'<li>'+item+'</li>').join('')+'</'+tag+'>';};
-  const related=details.related.map(id=>{const service=SERVICES.find(item=>item.id===id);return '<button type="button" data-related="'+id+'">'+(currentLang==='ar'?service.ar:service.en)+'</button>';}).join('');
+  const localizedSub=currentLang==='ar'?(s.subAr||s.sub):s.sub;
+  const relatedItems=details.relatedServices||details.related;
+  const related=relatedItems.map(item=>{const id=typeof item==='string'?item:item.id,service=SERVICES.find(entry=>entry.id===id),label=typeof item==='string'?(currentLang==='ar'?service.ar:service.en):item[currentLang];return '<button type="button" data-related="'+id+'">'+label+'</button>';}).join('');
+  const overview=details.overview?details.overview[currentLang]:(currentLang==='ar'?s.descAr:s.descEn);
+  const ports=details.portsCovered?'<p><strong>'+(currentLang==='ar'?'الموانئ المغطاة: ':'Ports Covered: ')+'</strong>'+details.portsCovered[currentLang]+'</p>':'';
+  const contact=details.contactDesk?'<p><strong>'+(currentLang==='ar'?'مكتب التواصل: ':'Contact Desk: ')+'</strong>'+details.contactDesk[currentLang]+'</p>':'';
+  const whyChoose=details.whyChooseSLS?block(7,'<p>'+details.whyChooseSLS[currentLang]+'</p>'):'';
+  const agencyServices=details.agencyServicesIncluded?block(8,list(details.agencyServicesIncluded[currentLang],false)):'';
+  const whatWeHandle=details.whatWeHandle?details.whatWeHandle[currentLang]:details['handle'+lang];
+  const howItWorks=details.howItWorks?details.howItWorks[currentLang]:details['steps'+lang];
+  const requiredDocs=details.requiredDocs?list(details.requiredDocs[currentLang],false):'<p>'+(currentLang==='ar'?s.docsAr:s.docsEn)+'</p>';
+  const serviceFaqs=details.serviceFaqs?details.serviceFaqs[currentLang]:details['faq'+lang];
   document.getElementById('sdKicker').textContent=(currentLang==='ar'?s.ar:s.en).toUpperCase();
-  document.getElementById('sdTitle').textContent=(currentLang==='ar'?s.ar:s.en)+' ('+s.sub+')';
+  document.getElementById('sdTitle').textContent=(currentLang==='ar'?s.ar:s.en)+' ('+localizedSub+')';
   document.getElementById('sdDesc').textContent=currentLang==='ar'?s.descAr:s.descEn;
   document.getElementById('sdTags').innerHTML=(currentLang==='ar'?s.tagsAr:s.tagsEn).map(t=>'<span class="srv-tag">'+t+'</span>').join('');
   document.getElementById('sdIdeal').textContent=currentLang==='ar'?s.idealAr:s.idealEn;
   document.getElementById('sdDocs').textContent=currentLang==='ar'?s.docsAr:s.docsEn;
   document.getElementById('serviceDetailSections').innerHTML=
-    block(0,'<p>'+(currentLang==='ar'?s.descAr:s.descEn)+'</p>')+
+    block(0,'<p>'+overview+'</p>'+ports+contact)+
     block(1,list(details['cargo'+lang],false))+
-    block(2,list(details['handle'+lang],false))+
-    block(3,list(details['steps'+lang],true))+
-    block(4,'<p>'+(currentLang==='ar'?s.docsAr:s.docsEn)+'</p>')+
-    block(5,list(details['faq'+lang].map(pair=>'<strong>'+pair[0]+'</strong> — '+pair[1]),false))+
+    whyChoose+
+    agencyServices+
+    block(2,list(whatWeHandle,false))+
+    block(3,list(howItWorks,true))+
+    block(4,requiredDocs)+
+    block(5,list(serviceFaqs.map(pair=>'<strong>'+pair[0]+'</strong> — '+pair[1]),false))+
     block(6,'<div class="service-related">'+related+'</div>');
   document.querySelectorAll('#serviceDetailSections [data-related]').forEach(button=>button.onclick=()=>{activeServiceId=button.dataset.related;servicesRevealed=true;renderServices(true);document.getElementById('srvDetailBox').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'});});
   document.getElementById('sdQuoteBtn').onclick=()=>{document.getElementById('quoteService').value=s.id;};
@@ -432,7 +500,7 @@ function getQuickSearchItems(){
   const searchLinks=[['About Us','من نحن','#about'],['Smart Tracking System','نظام التتبع الذكي','#tracking'],['Global Trade Corridors','ممرات التجارة العالمية','#world-map'],['Shipping Calculator','حاسبة الشحن','#tools'],['Request a Quote','طلب عرض سعر','#quote']];
   return [
     ...searchLinks.map(item=>({en:item[0],ar:item[1],href:item[2]})),
-    ...SERVICES.map(service=>({en:service.en,ar:service.ar,href:'#services',serviceId:service.id})),
+    ...SERVICES.map(service=>({en:service.en,ar:service.ar,href:'#services',serviceId:service.id,descEn:(service.descEn+' '+(service.searchEn||'')),descAr:(service.descAr+' '+(service.searchAr||''))})),
     ...TRADE_GUIDES.map(guide=>({en:guide.en,ar:guide.ar,href:guide.href,descEn:guide.descEn,descAr:guide.descAr})),
     ...FAQS.map(faq=>({en:faq.qEn,ar:faq.qAr,href:'#insights',descEn:faq.aEn,descAr:faq.aAr}))
   ];
