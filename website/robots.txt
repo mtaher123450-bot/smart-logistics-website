@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mtaher123450-bot.github.io/smart-logistics-website/sitemap.xml

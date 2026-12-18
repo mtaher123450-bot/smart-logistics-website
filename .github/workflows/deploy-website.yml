@@ -1,0 +1,52 @@
+name: Deploy website to GitHub Pages
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "website/**"
+      - ".github/workflows/deploy-website.yml"
+      - ".github/scripts/validate-website.mjs"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Validate static website
+        run: |
+          test -s website/index.html
+          test -s website/assets/css/site.css
+          test -s website/assets/js/site.js
+          node --check website/assets/js/site-config.js
+          node --check website/assets/js/tracking-demo.js
+          node --check website/assets/js/site-data.js
+          node --check website/assets/js/site-navigation.js
+          node --check website/assets/js/site-loader.js
+          node --check website/assets/js/site.js
+          node .github/scripts/validate-website.mjs
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+      - name: Upload website
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: website
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
