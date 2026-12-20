@@ -3,7 +3,7 @@
   if(!loader)return;
   const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const started=performance.now();
-  const minimumDelay=reduceMotion?120:2800;
+  const minimumDelay=reduceMotion?120:2200;
   const stage=document.getElementById('loaderStage');
   const progress=document.getElementById('loaderProgress');
   const percent=document.getElementById('loaderPercent');
@@ -53,6 +53,17 @@
   }
 
   animateProgress();
+  let loaderSeen=false;
+  try{loaderSeen=sessionStorage.getItem('sls-loader-seen')==='1';}
+  catch(error){console.error('SLS opening-screen preference could not be read.',error);}
+  if(loaderSeen){
+    loader.remove();
+    document.body.classList.remove('is-loading');
+    document.body.classList.add('site-ready');
+    return;
+  }
+  try{sessionStorage.setItem('sls-loader-seen','1');}
+  catch(error){console.error('SLS opening-screen preference could not be saved.',error);}
   if(document.readyState==='complete')finishLoading();
   else window.addEventListener('load',finishLoading,{once:true});
 })();

@@ -1,18 +1,35 @@
-document.getElementById('topPhone').textContent=SITE_CONFIG.phoneDisplay;document.getElementById('topPhone').href='tel:+2034049232';
+const topPhone=document.getElementById('topPhone'),topEmail=document.getElementById('topEmail');
+if(topPhone){topPhone.textContent=SITE_CONFIG.phoneDisplay;topPhone.href='tel:+2034049232';}
+if(topEmail){topEmail.textContent=SITE_CONFIG.email;topEmail.href='mailto:'+SITE_CONFIG.email;}
 document.getElementById('phoneVal').textContent=SITE_CONFIG.phoneDisplay;document.getElementById('footPhone').textContent=SITE_CONFIG.phoneDisplay;
-document.getElementById('topEmail').textContent=SITE_CONFIG.email;document.getElementById('topEmail').href='mailto:'+SITE_CONFIG.email;
-document.getElementById('emailVal').textContent=SITE_CONFIG.email;document.getElementById('footEmail').textContent=SITE_CONFIG.email;
+document.getElementById('emailVal').innerHTML='<a href="mailto:'+SITE_CONFIG.email+'">'+SITE_CONFIG.email+'</a><br><a href="mailto:'+SITE_CONFIG.secondaryEmail+'">'+SITE_CONFIG.secondaryEmail+'</a>';
+document.getElementById('footEmail').innerHTML='<a href="mailto:'+SITE_CONFIG.email+'">'+SITE_CONFIG.email+'</a><br><a href="mailto:'+SITE_CONFIG.secondaryEmail+'">'+SITE_CONFIG.secondaryEmail+'</a>';
 document.getElementById('waFloat').href='https://wa.me/'+SITE_CONFIG.whatsapp;
 document.querySelector('.foot-bottom').textContent=SITE_CONFIG.copyright;
 
 let currentLang='en',activeServiceId='Sea Freight',activeInco='EXW',activeSlide=0,staticRevealed=false,servicesRevealed=false,faqRevealed=false;
+try{currentLang=localStorage.getItem('sls-language')==='ar'?'ar':'en';}
+catch(error){console.error('SLS language preference could not be read.',error);}
 const PAGE_METADATA={
   en:{title:'Smart Logistics Solutions (SLS) | Freight & Port Operations',description:'Sea, air and land freight, customs coordination, and port operations from Alexandria, Egypt.'},
   ar:{title:'سمارت لوجستيكس سوليوشنز (SLS) | الشحن والخدمات البحرية',description:'خدمات الشحن البحري والجوي والبري، والتخليص الجمركي، وتشغيل الموانئ من الإسكندرية، مصر.'}
 };
+const initialPageTitle=document.title;
+const PAGE_AR_TITLES={
+  home:'سمارت لوجستيكس سوليوشنز (SLS) | الشحن والخدمات البحرية',
+  about:'من نحن | سمارت لوجستيكس سوليوشنز (SLS)',
+  strength:'قوة الشركة | SLS',
+  tracking:'التتبع الذكي | SLS',
+  solutions:'حلول اللوجستيات | SLS',
+  services:'الخدمات | SLS',
+  tools:'أدوات الشحن | SLS',
+  'world-map':'موانئ العالم | SLS',
+  insights:'أدلة التجارة والأسئلة | SLS',
+  quote:'طلب عرض سعر | SLS'
+};
 function updatePageMetadata(){
   const metadata=PAGE_METADATA[currentLang];
-  document.title=metadata.title;
+  document.title=currentLang==='ar'?PAGE_AR_TITLES[document.body.dataset.page]:initialPageTitle;
   document.querySelector('meta[name="description"]').content=metadata.description;
   document.querySelector('meta[property="og:title"]').content=metadata.title;
   document.querySelector('meta[property="og:description"]').content=metadata.description;
@@ -78,11 +95,18 @@ function renderHeroSlide(anim=true){
   document.getElementById('heroBg').style.backgroundImage='url("'+s.bg+'")';if(anim)[k,t,d].forEach(triggerSwap);
 }
 
+function selectService(id){
+  activeServiceId=id;
+  servicesRevealed=true;
+  renderServices(true);
+}
+
 function renderServices(anim=false){
   const g=document.getElementById('serviceGrid');
-  const groupNames={ocean:['Ocean Freight & Containers','الشحن البحري والحاويات'],logistics:['Logistics & Port Services','الخدمات اللوجستية والموانئ'],special:['Specialized Cargo','الشحنات المتخصصة']};
-  g.innerHTML=['ocean','logistics','special'].map(group=>'<section class="service-group"><h3 class="service-group-label">'+groupNames[group][currentLang==='ar'?1:0]+'</h3><div class="service-group-cards">'+SERVICES.filter(s=>s.group===group).map((s,i)=>'<button type="button" class="srv-card '+(servicesRevealed?'reveal in':'reveal')+(s.id===activeServiceId?' active':'')+'" style="--d:'+(i*65)+'ms" data-srv="'+s.id+'"><img class="srv-card-photo" src="'+SERVICE_IMAGES[s.id]+'" width="1400" height="900" alt="" aria-hidden="true" loading="lazy" decoding="async"><div class="srv-icon"><svg viewBox="0 0 24 24">'+s.icon+'</svg></div><h3>'+(currentLang==='ar'?s.ar:s.en)+'</h3><small>'+(currentLang==='ar'?(s.subAr||s.sub):s.sub)+'</small></button>').join('')+'</div></section>').join('');
-  g.querySelectorAll('.srv-card').forEach(el=>el.onclick=()=>{activeServiceId=el.dataset.srv;servicesRevealed=true;renderServices(true);});
+  g.innerHTML=SERVICES.map((s,i)=>'<article class="service-gallery-item '+(i===SERVICES.length-1?'special':'')+'" data-service="'+s.id+'" style="--d:'+(i*65)+'ms"><button type="button" class="srv-card '+(i===SERVICES.length-1?'special ':'')+(servicesRevealed?'reveal in':'reveal')+(document.body.dataset.page==='services'?'service-enter ':'')+(s.id===activeServiceId?' active':'')+'" data-srv="'+s.id+'" aria-controls="srvDetailBox" aria-expanded="'+(s.id===activeServiceId?'true':'false')+'"><img class="srv-card-photo" src="'+SERVICE_IMAGES[s.id]+'" width="1400" height="900" alt="" aria-hidden="true" loading="lazy" decoding="async"><span class="srv-card-number">'+String(i+1).padStart(2,'0')+'</span><div class="srv-icon"><svg viewBox="0 0 24 24">'+s.icon+'</svg></div><h3>'+(currentLang==='ar'?s.ar:s.en)+'</h3><small>'+(currentLang==='ar'?(s.subAr||s.sub):s.sub)+'</small><p>'+(currentLang==='ar'?s.descAr:s.descEn)+'</p><span class="srv-card-cta">'+(currentLang==='ar'?'استكشف الخدمة ←':'Explore service →')+'</span></button></article>').join('');
+  g.querySelectorAll('.srv-card').forEach(el=>{
+    el.onclick=()=>selectService(el.dataset.srv);
+  });
   if(!servicesRevealed)observeReveals(g);
   const s=SERVICES.find(x=>x.id===activeServiceId)||SERVICES[0];
   const details=SERVICE_DETAILS[s.id],lang=currentLang==='ar'?'Ar':'En',titles=DETAIL_TITLES[currentLang];
@@ -106,6 +130,12 @@ function renderServices(anim=false){
   document.getElementById('sdTags').innerHTML=(currentLang==='ar'?s.tagsAr:s.tagsEn).map(t=>'<span class="srv-tag">'+t+'</span>').join('');
   document.getElementById('sdIdeal').textContent=currentLang==='ar'?s.idealAr:s.idealEn;
   document.getElementById('sdDocs').textContent=currentLang==='ar'?s.docsAr:s.docsEn;
+  const navList=document.getElementById('serviceNavList');
+  navList.innerHTML=SERVICES.map((service,index)=>'<button type="button" class="'+(service.id===activeServiceId?'active':'')+'" data-service-index="'+index+'"><span>'+String(index+1).padStart(2,'0')+'</span>'+ (currentLang==='ar'?service.ar:service.en)+'</button>').join('');
+  navList.querySelectorAll('[data-service-index]').forEach(button=>button.onclick=()=>selectService(SERVICES[+button.dataset.serviceIndex].id));
+  const activeIndex=SERVICES.findIndex(service=>service.id===activeServiceId);
+  document.getElementById('prevService').onclick=()=>selectService(SERVICES[(activeIndex-1+SERVICES.length)%SERVICES.length].id);
+  document.getElementById('nextService').onclick=()=>selectService(SERVICES[(activeIndex+1)%SERVICES.length].id);
   document.getElementById('serviceDetailSections').innerHTML=
     block(0,'<p>'+overview+'</p>'+ports+contact)+
     block(1,list(details['cargo'+lang],false))+
@@ -116,7 +146,7 @@ function renderServices(anim=false){
     block(4,requiredDocs)+
     block(5,list(serviceFaqs.map(pair=>'<strong>'+pair[0]+'</strong> — '+pair[1]),false))+
     block(6,'<div class="service-related">'+related+'</div>');
-  document.querySelectorAll('#serviceDetailSections [data-related]').forEach(button=>button.onclick=()=>{activeServiceId=button.dataset.related;servicesRevealed=true;renderServices(true);document.getElementById('srvDetailBox').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'});});
+  document.querySelectorAll('#serviceDetailSections [data-related]').forEach(button=>button.onclick=()=>selectService(button.dataset.related));
   document.getElementById('sdQuoteBtn').onclick=()=>{document.getElementById('quoteService').value=s.id;};
   if(anim)triggerSwap(document.getElementById('srvDetailBox'));
 }
@@ -141,7 +171,7 @@ function updateCalc(){
   return{cbm:cbm.toFixed(2),actual:Math.round(actual),fit:currentLang==='ar'?fitAr:fitEn};
 }
 ['cL','cW','cH','cWt','cQty'].forEach(id=>document.getElementById(id).addEventListener('input',updateCalc));
-document.getElementById('applyCalcBtn').onclick=()=>{const r=updateCalc();document.getElementById('quoteVolume').value=r.cbm+' CBM · '+r.actual+' kg ('+r.fit+')';persistWorkspace();location.href='#quote';};
+document.getElementById('applyCalcBtn').onclick=()=>{const r=updateCalc();document.getElementById('quoteVolume').value=r.cbm+' CBM · '+r.actual+' kg ('+r.fit+')';persistWorkspace();SLSNavigation.navigateToPage('quote');};
 
 function getLoadRows(){
   return Array.from(document.querySelectorAll('.load-row')).map(row=>({
@@ -192,7 +222,7 @@ function updateLoadPlanner(){
   persistWorkspace();
 }
 document.getElementById('addSkuRow').onclick=()=>{addLoadRow({});updateLoadPlanner();};
-document.getElementById('applyLoadBtn').onclick=()=>{const rows=getLoadRows(),volume=rows.reduce((sum,row)=>sum+(+row.l||0)*(+row.w||0)*(+row.h||0)*(+row.qty||0)/1e6,0),weight=rows.reduce((sum,row)=>sum+(+row.weight||0)*(+row.qty||0),0);document.getElementById('quoteVolume').value=volume.toFixed(2)+' CBM · '+Math.round(weight)+' kg';document.getElementById('quoteDetails').value+=(document.getElementById('quoteDetails').value?'\n':'')+'Container load plan: '+rows.map(row=>(row.name||'SKU')+' × '+row.qty).join(', ');persistWorkspace();location.href='#quote';};
+document.getElementById('applyLoadBtn').onclick=()=>{const rows=getLoadRows(),volume=rows.reduce((sum,row)=>sum+(+row.l||0)*(+row.w||0)*(+row.h||0)*(+row.qty||0)/1e6,0),weight=rows.reduce((sum,row)=>sum+(+row.weight||0)*(+row.qty||0),0);document.getElementById('quoteVolume').value=volume.toFixed(2)+' CBM · '+Math.round(weight)+' kg';document.getElementById('quoteDetails').value+=(document.getElementById('quoteDetails').value?'\n':'')+'Container load plan: '+rows.map(row=>(row.name||'SKU')+' × '+row.qty).join(', ');persistWorkspace();SLSNavigation.navigateToPage('quote');};
 
 function updateLandedCost(){
   const fob=Math.max(0,+document.getElementById('fobValue').value||0),cif=Math.max(0,+document.getElementById('cifValue').value||0),freight=Math.max(0,+document.getElementById('oceanEstimate').value||0),dutyRate=Math.min(100,Math.max(0,+document.getElementById('dutyRate').value||0))/100,portDays=Math.max(0,+document.getElementById('portDays').value||0),freeDays=Math.max(0,+document.getElementById('freeDays').value||0),destinationCharges=650;
@@ -212,7 +242,7 @@ function updateLandedCost(){
   return costs;
 }
 ['fobValue','cifValue','oceanEstimate','dutyRate','freeDays','portDays'].forEach(id=>document.getElementById(id).addEventListener('input',updateLandedCost));
-document.getElementById('applyCostBtn').onclick=()=>{const c=updateLandedCost();document.getElementById('quoteDetails').value+=(document.getElementById('quoteDetails').value?'\n':'')+'FOB vs CIF estimate (USD): FOB $'+Math.round(c.fob)+' / CIF $'+Math.round(c.cif)+', free days '+document.getElementById('freeDays').value;persistWorkspace();location.href='#quote';};
+document.getElementById('applyCostBtn').onclick=()=>{const c=updateLandedCost();document.getElementById('quoteDetails').value+=(document.getElementById('quoteDetails').value?'\n':'')+'FOB vs CIF estimate (USD): FOB $'+Math.round(c.fob)+' / CIF $'+Math.round(c.cif)+', free days '+document.getElementById('freeDays').value;persistWorkspace();SLSNavigation.navigateToPage('quote');};
 
 function validatePreflight(){
   const acid=document.getElementById('acidInput').value.trim(),hs=document.getElementById('hsInput').value.trim(),result=document.getElementById('validatorResult'),acidOk=/^\d{19}$/.test(acid),hsOk=/^\d{6,10}$/.test(hs),flags=[];
@@ -224,7 +254,7 @@ function validatePreflight(){
   return{acidOk,hsOk,flags};
 }
 ['acidInput','hsInput'].forEach(id=>document.getElementById(id).addEventListener('input',validatePreflight));
-document.getElementById('applyValidatorBtn').onclick=()=>{const result=validatePreflight(),summary='ACID format '+(result.acidOk?'valid':'needs review')+'; HS format '+(result.hsOk?'valid':'needs review')+'; agency prompts '+(result.flags.length?result.flags.map(flag=>flag[0]).join(', '):'none');document.getElementById('quoteDetails').value+=(document.getElementById('quoteDetails').value?'\n':'')+summary+' (indicative only)';persistWorkspace();location.href='#quote';};
+document.getElementById('applyValidatorBtn').onclick=()=>{const result=validatePreflight(),summary='ACID format '+(result.acidOk?'valid':'needs review')+'; HS format '+(result.hsOk?'valid':'needs review')+'; agency prompts '+(result.flags.length?result.flags.map(flag=>flag[0]).join(', '):'none');document.getElementById('quoteDetails').value+=(document.getElementById('quoteDetails').value?'\n':'')+summary+' (indicative only)';persistWorkspace();SLSNavigation.navigateToPage('quote');};
 
 function renderIncoterm(anim=false){
   const d=INCOTERMS[activeInco],box=document.getElementById('incoBox');
@@ -319,7 +349,7 @@ document.getElementById('heroTrackBtn').onclick=async()=>{
       const id=document.createElement('strong'),eta=document.createElement('span'),link=document.createElement('a');
       id.style.color='var(--cyan)';id.textContent=shipment.id;
       eta.textContent=currentLang==='ar'?shipment.etaAr:shipment.etaEn;
-      link.href='#tracking';link.style.color='var(--orange)';link.style.fontWeight='800';link.textContent=currentLang==='ar'?'عرض بالشاشة ↓':'View in System ↓';
+      link.href='tracking.html';link.style.color='var(--orange)';link.style.fontWeight='800';link.textContent=currentLang==='ar'?'عرض بالشاشة ↓':'View in System ↓';
       r.append(id,document.createElement('br'),eta,document.createTextNode(' · '),link);
     }
   }catch(error){
@@ -328,19 +358,19 @@ document.getElementById('heroTrackBtn').onclick=async()=>{
   }
   r.classList.add('show');
 };
-document.getElementById('miniQuoteGo').onclick=()=>{document.getElementById('quoteService').value=document.getElementById('miniService').value;document.getElementById('quoteOrigin').value=document.getElementById('miniOrigin').value;document.getElementById('quoteDest').value=document.getElementById('miniDest').value;persistWorkspace();location.href='#quote';};
+document.getElementById('miniQuoteGo').onclick=()=>{document.getElementById('quoteService').value=document.getElementById('miniService').value;document.getElementById('quoteOrigin').value=document.getElementById('miniOrigin').value;document.getElementById('quoteDest').value=document.getElementById('miniDest').value;persistWorkspace();SLSNavigation.navigateToPage('quote');};
 document.getElementById('faqSearch').addEventListener('input',event=>filterKnowledge(event.target.value));
 document.getElementById('mapOrigin').addEventListener('change',updateRouteDistance);
 document.getElementById('mapDestination').addEventListener('change',updateRouteDistance);
 document.getElementById('applyRouteBtn').addEventListener('click',applyRouteToQuote);
 
 function getQuickSearchItems(){
-  const searchLinks=[['About Us','من نحن','#about'],['Smart Tracking System','نظام التتبع الذكي','#tracking'],['Global Trade Corridors','ممرات التجارة العالمية','#world-map'],['Shipping Calculator','حاسبة الشحن','#tools'],['Request a Quote','طلب عرض سعر','#quote']];
+  const searchLinks=[['About Us','من نحن','about.html'],['Smart Tracking System','نظام التتبع الذكي','tracking.html'],['Global Trade Corridors','ممرات التجارة العالمية','world-map.html'],['Shipping Calculator','حاسبة الشحن','tools.html'],['Request a Quote','طلب عرض سعر','quote.html']];
   return [
     ...searchLinks.map(item=>({en:item[0],ar:item[1],href:item[2]})),
-    ...SERVICES.map(service=>({en:service.en,ar:service.ar,href:'#services',serviceId:service.id,descEn:(service.descEn+' '+(service.searchEn||'')),descAr:(service.descAr+' '+(service.searchAr||''))})),
+    ...SERVICES.map(service=>({en:service.en,ar:service.ar,href:'services.html',serviceId:service.id,descEn:(service.descEn+' '+(service.searchEn||'')),descAr:(service.descAr+' '+(service.searchAr||''))})),
     ...TRADE_GUIDES.map(guide=>({en:guide.en,ar:guide.ar,href:guide.href,descEn:guide.descEn,descAr:guide.descAr})),
-    ...FAQS.map(faq=>({en:faq.qEn,ar:faq.qAr,href:'#insights',descEn:faq.aEn,descAr:faq.aAr}))
+    ...FAQS.map(faq=>({en:faq.qEn,ar:faq.qAr,href:'insights.html',descEn:faq.aEn,descAr:faq.aAr}))
   ];
 }
 let quickSearchReturnFocus=null;
@@ -424,9 +454,9 @@ function updateRouteDistance(){
 function applyRouteToQuote(){
   const origin=PORTS.find(port=>port.id===document.getElementById('mapOrigin').value),destination=PORTS.find(port=>port.id===document.getElementById('mapDestination').value);
   if(!origin||!destination){document.getElementById('mapStatus').textContent=currentLang==='ar'?'اختر ميناءي البداية والوصول.':'Select a valid origin and destination port.';return;}
-  document.getElementById('quoteOrigin').value=currentLang==='ar'?origin.ar:origin.en;document.getElementById('quoteDest').value=currentLang==='ar'?destination.ar:destination.en;persistWorkspace();location.href='#quote';
+  document.getElementById('quoteOrigin').value=currentLang==='ar'?origin.ar:origin.en;document.getElementById('quoteDest').value=currentLang==='ar'?destination.ar:destination.en;persistWorkspace();SLSNavigation.navigateToPage('quote');
 }
-window.setPortInQuote=(n,o)=>{document.getElementById(o?'quoteOrigin':'quoteDest').value=n;persistWorkspace();location.href='#quote';};
+window.setPortInQuote=(n,o)=>{document.getElementById(o?'quoteOrigin':'quoteDest').value=n;persistWorkspace();SLSNavigation.navigateToPage('quote');};
 function refreshMapPopups(){
   PORTS.forEach(p=>{const m=pMarks[p.id];if(!m)return;const t=currentLang==='ar'?p.ar:p.en,s=t.replace(/'/g,"\\'");m.setPopupContent('<strong>'+t+'</strong><br><span style="color:#9cc2db;font-size:11px">'+(currentLang==='ar'?'التغطية تؤكد حسب خط السير':'Route availability confirmed per shipment')+'</span><div class="pop-actions"><button type="button" class="pop-btn" onclick="setPortInQuote(\''+s+'\',true)">'+(currentLang==='ar'?'شحن من هنا':'Ship From')+'</button><button type="button" class="pop-btn" onclick="setPortInQuote(\''+s+'\',false)">'+(currentLang==='ar'?'شحن إلى هنا':'Ship To')+'</button></div>');});
   fRun.forEach(f=>{const c=f.t==='sea'?'#ff7900':'#18cfff';f.m.setPopupContent('<strong>'+f.v+'</strong><br>'+(currentLang==='ar'?f.rAr:f.rEn)+'<br><span style="color:'+c+'">'+(currentLang==='ar'?f.sAr:f.sEn)+'</span>');});
@@ -675,7 +705,6 @@ document.getElementById('guideLaunch').addEventListener('click',()=>{
   if(document.getElementById('guidePanel').classList.contains('open'))closeGuide(false);
   else openGuide();
 });
-document.querySelector('.nav a[href="#about"]').addEventListener('click',openGuide);
 document.getElementById('aboutGuideOpen').addEventListener('click',openGuide);
 document.getElementById('guideClose').addEventListener('click',()=>closeGuide(true));
 document.getElementById('guideSpeak').addEventListener('click',speakGuide);
@@ -689,8 +718,8 @@ document.addEventListener('keydown',event=>{
 });
 renderGuide();
 
-document.getElementById('lang').onclick=()=>{
-  currentLang=currentLang==='en'?'ar':'en';document.documentElement.lang=currentLang;document.documentElement.dir=currentLang==='ar'?'rtl':'ltr';document.body.dir=document.documentElement.dir;
+function applyLanguage(){
+  document.documentElement.lang=currentLang;document.documentElement.dir=currentLang==='ar'?'rtl':'ltr';document.body.dir=document.documentElement.dir;
   updatePageMetadata();
   document.querySelectorAll('[data-en]').forEach(el=>{
     const text=el.dataset[currentLang];
@@ -711,6 +740,13 @@ document.getElementById('lang').onclick=()=>{
   const guideOpen=document.getElementById('guidePanel').classList.contains('open');
   stopGuideVoice();renderGuide();
   if(guideOpen)speakGuide();
+}
+
+document.getElementById('lang').onclick=()=>{
+  currentLang=currentLang==='en'?'ar':'en';
+  try{localStorage.setItem('sls-language',currentLang);}
+  catch(error){console.error('SLS language preference could not be saved.',error);}
+  applyLanguage();
 };
 
 let revObs=null;
@@ -798,10 +834,12 @@ function renderPortalDemo(){
     list.appendChild(button);
   });
 }
-document.getElementById('openPortal').onclick=openPortal;document.getElementById('openPortalMobile').onclick=openPortal;
+const openPortalButton=document.getElementById('openPortal');
+if(openPortalButton)openPortalButton.onclick=openPortal;
+document.getElementById('openPortalMobile').onclick=openPortal;
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=closePortal);
 document.getElementById('portalModal').onclick=e=>{if(e.target.id==='portalModal')closePortal();};
-document.getElementById('copyEmail').onclick=()=>{navigator.clipboard?.writeText(SITE_CONFIG.email);document.getElementById('copyEmail').textContent=currentLang==='ar'?'تم النسخ ✓':'Copied ✓';setTimeout(()=>document.getElementById('copyEmail').textContent=currentLang==='ar'?'نسخ':'Copy',1500);};
+document.getElementById('copyEmail').onclick=()=>{navigator.clipboard?.writeText(SITE_CONFIG.email+'; '+SITE_CONFIG.secondaryEmail);document.getElementById('copyEmail').textContent=currentLang==='ar'?'تم النسخ ✓':'Copied ✓';setTimeout(()=>document.getElementById('copyEmail').textContent=currentLang==='ar'?'نسخ':'Copy',1500);};
 
 const galleryLightbox=document.getElementById('galleryLightbox');
 const galleryShots=Array.from(document.querySelectorAll('.cargo-shot'));
@@ -983,4 +1021,4 @@ const savedLoadRows=restoreWorkspace();
 (savedLoadRows&&savedLoadRows.length?savedLoadRows:[{}]).forEach(addLoadRow);
 try{document.getElementById('quoteNumber').textContent='SLS-Q-'+String((Number(localStorage.getItem('sls-quote-counter'))||0)+1).padStart(4,'0');}
 catch(error){showStorageError(error);document.getElementById('quoteNumber').textContent='SLS-Q-0001';}
-renderStaticGrids();renderHeroSlide(false);renderServices(false);renderIndustries();renderTradeGuides();updateCalc();updateLoadPlanner();updateLandedCost();validatePreflight();updateRouteDistance();renderIncoterm(false);renderTmsAcc();renderTmsScreen();updateAutoTmsBtn();renderFaq();renderFleetPanel();selectRoute(selRoute,false,true);SLSNavigation.updateActiveNav();initRevealSystem();
+applyLanguage();SLSNavigation.updateActiveNav();initRevealSystem();

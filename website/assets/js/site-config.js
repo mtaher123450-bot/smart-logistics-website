@@ -2,6 +2,7 @@ const SITE_CONFIG=Object.freeze({
   company:'Smart Logistics Solutions (SLS)',
   established:2016,
   email:'info@sls-eg.com',
+  secondaryEmail:'waziz@sls-eg.com',
   website:'https://www.sls-eg.com',
   office:'142 Galal Eldesoky St., Office 4, Alexandria, Egypt',
   phoneDisplay:'(+2) 03 4049232 / 3',

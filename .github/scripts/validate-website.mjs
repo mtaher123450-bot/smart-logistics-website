@@ -1,17 +1,23 @@
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { resolve, sep } from 'node:path';
 
 const websiteRoot = resolve('website');
-const htmlPath = resolve(websiteRoot, 'index.html');
-const html = readFileSync(htmlPath, 'utf8');
+const htmlFiles = readdirSync(websiteRoot)
+  .filter((name) => name.endsWith('.html'))
+  .map((name) => resolve(websiteRoot, name));
+const html = readFileSync(resolve(websiteRoot, 'index.html'), 'utf8');
 
-const references = [...html.matchAll(/(?:src|href)=["']([^"']+)["']/g)]
-  .map((match) => match[1])
-  .filter((reference) => reference.startsWith('./'));
+const references = htmlFiles.flatMap((htmlPath) => {
+  const page = readFileSync(htmlPath, 'utf8');
+  return [...page.matchAll(/(?:src|href)=["']([^"']+)["']/g)]
+    .map((match) => match[1])
+    .filter((reference) => reference.startsWith('./') || reference.endsWith('.html'));
+});
 
 for (const reference of references) {
-  const assetPath = resolve(websiteRoot, reference);
+  const cleanReference = reference.split(/[?#]/, 1)[0];
+  const assetPath = resolve(websiteRoot, cleanReference);
   assert(
     assetPath.startsWith(`${websiteRoot}${sep}`),
     `Local reference escapes website/: ${reference}`,
@@ -29,4 +35,4 @@ const sitemap = readFileSync(resolve(websiteRoot, 'sitemap.xml'), 'utf8');
 assert(sitemap.includes('https://mtaher123450-bot.github.io/smart-logistics-website/'));
 assert(existsSync(resolve(websiteRoot, 'robots.txt')));
 
-console.log(`Website validation passed (${references.length} local references checked).`);
+console.log(`Website validation passed (${htmlFiles.length} pages, ${references.length} local references checked).`);
