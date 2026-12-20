@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://www.sls-eg.com/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.sls-eg.com/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.sls-eg.com/?lang=ar"/>
+    <lastmod>2025-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://www.sls-eg.com/services.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.sls-eg.com/services.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.sls-eg.com/services.html?lang=ar"/>
+    <lastmod>2025-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.sls-eg.com/tracking.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.sls-eg.com/tracking.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.sls-eg.com/tracking.html?lang=ar"/>
+    <lastmod>2025-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.sls-eg.com/tools.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.sls-eg.com/tools.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.sls-eg.com/tools.html?lang=ar"/>
+    <lastmod>2025-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.sls-eg.com/insights.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.sls-eg.com/insights.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.sls-eg.com/insights.html?lang=ar"/>
+    <lastmod>2025-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.sls-eg.com/contact.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.sls-eg.com/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.sls-eg.com/contact.html?lang=ar"/>
+    <lastmod>2025-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+</urlset>
