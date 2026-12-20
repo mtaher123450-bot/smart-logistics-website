@@ -3,7 +3,7 @@
   if(!loader)return;
   const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const started=performance.now();
-  const minimumDelay=reduceMotion?120:2800;
+  const minimumDelay=reduceMotion?120:500;
   const stage=document.getElementById('loaderStage');
   const progress=document.getElementById('loaderProgress');
   const percent=document.getElementById('loaderPercent');

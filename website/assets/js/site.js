@@ -5,20 +5,196 @@ document.getElementById('emailVal').textContent=SITE_CONFIG.email;document.getEl
 document.getElementById('waFloat').href='https://wa.me/'+SITE_CONFIG.whatsapp;
 document.querySelector('.foot-bottom').textContent=SITE_CONFIG.copyright;
 
-let currentLang='en',activeServiceId='Sea Freight',activeInco='EXW',activeSlide=0,staticRevealed=false,servicesRevealed=false,faqRevealed=false;
-const PAGE_METADATA={
-  en:{title:'Smart Logistics Solutions (SLS) | Freight & Port Operations',description:'Sea, air and land freight, customs coordination, and port operations from Alexandria, Egypt.'},
-  ar:{title:'سمارت لوجستيكس سوليوشنز (SLS) | الشحن والخدمات البحرية',description:'خدمات الشحن البحري والجوي والبري، والتخليص الجمركي، وتشغيل الموانئ من الإسكندرية، مصر.'}
+const GATEWAYS=[['Alexandria & Dekheila','الإسكندرية والدخيلة','Med FCL · LCL','حاويات وتجميع المتوسط'],['Sokhna & Port Said','السخنة وبورسعيد','Asia & Suez Hub','بوابة آسيا والسويس'],['Damietta Port','ميناء دمياط','Reefers & Exports','المبرد والصادرات'],['Cairo Airport (CAI)','مطار القاهرة الجوي','Express Air','الشحن الجوي السريع'],['Safaga & Nuweiba','سفاجا ونويبع','GCC & Saudi Road','بري الخليج والسعودية']];
+const KPIS=[['&lt; <span class="count-num" data-target="2">2</span> <em>Hrs</em>','QUOTE TURNAROUND','سرعة التسعير','Carrier quotes with THC & clearance upfront.','مقارنة سريعة للخطوط بمصاريف الميناء مقدماً.'],['<span class="count-num" data-target="48">48</span> <em>Hrs</em>','PRE-LOADING ACID AUDIT','تدقيق قبل الشحن','Full check of BL, HS codes & CargoX pre-sailing.','مراجعة البوليصة والبنود وCargoX قبل الإبحار.'],['14–<span class="count-num" data-target="21">21</span> <em>Days</em>','FREE-DAY NEGOTIATION','أيام السماح','Extended demurrage & detention free days on FCL.','التفاوض على فترات سماح أطول لتفادي الغرامات.'],['≈<span class="count-num" data-target="6000">6,000</span> <em>Ops</em>','ESTIMATED OPERATIONS SINCE 2016','عمليات لوجستية تقديرية منذ 2016','Approximate total based on an average of around 600 operations per year; includes inland transport.','تقدير مبني على متوسط نحو 600 عملية سنويًا منذ 2016، ويشمل النقل الداخلي ضمن الإجمالي.']];
+const PAINS=[['PROBLEM 01','مشكلة 01','Port Demurrage & Detention','غرامات الأرضيات واحتجاز الحاويات','Short 7-day free periods turn imports into USD penalties.','أيام السماح القليلة وتأخر الورق بيسببوا غرامات يومية.','OUR FIX','حلنا','Pre-Arrival Filing + 14–21 Free Days','تجهيز مسبق + 14–21 يوم سماح','We negotiate extended free days and file Nafeza early.','نتفاوض على سماح أطول ونجهز نافذة قبل وصول المركب.'],['PROBLEM 02','مشكلة 02','ACID Rejections & HS Disputes','رفض الـ ACID وأخطاء البند','Missing ACID or CargoX errors can freeze cargo at port.','خطأ في CargoX أو شرط رقابي ممكن يوقف شحنتك أسابيع.','OUR FIX','حلنا','48h Pre-Loading Audit','مراجعة قبل قفل الحاوية','We verify BL draft, invoice, ACID & permits upfront.','نراجع البوليصة والفاتورة والـ ACID قبل الشحن بـ 48 ساعة.'],['PROBLEM 03','مشكلة 03','Cheap CIF Hidden Arrival Fees','مصيدة CIF ومصاريف الميناء','Low supplier CIF often hides high destination THC & D/O fees.','عروض CIF الرخيصة بتخفي مصاريف تداول عالية عند الوصول.','OUR FIX','حلنا','FOB Control & Clear Landed Cost','تحكم FOB وتكلفة واضحة','One transparent sheet covering freight, THC & clearance.','عرض شامل للنولون ومصاريف الميناء والتخليص والنقل.'],['PROBLEM 04','مشكلة 04','Fragmented Brokers & Zero Updates','تشتت الوسطاء وغياب المتابعة','Forwarder, broker, and trucker blaming each other stalls lines.','رمي اللوم بين المخلص والنقل بيعطل خط إنتاجك.','OUR FIX','حلنا','One Accountable Team','فريق واحد مسؤول','One coordinator owns pickup to warehouse delivery.','منسق واحد مسؤول بتحديثات يومية حتى باب مخزنك.']];
+const SERVICES=[
+  {id:'Sea Freight',en:'Sea Freight',ar:'الشحن البحري',sub:'FCL · LCL · Reefer',icon:'<path d="M2 20c2 1 4 1 6 0s4-1 6 0 4 1 6 0"/><path d="M4 17l-1-5 9-3 9 3-1 5"/><path d="M12 9V4l5 2-5 2"/>',descEn:'Ocean FCL, weekly LCL, and reefer options to available ports through our agent network; confirm each route before booking.',descAr:'شحن بحري FCL وتجميع أسبوعي LCL ومبرد إلى الموانئ المتاحة عبر شبكة وكلاء، مع تأكيد كل مسار قبل الحجز.',tagsEn:['20ft / 40ft / 40HC','Global Agent Network','14–21 Free Days'],tagsAr:['حاويات 20/40','شبكة وكلاء دولية','14–21 يوم سماح'],idealEn:'Imports, raw materials & global exports',idealAr:'الواردات والخامات والصادرات العالمية',docsEn:'B/L, Invoice, Packing List, ACID',docsAr:'البوليصة، الفاتورة، العبوة، ACID',group:'ocean'},
+  {id:'Air Freight',en:'Air Freight',ar:'الشحن الجوي',sub:'Express · Consolidated',icon:'<path d="M22 16.9L13.5 12V4.5a1.5 1.5 0 0 0-3 0V12L2 16.9V19l8.5-2.5V21l-2.5 1.5V24l4-1 4 1v-1.5L13.5 21v-4.5L22 19z"/>',descEn:'Priority air uplift from global airports to Cairo (CAI) with fast tarmac release.',descAr:'حجز جوي سريع من مطارات العالم لمطار القاهرة مع سرعة الإفراج.',tagsEn:['Priority Uplift','Airport Clearance','Express'],tagsAr:['أولوية حجز','تخليص مطار','سريع'],idealEn:'Urgent cargo, spare parts & pharma',idealAr:'الشحنات العاجلة وقطع الغيار والأدوية',docsEn:'AWB, Invoice, Origin Certificate',docsAr:'بوليصة AWB، فاتورة، شهادة منشأ',group:'special'},
+  {id:'Land Freight',en:'Land Freight',ar:'الشحن البري',sub:'FTL · LTL · GCC',icon:'<rect x="1" y="4" width="15" height="12" rx="1"/><path d="M16 8h4l3 4v4h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/>',descEn:'Port container haulage and cross-border trucking across Egypt, KSA & GCC.',descAr:'سحب حاويات من الموانئ ونقل بري دولي لمصر والسعودية والخليج.',tagsEn:['Port Haulage','FTL & LTL','GCC Routes'],tagsAr:['سحب حاويات','نقل كامل وجزئي','خطوط الخليج'],idealEn:'Factory deliveries & GCC trade',idealAr:'المصانع والتجارة الإقليمية',docsEn:'Waybill / CMR, Gate Pass',docsAr:'بوليصة بري، إذن تحميل',group:'logistics'},
+  {id:'Customs Clearance',en:'Customs Clearance',ar:'التخليص الجمركي',sub:'Nafeza · ACID · HS',icon:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/>',descEn:'Nafeza filing, 48h ACID audit, HS review, and GOEIC/NFSA coordination.',descAr:'تخليص نافذة ومراجعة ACID قبل الشحن بـ 48 ساعة وموافقات الرقابة.',tagsEn:['ACID Audit','HS Review','Fast Gate-Out'],tagsAr:['مراجعة ACID','تدقيق البند','إفراج سريع'],idealEn:'Zero-hold port clearance',idealAr:'إفراج سريع بدون غرامات',docsEn:'Nafeza, ACID, Permits',docsAr:'نافذة، ACID، موافقات',group:'logistics'},
+  {id:'Shipping Agencies & Vessel Husbandry',en:'Shipping Agencies',ar:'التوكيلات الملاحية',sub:'Vessel Husbandry · Port Calls · 24/7',subAr:'رعاية السفن · زيارات الموانئ · 24/7',icon:'<path d="M12 22V8"/><circle cx="12" cy="5" r="3"/><path d="M5 12H2l3 6h14l3-6h-3"/><path d="M5 12a7 7 0 0 0 14 0"/>',descEn:'24/7 Egyptian port call coordination for ship owners, charterers, and offshore marine operators—from arrival notice to final sailing.',descAr:'دعم متكامل للتوكيلات الملاحية ورعاية السفن في الموانئ المصرية على مدار الساعة لملاك السفن والمستأجرين ومشغلي الأعمال البحرية — من إخطار الوصول حتى المغادرة.',tagsEn:['Service #09','Established 2016','Six Egyptian Ports','24/7 Port Call Desk'],tagsAr:['الخدمة رقم 09','تأسست 2016','6 موانئ مصرية','مكتب زيارات 24/7'],idealEn:'Ship owners, charterers & offshore marine operators',idealAr:'ملاك السفن والمستأجرون ومشغلو الأعمال البحرية',docsEn:'Vessel Particulars / Q88, ETA & Port, Crew List, Cargo Manifest, PDA Request',docsAr:'بيانات السفينة / Q88، موعد الوصول والميناء، قائمة الطاقم، بيان البضائع، طلب PDA',group:'logistics',searchEn:'PDA FDA pilotage towage Statement of Facts SOF cash to master ship spares bunkers lubricants provisions fresh water berth crew port call Alexandria El Dekheila Damietta Port Said Ain Sokhna Suez',searchAr:'PDA FDA إرشاد قطر رعاية السفن حساب مصروفات الميناء الطاقم تموين السفن الإسكندرية الدخيلة دمياط بورسعيد العين السخنة السويس'},
+  {id:'Warehousing',en:'Warehousing',ar:'التخزين و3PL',sub:'Storage · Fulfillment',icon:'<path d="M3 10L12 3l9 7v11H3V10z"/><rect x="8" y="14" width="8" height="7"/>',descEn:'Commercial & bonded storage, palletizing, inventory control & B2B distribution.',descAr:'تخزين آمن وتجهيز باليتات وإدارة مخزون وتوزيع للشركات.',tagsEn:['Inventory','Palletizing','Cross-Dock'],tagsAr:['إدارة مخزون','باليتات','توزيع'],idealEn:'Distributors & stock buffers',idealAr:'الموزعون والمخزون',docsEn:'Warehouse Receipt, Dispatch',docsAr:'إيصال مخزني، أمر صرف',group:'logistics'},
+  {id:'Door to Door',en:'Door to Door',ar:'من الباب للباب',sub:'Full DDP / DAP',icon:'<path d="M3 12h18"/><path d="M16 6l6 6-6 6"/><rect x="2" y="5" width="6" height="14" rx="1"/>',descEn:'Single-invoice turnkey execution from any global factory to your warehouse.',descAr:'تنفيذ متكامل بفاتورة واحدة من مصنع المورد لأي دولة حتى مخزنك.',tagsEn:['Single Invoice','DDP / DAP','Turnkey'],tagsAr:['فاتورة واحدة','DDP/DAP','شامل'],idealEn:'Hassle-free importing',idealAr:'استيراد متكامل',docsEn:'Pickup Note, Invoice, D/O',docsAr:'إذن استلام، فاتورة',group:'logistics'},
+  {id:'Project Cargo',en:'Project Cargo',ar:'شحن المشروعات',sub:'Heavy Lift · OOG',icon:'<path d="M4 21h16"/><path d="M7 21V5h6l5 4v12"/><rect x="9" y="12" width="4" height="5"/>',descEn:'Flat-rack, open-top, breakbulk & low-bed transport for heavy machinery.',descAr:'نقل المعدات الثقيلة والأحجام الخاصة عبر Flat-Rack وOpen-Top.',tagsEn:['OOG & Breakbulk','Route Surveys','Rigging'],tagsAr:['أبعاد خاصة','معاينة مسار','أوناش'],idealEn:'Factories, energy & EPC',idealAr:'المصانع والطاقة',docsEn:'Drawings, Weight Sheet, Permits',docsAr:'رسومات، أوزان، تصاريح',group:'special'},
+  {id:'International Logistics',en:'International Logistics',ar:'اللوجستيات والتأمين',sub:'Supply Chain · Insurance',icon:'<circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>',descEn:'Multi-origin shipment coordination and cargo insurance options, confirmed for each route.',descAr:'تنسيق الشحن من عدة دول وخيارات تأمين على البضائع، حسب توافرها لكل مسار.',tagsEn:['Insurance Options','Multi-Vendor','Advisory'],tagsAr:['خيارات تأمين','تجميع متعدد','استشارات'],idealEn:'Global sourcing teams',idealAr:'المشتريات الدولية',docsEn:'Insurance Policy, Contract',docsAr:'بوليصة تأمين، عقود',group:'ocean'}
+];
+const SERVICE_IMAGES={
+  'Sea Freight':'./assets/services/sea-freight.webp',
+  'Air Freight':'./assets/services/air-cargo.webp',
+  'Land Freight':'./assets/services/land-freight.webp',
+  'Customs Clearance':'./assets/services/port-operations.webp',
+  'Warehousing':'./assets/services/warehouse.webp',
+  'Door to Door':'./assets/services/land-freight.webp',
+  'Project Cargo':'./assets/services/project-cargo.webp',
+  'International Logistics':'./assets/services/sea-freight.webp',
+  'Shipping Agencies & Vessel Husbandry':'./assets/services/sea-freight.webp'
 };
-function updatePageMetadata(){
-  const metadata=PAGE_METADATA[currentLang];
-  document.title=metadata.title;
-  document.querySelector('meta[name="description"]').content=metadata.description;
-  document.querySelector('meta[property="og:title"]').content=metadata.title;
-  document.querySelector('meta[property="og:description"]').content=metadata.description;
-  document.querySelector('meta[name="twitter:title"]').content=metadata.title;
-  document.querySelector('meta[name="twitter:description"]').content=metadata.description;
-}
+const SERVICE_DETAILS={
+  'Sea Freight':{
+    cargoEn:['Retail cartons','Industrial raw materials','Refrigerated produce','Consumer appliances','Palletized FMCG','Export commodities'],cargoAr:['كراتين تجارة التجزئة','خامات صناعية','منتجات زراعية مبردة','أجهزة منزلية','سلع استهلاكية على طبالي','سلع تصديرية'],
+    handleEn:['FCL, LCL and reefer options','Container selection and loading plan','Origin booking and agent coordination','ACID and shipping-document checks','Port handling and free-day planning','Arrival, clearance and inland handoff'],handleAr:['خيارات FCL وLCL والحاويات المبردة','اختيار الحاوية وخطة التحميل','الحجز من بلد المنشأ والتنسيق مع الوكيل','مراجعة ACID ومستندات الشحن','مناولة الميناء وتخطيط أيام السماح','الوصول والتخليص وتسليم النقل الداخلي'],
+    stepsEn:['Share cargo, origin, destination and Incoterm','Compare routing, equipment and cost options','Confirm booking, documents and loading readiness','Track sailing and prepare Egyptian pre-arrival filings','Coordinate release, delivery and proof of handover'],stepsAr:['إرسال بيانات البضاعة والمنشأ والوجهة وشروط التسليم','مقارنة المسارات والحاويات والتكلفة','تأكيد الحجز والمستندات وجاهزية التحميل','متابعة الإبحار وتجهيز إجراءات الوصول المصرية','تنسيق الإفراج والتسليم وإثبات الاستلام'],
+    faqEn:[['When should I choose FCL over LCL?','Compare total landed cost and cargo volume; a quote confirms current route charges.'],['Can you arrange reefer containers?','Reefer equipment is coordinated subject to route, commodity and equipment availability.'],['What is needed before loading?','Approved invoice, packing list, shipment data and applicable ACID details are checked before loading.']],faqAr:[['متى أختار FCL بدل LCL؟','قارن التكلفة النهائية وحجم الشحنة؛ ويؤكد العرض رسوم المسار الحالية.'],['هل يمكن ترتيب حاويات مبردة؟','يتم التنسيق حسب المسار والبضاعة وتوافر المعدات المبردة.'],['ما المطلوب قبل التحميل؟','تتم مراجعة الفاتورة وقائمة التعبئة وبيانات الشحنة وبيانات ACID المطلوبة قبل التحميل.']],
+    related:['Customs Clearance','Land Freight','Warehousing']
+  },
+  'Air Freight':{
+    cargoEn:['Pharmaceutical samples','Urgent machine spares','Diagnostic equipment','High-value electronics','Time-critical documents','Small consolidated cartons'],cargoAr:['عينات أدوية','قطع غيار عاجلة','معدات تشخيص','إلكترونيات عالية القيمة','مستندات حساسة للوقت','كراتين صغيرة مجمعة'],
+    handleEn:['Express and consolidated options','Chargeable-weight review','Origin pickup and airport handoff','Air waybill and permit coordination','Cairo arrival and release planning','Temperature and handling requirements review'],handleAr:['خيارات الشحن السريع والمجمع','مراجعة الوزن الحجمي الخاضع للشحن','استلام المنشأ والتسليم للمطار','تنسيق بوليصة الجو والتصاريح','تخطيط الوصول والإفراج بالقاهرة','مراجعة متطلبات الحرارة والمناولة'],
+    stepsEn:['Send dimensions, gross weight and commodity details','Check flight availability, restrictions and chargeable weight','Confirm booking, permits and air-waybill data','Monitor uplift and arrival milestones','Coordinate airport clearance and final delivery'],stepsAr:['إرسال الأبعاد والوزن الإجمالي وبيانات البضاعة','مراجعة الرحلات والقيود والوزن الخاضع للشحن','تأكيد الحجز والتصاريح وبيانات بوليصة الجو','متابعة الإقلاع ومحطات الوصول','تنسيق تخليص المطار والتسليم النهائي'],
+    faqEn:[['How is air chargeable weight calculated?','The carrier compares gross weight with volumetric weight; the higher value is generally chargeable.'],['Can regulated goods move by air?','Acceptance depends on commodity classification, permits, packaging and airline approval.'],['Do you handle Cairo airport clearance?','Airport release can be coordinated when included in the confirmed service scope.']],faqAr:[['كيف يُحسب الوزن الجوي؟','تقارن شركة الطيران الوزن الفعلي بالحجمي، ويُحسب عادةً الأعلى.'],['هل يمكن شحن بضائع خاضعة للرقابة جوًا؟','يعتمد القبول على تصنيف البضاعة والتصاريح والتعبئة وموافقة شركة الطيران.'],['هل تنسقون تخليص مطار القاهرة؟','يمكن تنسيق الإفراج بالمطار إذا كان ضمن نطاق الخدمة المؤكد.']],
+    related:['Customs Clearance','Door to Door','International Logistics']
+  },
+  'Land Freight':{
+    cargoEn:['Containerized imports','Palletized retail stock','Oversized machinery','Hazardous cargo (approved)','Temperature-sensitive goods','Project cargo and steel'],cargoAr:['واردات داخل حاويات','بضائع تجزئة على طبالي','معدات كبيرة الحجم','بضائع خطرة (بعد الاعتماد)','بضائع حساسة للحرارة','شحنات مشروعات وحديد'],
+    handleEn:['Overland flatbeds and standard trailers','Step-deck and low-bed equipment','Hazmat routing subject to approvals','Protect-from-freeze planning when needed','Port drayage and cross-border coordination','Route, axle and delivery-window checks'],handleAr:['سطحات برية ومقطورات عادية','مقطورات Step Deck ولوابد','مسارات للبضائع الخطرة بعد الموافقات','تدابير الحماية من التجمد عند الحاجة','سحب من الميناء وتنسيق عبر الحدود','مراجعة الطريق والمحاور وموعد التسليم'],
+    stepsEn:['Confirm cargo dimensions, weight and loading points','Select trailer type and check route restrictions','Arrange permits, safety data and border documents','Dispatch vehicle and share milestone updates','Deliver, unload and collect proof of delivery'],stepsAr:['تأكيد أبعاد البضاعة ووزنها ومواقع التحميل','اختيار المقطورة ومراجعة قيود الطريق','تجهيز التصاريح وبيانات السلامة ومستندات الحدود','إرسال المركبة ومشاركة تحديثات مراحل النقل','التسليم والتفريغ واستلام إثبات التسليم'],
+    faqEn:[['Can you provide step-deck or flatbed trucks?','Equipment is requested to match dimensions, weight and route availability.'],['How is hazmat accepted?','Classification, safety data, packaging and permits must be reviewed before dispatch.'],['Can you protect cargo from freezing?','Protect-from-freeze measures can be planned when suitable equipment and route conditions allow.']],faqAr:[['هل يتوفر Step Deck أو Flatbed؟','يتم طلب المعدة المناسبة للأبعاد والوزن وتوافر المسار.'],['كيف يتم قبول البضائع الخطرة؟','تتم مراجعة التصنيف وبيانات السلامة والتعبئة والتصاريح قبل التحرك.'],['هل يمكن حماية البضاعة من التجمد؟','يمكن التخطيط للحماية عند توافر المعدة المناسبة وظروف المسار.']],
+    related:['Project Cargo','Customs Clearance','Door to Door']
+  },
+  'Customs Clearance':{
+    cargoEn:['Regulated imports','Food and agricultural goods','Medical devices','Industrial machinery','Consumer products','Temporary project equipment'],cargoAr:['واردات خاضعة للرقابة','أغذية ومنتجات زراعية','أجهزة طبية','معدات صناعية','منتجات استهلاكية','معدات مشروعات مؤقتة'],
+    handleEn:['Nafeza data preparation and filing support','ACID and CargoX document cross-check','HS-code pre-flight review','GOEIC, EDA and NFSA flag identification','Permit and certificate checklist','Release coordination and customs handoff'],handleAr:['تجهيز بيانات نافذة ودعم التسجيل','مطابقة مستندات ACID وCargoX','مراجعة أولية للبند الجمركي','تحديد مؤشرات GOEIC وEDA وNFSA','قائمة مراجعة التصاريح والشهادات','تنسيق الإفراج والتسليم الجمركي'],
+    stepsEn:['Collect invoice, packing list and importer data','Review HS classification and potential agency controls','Coordinate ACID and required platform documents','Submit or follow up through the authorized importer workflow','Coordinate assessment, release and terminal exit'],stepsAr:['جمع الفاتورة وقائمة التعبئة وبيانات المستورد','مراجعة التصنيف الجمركي والجهات الرقابية المحتملة','تنسيق ACID ومستندات المنصة المطلوبة','التقديم أو المتابعة عبر مسار المستورد المعتمد','تنسيق التقييم والإفراج والخروج من المحطة'],
+    faqEn:[['Is the ACID check an official approval?','No. It is a pre-flight format and document review; official Nafeza confirmation is required.'],['Which documents are commonly reviewed?','Commercial invoice, packing list, bill of lading or air waybill, ACID details and permits as applicable.'],['Can you confirm the correct HS code?','We can flag inconsistencies for review; final classification must be confirmed by the importer and customs authority.']],faqAr:[['هل فحص ACID موافقة رسمية؟','لا. هو مراجعة أولية للتنسيق والمستندات؛ ويلزم اعتماد نافذة الرسمي.'],['ما المستندات التي تتم مراجعتها عادة؟','الفاتورة التجارية وقائمة التعبئة وبوليصة الشحن وبيانات ACID والتصاريح حسب الحالة.'],['هل تؤكدون البند الجمركي الصحيح؟','يمكن رصد عدم الاتساق للمراجعة؛ ويجب تأكيد التصنيف النهائي من المستورد والجهة الجمركية.']],
+    related:['Sea Freight','Warehousing','International Logistics']
+  },
+  'Warehousing':{
+    cargoEn:['Palletized FMCG','Seasonal retail inventory','Spare-parts stock','Bonded imported goods','Cross-dock shipments','Project materials'],cargoAr:['سلع استهلاكية على طبالي','مخزون تجزئة موسمي','مخزون قطع غيار','بضائع مستوردة بالمخازن الجمركية','شحنات عبور مباشر','مواد مشروعات'],
+    handleEn:['Customs-bonded warehousing coordination','Receipt, count and condition records','Inventory location and stock reporting','Palletizing, labeling and order preparation','Cross-docking and dispatch scheduling','Release against approved warehouse instructions'],handleAr:['تنسيق التخزين بالمخازن الجمركية','تسجيل الاستلام والعد والحالة','تحديد مواقع المخزون وتقاريره','التعبئة على طبالي ووضع الملصقات وتجهيز الطلبات','العبور المباشر وجدولة الإرسال','الصرف وفق تعليمات المخزن المعتمدة'],
+    stepsEn:['Define storage, handling and inventory requirements','Confirm facility, service scope and customs status','Book inbound slot and verify shipment documents','Receive, record and report inventory','Release, cross-dock or dispatch against instruction'],stepsAr:['تحديد احتياجات التخزين والمناولة والمخزون','تأكيد المنشأة ونطاق الخدمة والوضع الجمركي','حجز موعد الدخول ومراجعة مستندات الشحنة','استلام المخزون وتسجيله وإعداد تقريره','الصرف أو العبور أو الإرسال حسب التعليمات'],
+    faqEn:[['What does bonded warehousing mean?','Eligible imported goods may be stored under customs control subject to local rules and approvals.'],['Can inventory be split for staged release?','Release planning can be coordinated subject to the warehouse contract and customs status.'],['Do you provide inventory reports?','Reporting frequency and format are agreed as part of the confirmed warehouse scope.']],faqAr:[['ما المقصود بالمخزن الجمركي؟','يمكن تخزين بضائع مستوردة مؤهلة تحت الرقابة الجمركية وفق اللوائح والموافقات المحلية.'],['هل يمكن صرف المخزون على دفعات؟','يمكن تنسيق الصرف المرحلي حسب عقد المخزن والوضع الجمركي.'],['هل تتوفر تقارير للمخزون؟','يتم الاتفاق على دورية التقارير وصيغتها ضمن نطاق خدمة التخزين المؤكد.']],
+    related:['Customs Clearance','Sea Freight','Door to Door']
+  },
+  'Door to Door':{
+    cargoEn:['Factory-ready machinery','Retail replenishment stock','E-commerce cartons','Office and fit-out supplies','Spare parts','Packaged food (approved)'],cargoAr:['معدات جاهزة من المصنع','مخزون تجزئة للتجديد','كراتين تجارة إلكترونية','مستلزمات مكاتب وتجهيز','قطع غيار','أغذية معبأة (بعد الاعتماد)'],
+    handleEn:['Origin pickup and export coordination','International freight booking','Customs and permit coordination by scope','Port-to-warehouse inland delivery','Milestone ownership and shipment updates','Delivery appointment and proof of handover'],handleAr:['استلام المنشأ وتنسيق التصدير','حجز الشحن الدولي','تنسيق الجمارك والتصاريح حسب النطاق','النقل من الميناء إلى المخزن','متابعة المراحل وتحديثات الشحنة','موعد التسليم وإثبات الاستلام'],
+    stepsEn:['Share supplier, cargo, destination and delivery terms','Map pickup, international freight and destination scope','Confirm quote, documents and responsibilities in writing','Coordinate shipment milestones and clearance','Deliver to the named location and close the handover'],stepsAr:['إرسال بيانات المورد والبضاعة والوجهة وشروط التسليم','تحديد نطاق الاستلام والشحن الدولي وخدمات الوصول','تأكيد العرض والمستندات والمسؤوليات كتابيًا','تنسيق مراحل الشحنة والتخليص','التسليم للموقع المحدد وإتمام الاستلام'],
+    faqEn:[['Does door-to-door automatically include duties?','No. DAP/DDP and duty responsibility must be explicitly confirmed in the quote.'],['Can you collect from multiple suppliers?','Multi-pickup plans can be reviewed and quoted based on locations and cargo readiness.'],['What is needed for a reliable quote?','Supplier location, cargo data, destination address, Incoterm and required delivery date.']],faqAr:[['هل تشمل خدمة الباب للباب الرسوم تلقائيًا؟','لا. يجب تأكيد DAP/DDP ومسؤولية الرسوم صراحةً في العرض.'],['هل يمكن الاستلام من موردين متعددين؟','يمكن دراسة الاستلام من مواقع متعددة وتسعيره حسب المواقع وجاهزية البضاعة.'],['ما المطلوب لعرض سعر دقيق؟','موقع المورد وبيانات البضاعة وعنوان الوصول وشروط التسليم والموعد المطلوب.']],
+    related:['Sea Freight','Land Freight','Customs Clearance']
+  },
+  'Project Cargo':{
+    cargoEn:['Oversized production lines','Power-generation equipment','Port cranes and components','Offshore modules','Steel structures','RO-RO vehicles and rolling stock'],cargoAr:['خطوط إنتاج كبيرة الحجم','معدات توليد الطاقة','أوناش الموانئ ومكوناتها','وحدات مشروعات بحرية','هياكل فولاذية','مركبات وبضائع RO-RO'],
+    handleEn:['Breakbulk and RO-RO customs-clearance coordination','Flat-rack, open-top and heavy-lift planning','Port and offshore marine construction logistics','Dimensional survey and route engineering','Crane, rigging and lashing coordination','Permits, lifting plans and delivery sequencing'],handleAr:['تنسيق تخليص البضائع السائبة وRO-RO','تخطيط Flat-Rack وOpen-Top والرفع الثقيل','لوجستيات إنشاءات الموانئ والمشروعات البحرية','معاينة الأبعاد وهندسة المسار','تنسيق الأوناش والرفع والتربيط','التصاريح وخطط الرفع وتسلسل التسليم'],
+    stepsEn:['Collect drawings, weights, dimensions and center of gravity','Survey port handling, route and final-site constraints','Select vessel, equipment, lifting and lashing plan','Obtain permits and align customs and project sequence','Supervise loading, transit milestones and site delivery'],stepsAr:['جمع الرسومات والأوزان والأبعاد ومركز الثقل','معاينة مناولة الميناء وقيود الطريق والموقع النهائي','اختيار السفينة والمعدات وخطة الرفع والتربيط','استخراج التصاريح ومواءمة الجمارك وتسلسل المشروع','متابعة التحميل ومراحل النقل والتسليم للموقع'],
+    faqEn:[['Do you handle RO-RO and breakbulk?','They can be coordinated subject to vessel schedule, cargo acceptance and port capability.'],['Is a route survey always needed?','Oversized or heavy cargo generally needs route and site checks before dispatch.'],['Can offshore project cargo be insured?','Ocean, air or inland cargo insurance options can be requested and confirmed separately.']],faqAr:[['هل تنسقون RO-RO والبضائع السائبة؟','يمكن التنسيق حسب جدول السفينة وقبول البضاعة وإمكانات الميناء.'],['هل يلزم دائمًا معاينة الطريق؟','تحتاج الشحنات الضخمة أو الثقيلة عادةً لمراجعة الطريق والموقع قبل التحرك.'],['هل يمكن تأمين شحنات المشروعات البحرية؟','يمكن طلب خيارات تأمين بحري أو جوي أو بري وتأكيدها بشكل منفصل.']],
+    related:['Land Freight','Customs Clearance','International Logistics']
+  },
+  'International Logistics':{
+    cargoEn:['Multi-country supplier orders','Insured containerized cargo','Air and inland consignments','Seasonal sourcing programs','Vendor-consolidated shipments','Customer production inputs'],cargoAr:['طلبات موردين من دول متعددة','بضائع حاويات مؤمنة','شحنات جوية وبرية','برامج توريد موسمية','شحنات مجمعة من موردين','مدخلات إنتاج العملاء'],
+    handleEn:['Customer Implant Service and on-site coordination','Ocean, air and inland cargo insurance options','Supplier follow-up and shipment consolidation','Customs-bonded warehousing coordination','International trade and document workflow','Milestone visibility and exception escalation'],handleAr:['خدمة Customer Implant والتنسيق بالموقع','خيارات تأمين البضائع بحريًا وجويًا وبريًا','متابعة الموردين وتجميع الشحنات','تنسيق المخازن الجمركية','تنسيق التجارة الدولية ودورة المستندات','متابعة المراحل وتصعيد الاستثناءات'],
+    stepsEn:['Map suppliers, buying terms, cargo and delivery needs','Design the coordination and insurance scope','Confirm services, exclusions and responsibilities','Coordinate bookings, documents and warehouse milestones','Review delivery performance and resolve shipment exceptions'],stepsAr:['حصر الموردين وشروط الشراء والبضائع واحتياجات التسليم','تصميم نطاق التنسيق والتأمين','تأكيد الخدمات والاستثناءات والمسؤوليات','تنسيق الحجوزات والمستندات ومراحل التخزين','مراجعة أداء التسليم ومعالجة استثناءات الشحن'],
+    faqEn:[['What is Customer Implant Service?','A dedicated SLS coordinator can work alongside the customer team under an agreed scope.'],['Which cargo insurance modes can be requested?','Ocean, air and inland cover options are referred for confirmation based on the shipment and policy terms.'],['Can you manage customs-bonded storage?','We can coordinate suitable bonded-warehouse options subject to local approval and availability.']],faqAr:[['ما هي خدمة Customer Implant؟','يمكن تخصيص منسق من SLS للعمل بالتعاون مع فريق العميل وفق نطاق متفق عليه.'],['ما أنواع تأمين البضائع الممكن طلبها؟','يمكن طلب تغطية بحرية أو جوية أو برية وتأكيدها وفق الشحنة وشروط الوثيقة.'],['هل يمكن تنسيق التخزين الجمركي؟','يمكن تنسيق خيارات مخازن جمركية مناسبة حسب الموافقات المحلية والتوافر.']],
+    related:['Sea Freight','Warehousing','Door to Door']
+  },
+  'Shipping Agencies & Vessel Husbandry':{
+    overview:{
+      en:'Smart Logistics Solutions (SLS), established in 2016, provides 24/7 Egyptian port-call coordination for ship owners, charterers, ship managers and offshore marine operators. Port coverage: Alexandria, El Dekheila, Damietta, Port Said, Ain Sokhna and Suez. The scope is confirmed against each port call and vessel requirements.',
+      ar:'تقدم Smart Logistics Solutions (SLS)، المؤسسة عام 2016، تنسيقًا لزيارات السفن بالموانئ المصرية على مدار 24 ساعة لملاك السفن والمستأجرين ومديري السفن ومشغلي الأعمال البحرية. تغطي الخدمة: الإسكندرية، الدخيلة، دمياط، بورسعيد، العين السخنة والسويس. يتم تأكيد نطاق التنسيق وفق متطلبات كل زيارة وميناء.'
+    },
+    portsCovered:{
+      en:'Alexandria, El Dekheila, Damietta, Port Said, Ain Sokhna and Suez',
+      ar:'الإسكندرية، الدخيلة، دمياط، بورسعيد، العين السخنة والسويس'
+    },
+    contactDesk:{
+      en:'142 Galal Eldesoky St., Office 4, Alexandria | (+2) 03 4049232/3 | +20 1280203030 | +20 1004194143 | info@sls-eg.com',
+      ar:'142 Galal Eldesoky St., Office 4, Alexandria | (+2) 03 4049232/3 | +20 1280203030 | +20 1004194143 | info@sls-eg.com'
+    },
+    whyChooseSLS:{
+      en:'Our Alexandria office is close to Alexandria Port, supporting local port-call coordination through a 24/7 desk. SLS also coordinates port and offshore marine construction support, aligning vessel services, cargo operations, crews and local stakeholders.',
+      ar:'يقع مكتبنا في الإسكندرية بالقرب من ميناء الإسكندرية، بما يدعم تنسيق زيارات الميناء عبر مكتب متاح على مدار 24 ساعة. كما تنسق SLS دعم سفن إنشاءات الموانئ والمشروعات البحرية، ومواءمة خدمات السفينة وعمليات البضائع والطاقم والجهات المحلية.'
+    },
+    cargoEn:['Container vessels','Bulk carriers','General cargo ships','Offshore support vessels','Marine construction vessels','Project and breakbulk vessels'],
+    cargoAr:['سفن الحاويات','سفن البضائع السائبة','سفن البضائع العامة','سفن الدعم البحري','سفن الإنشاءات البحرية','سفن المشروعات والبضائع السائبة'],
+    agencyServicesIncluded:{
+      en:['Berth coordination and port-call planning','Loading and discharging supervision','Statement of Facts (SOF) preparation and operational reporting','Crew handling, transfers and welfare coordination','Cash to Master arrangements and ship-spares clearance coordination','Bunkers, lubricants and provisions supply coordination','Fresh-water supply and port-service clearances','Liaison with local port, customs, immigration and maritime authorities','Offshore marine vessel support for construction and project operations'],
+      ar:['تنسيق الرصيف والتخطيط لزيارة الميناء','الإشراف على عمليات التحميل والتفريغ','إعداد بيان الحقائق (SOF) والتقارير التشغيلية','تنسيق شؤون الطاقم وانتقالاته واحتياجاته','تنسيق العهدة النقدية للربان وتخليص قطع غيار السفن','تنسيق توريد الوقود والزيوت والمؤن','تنسيق المياه العذبة وتصاريح الخدمات بالميناء','التواصل مع سلطات الميناء والجمارك والهجرة والجهات البحرية المحلية','دعم سفن الأعمال البحرية والإنشاءات والمشروعات']
+    },
+    whatWeHandle:{
+      en:['PDA/FDA disbursement accounts: preparation, follow-up and close-out','Pilotage and towage coordination','Port, customs, immigration and local-authority formalities','Vessel husbandry and local attendance','Terminal and stevedore alignment for cargo operations','Offshore construction vessel and marine-project support'],
+      ar:['إعداد ومتابعة وإقفال حسابات مصروفات الميناء التقديرية والنهائية (PDA/FDA)','تنسيق الإرشاد والقطر','إجراءات الميناء والجمارك والهجرة والجهات المحلية','رعاية السفينة والمتابعة المحلية','التنسيق مع المحطة وعمال الشحن والتفريغ لعمليات البضائع','دعم سفن الإنشاءات البحرية والمشروعات']
+    },
+    howItWorks:{
+      en:['Appoint SLS','Prepare the Call','Attend the Vessel','Support Cargo & Crew','Close the Call & Issue FDA'],
+      ar:['تعيين SLS وكيلًا للسفينة','التحضير للزيارة','استقبال ومتابعة السفينة','دعم البضائع والطاقم','إقفال الزيارة وإصدار FDA']
+    },
+    requiredDocs:{
+      en:['Vessel Particulars / Q88','ETA & Port','Crew List','Cargo Manifest','PDA Request'],
+      ar:['بيانات السفينة / Q88','موعد الوصول والميناء','قائمة الطاقم','بيان البضائع','طلب تقدير PDA']
+    },
+    serviceFaqs:{
+      en:[
+        ['Who can appoint SLS?','Ship owners, charterers, ship managers and offshore marine operators can request SLS appointment for a port call.'],
+        ['What does husbandry include?','It can include crew handling, Cash to Master, ship-spares, bunkers and provisions coordination, local clearances and vessel attendance, subject to the confirmed port-call scope.'],
+        ['How do I get a PDA estimate?','Send the vessel particulars or Q88, ETA, port, crew and cargo details, and requested services to info@sls-eg.com or call (+2) 03 4049232/3.']
+      ],
+      ar:[
+        ['من يمكنه تعيين SLS؟','يمكن لملاك السفن والمستأجرين ومديري السفن ومشغلي الأعمال البحرية طلب تعيين SLS لزيارة الميناء.'],
+        ['ماذا تشمل رعاية السفينة؟','قد تشمل تنسيق شؤون الطاقم والعهدة النقدية للربان وقطع الغيار والوقود والمؤن والتصاريح المحلية ومتابعة السفينة، حسب نطاق الزيارة المؤكد.'],
+        ['كيف أحصل على تقدير PDA؟','أرسل بيانات السفينة أو Q88 وموعد الوصول والميناء وبيانات الطاقم والبضائع والخدمات المطلوبة إلى info@sls-eg.com أو اتصل على (+2) 03 4049232/3.']
+      ]
+    },
+    relatedServices:[
+      {id:'Customs Clearance',en:'Customs Clearance',ar:'التخليص الجمركي'},
+      {id:'Sea Freight',en:'Sea Freight (FCL & LCL)',ar:'الشحن البحري (FCL وLCL)'},
+      {id:'Project Cargo',en:'Project Cargo & Marine Construction',ar:'شحن المشروعات والإنشاءات البحرية'}
+    ]
+  }
+};
+const INDUSTRIES=[
+  {en:'Pharmaceuticals & Cold-Chain',ar:'الأدوية وسلاسل التبريد',descEn:'Temperature-aware air and ocean coordination, permits and handling checks.',descAr:'تنسيق جوي وبحري يراعي الحرارة والتصاريح ومراجعة متطلبات المناولة.'},
+  {en:'Port & Offshore Marine Construction',ar:'إنشاءات الموانئ والمشروعات البحرية',descEn:'Project cargo, breakbulk and delivery sequencing for port and offshore works.',descAr:'شحن مشروعات وبضائع سائبة وتسلسل التسليم لأعمال الموانئ والبحر.'},
+  {en:'Industrial Machinery',ar:'الماكينات والمعدات الصناعية',descEn:'Heavy-lift, out-of-gauge planning and inland delivery coordination.',descAr:'تخطيط الرفع الثقيل والأبعاد الخاصة وتنسيق النقل الداخلي.'},
+  {en:'Agriculture & Frozen',ar:'الزراعة والمنتجات المجمدة',descEn:'Reefer capacity, seasonal exports and cold-chain handoffs.',descAr:'سعات الحاويات المبردة والصادرات الموسمية وتسليمات سلسلة التبريد.'},
+  {en:'Automotive / RORO',ar:'السيارات وشحن RO-RO',descEn:'Vehicle and rolling cargo coordination with port and customs handling.',descAr:'تنسيق المركبات والبضائع ذاتية الحركة مع مناولة الميناء والجمارك.'},
+  {en:'Retail & FMCG',ar:'التجزئة والسلع الاستهلاكية',descEn:'Container programs, consolidated cargo and warehouse replenishment.',descAr:'برامج الحاويات والشحنات المجمعة وتجديد مخزون المستودعات.'}
+];
+const TRADE_GUIDES=[
+  {en:'Nafeza, ACID & CargoX',ar:'نافذة وACID وCargoX',descEn:'Sequence importer registration, ACID issuance and document matching before loading.',descAr:'رتّب تسجيل المستورد وإصدار ACID ومطابقة المستندات قبل التحميل.',href:'#services'},
+  {en:'FOB vs CIF: check the landed cost',ar:'FOB أم CIF: راجع التكلفة النهائية',descEn:'Compare origin freight, destination THC, delivery order, free days and clearance scope.',descAr:'قارن نولون المنشأ ومصاريف الميناء وأمر التسليم وأيام السماح ونطاق التخليص.',href:'#tools'},
+  {en:'LCL vs 20ft vs air · the 167 kg rule',ar:'LCL أم 20 قدم أم جوي · قاعدة 167 كجم',descEn:'Compare CBM, chargeable air weight and shipment readiness; ask for a route-specific quote.',descAr:'قارن الحجم والوزن الجوي وموعد الجاهزية واطلب عرضًا خاصًا بالمسار.',href:'#tools'},
+  {en:'Bonded warehousing & customer implants',ar:'المخازن الجمركية وخدمة Customer Implant',descEn:'Understand controlled storage, staged releases and an embedded operations coordinator.',descAr:'تعرف على التخزين الخاضع للرقابة والصرف المرحلي ومنسق العمليات لدى العميل.',href:'#services'}
+];
+const DETAIL_TITLES={en:['Operational Overview','Cargo Examples','What We Handle','How It Works','Required Documents','Service FAQs','Related Services','Why Choose SLS','Agency Services Included'],ar:['نظرة تشغيلية','أمثلة للبضائع','ما نتولاه','آلية العمل','المستندات المطلوبة','أسئلة الخدمة','خدمات ذات صلة','لماذا تختار SLS؟','خدمات التوكيل المشمولة']};
+const HERO_SLIDES=[
+  {kEn:'GLOBAL FREIGHT & CUSTOMS PARTNER',kAr:'شريكك العالمي للشحن والجمارك',tEn:'SHIP SMARTER.<br>CLEAR WITH <em>ZERO DELAYS.</em>',tAr:'اشحن بذكاء.<br>وخلّص جماركك <em>بدون تأخير.</em>',dEn:'Avoid port demurrage, ACID rejections, and hidden destination fees. We coordinate shipments to most global ports through overseas agents; availability is confirmed per route.',dAr:'تجنب غرامات الأرضيات ورفض الـ ACID ومصاريف الوصول غير المتوقعة. ننسق الشحن إلى معظم الموانئ العالمية عبر وكلاء بالخارج، مع تأكيد التغطية لكل مسار.',bg:'./assets/services/port-operations.webp'},
+  {kEn:'PRIORITY AIR CARGO & EXPRESS',kAr:'شحن جوي عاجل وأولوية حجز',tEn:'FLY FASTER.<br>CLEAR <em>WITHOUT DELAYS.</em>',tAr:'انقل أسرع.<br>وخلّص <em>بدون تأخير.</em>',dEn:'Time-definite air corridors connecting Asia, Europe, GCC & Americas directly to Cairo Airport with rapid tarmac customs clearance.',dAr:'ممرات شحن جوي تربط آسيا وأوروبا والخليج والأمريكتين بمطار القاهرة مع إنهاء سريع لإجراءات الإفراج.',bg:'./assets/services/air-cargo.webp'},
+  {kEn:'NAFEZA · ACID · INLAND HAULAGE',kAr:'نافذة · ACID · النقل البري',tEn:'PORT TO DOOR.<br>ZERO <em>SURPRISES.</em>',tAr:'من الميناء للباب.<br>بدون <em>مفاجآت.</em>',dEn:'Pre-arrival document audit, HS verification, and dedicated inland container haulage that keeps your production running on schedule.',dAr:'مراجعة مسبقة للمستندات وتدقيق البنود الجمركية ونقل بري للحاويات يضمن استمرار إنتاجك في موعده.',bg:'./assets/services/warehouse.webp'}
+];
+const INCOTERMS={
+  EXW:{tEn:'EXW — Ex Works (Origin Factory)',tAr:'EXW — التسليم في مصنع البائع',dEn:'Seller packs at factory; Buyer handles pickup, export, freight & Egypt customs.',dAr:'البائع يجهز البضاعة بالمصنع؛ المشتري يتحمل النقل والتصدير والشحن وجمارك مصر.',sEn:'Factory readiness',sAr:'تجهيز بالمصنع',bEn:'All freight & customs',bAr:'كامل الشحن والجمارك'},
+  FOB:{tEn:'FOB — Free On Board (Origin Port)',tAr:'FOB — التسليم على السفينة',dEn:'Best control: Seller loads vessel; Buyer picks carrier, sea rate & free days.',dAr:'الأفضل للمستورد: البائع يحمّل على المركب وأنت تتحكم بالخط الملاحي وأيام السماح.',sEn:'Origin & export',sAr:'النقل والتصدير',bEn:'Ocean freight & Egypt customs',bAr:'النولون وجمارك مصر'},
+  CIF:{tEn:'CIF — Cost, Insurance & Freight',tAr:'CIF — التكلفة والتأمين والشحن',dEn:'Seller pays sea freight & min. insurance; Buyer pays destination THC & duties.',dAr:'البائع يدفع النولون والتأمين؛ المشتري يدفع مصاريف الميناء والجمارك.',sEn:'Sea freight & min. insurance',sAr:'النولون والتأمين',bEn:'THC, duties & trucking',bAr:'الميناء والجمارك والنقل'},
+  DAP:{tEn:'DAP — Delivered at Place',tAr:'DAP — التسليم في مكان الوصول',dEn:'Seller delivers to Egypt destination excluding import clearance & duties.',dAr:'البائع يوصل للمكان المتفق عليه عدا التخليص والرسوم الجمركية.',sEn:'Transit to destination',sAr:'الشحن حتى الوصول',bEn:'Clearance & duties',bAr:'التخليص والرسوم'},
+  DDP:{tEn:'DDP — Delivered Duty Paid',tAr:'DDP — التسليم خالص الرسوم',dEn:'Turnkey door delivery covering freight, customs clearance & duties.',dAr:'تسليم لباب مخزنك شامل الشحن والتخليص والجمارك والنقل.',sEn:'Freight, clearance & duties',sAr:'الشحن والجمارك والتوصيل',bEn:'Offloading only',bAr:'الاستلام فقط'}
+};
+const TMS_SHIPMENTS=window.SLSTrackingProvider.list();
+const TMS_FEATURES=[
+  {tab:'map',en:'LOCAL TRACKING DEMO',ar:'معاينة التتبع المحلية',dEn:'A sample vessel and flight view for interface preview; it is not connected to carrier systems.',dAr:'مسارات سفن وطائرات تجريبية لمعاينة الواجهة؛ لا يوجد اتصال بأنظمة الناقلين.'},
+  {tab:'docs',en:'SAMPLE ARRIVAL ALERT',ar:'مثال لتنبيه الوصول',dEn:'Illustrative 48-hour alert only. The demo does not send notifications.',dAr:'تنبيه توضيحي قبل الوصول بـ 48 ساعة؛ لا يرسل العرض إشعارات فعلية.'},
+  {tab:'events',en:'SAMPLE STATUS TIMELINE',ar:'خط زمني تجريبي',dEn:'Example loading, sailing and gate-out milestones for preview purposes.',dAr:'أمثلة لمراحل التحميل والإبحار والخروج من الميناء للمعاينة فقط.'},
+  {tab:'docs',en:'NOTIFICATION PREVIEW',ar:'معاينة الإشعارات',dEn:'WhatsApp and email alert examples are shown; no messages are sent.',dAr:'تظهر أمثلة لتنبيهات واتساب والبريد؛ لا يتم إرسال رسائل.'},
+  {tab:'routing',en:'SAMPLE SHIPMENT DASHBOARD',ar:'لوحة شحنات تجريبية',dEn:'Browse three local sample records across sea, air and land services.',dAr:'استعرض ثلاثة سجلات محلية تجريبية للشحن البحري والجوي والبري.'},
+  {tab:'docs',en:'DOCUMENT CHECKLIST PREVIEW',ar:'معاينة قائمة المستندات',dEn:'ACID and document labels are illustrative; no live customs validation occurs.',dAr:'بيانات ACID والمستندات توضيحية؛ لا يحدث تحقق جمركي فعلي.'},
+  {tab:'events',en:'PLANNING GUIDANCE',ar:'إرشادات للتخطيط',dEn:'All dates and milestones are sample data; confirm shipment details with your carrier.',dAr:'كل التواريخ والمراحل تجريبية؛ أكد بيانات الشحنة مع الناقل.'},
+  {tab:'map',en:'LOCAL DEMO DATA',ar:'بيانات محلية تجريبية',dEn:'Preview the tracking interface without customer accounts or live shipment data.',dAr:'عاين واجهة التتبع دون حسابات عملاء أو بيانات شحن حقيقية.'}
+];
+const FAQS=[
+  {qEn:'Can you arrange shipments to international ports?',qAr:'هل يمكنكم ترتيب الشحن إلى الموانئ العالمية؟',aEn:'We coordinate shipments to most global ports through overseas agents. Route availability, carrier, and service scope are confirmed before quotation.',aAr:'ننسق الشحن إلى معظم الموانئ العالمية عبر وكلاء بالخارج، ونؤكد توافر خط السير والناقل ونطاق الخدمة قبل التسعير.'},
+  {qEn:'When should I issue the ACID number?',qAr:'متى يتم إصدار رقم الـ ACID؟',aEn:'At least 48h before loading, shown on B/L, invoice & CargoX.',aAr:'قبل الشحن بـ 48 ساعة على الأقل مع طباعته على البوليصة ورفعه عبر CargoX.'},
+  {qEn:'When is 20ft FCL cheaper than LCL?',qAr:'متى تكون الحاوية 20ft أوفر من LCL؟',aEn:'There is no fixed break-even point: compare the full LCL quote with 20ft freight, origin and destination charges for your route.',aAr:'لا توجد نقطة تعادل ثابتة؛ قارن عرض LCL الكامل بنولون ورسوم حاوية 20 قدم من وإلى مسارك.'},
+  {qEn:'How do you prevent port demurrage?',qAr:'كيف تتجنبون غرامات الأرضيات؟',aEn:'Early document checks, pre-arrival filing and confirmed free days help reduce risk; actual terms vary by carrier and port.',aAr:'تساعد مراجعة المستندات والتقديم قبل الوصول وتأكيد أيام السماح في تقليل المخاطر؛ وتختلف الشروط حسب الناقل والميناء.'},
+  {qEn:'What does the air 167 kg per CBM rule mean?',qAr:'ما معنى قاعدة 167 كجم لكل متر مكعب في الشحن الجوي؟',aEn:'A common air volumetric divisor is 6,000 cm³/kg, equivalent to about 167 kg per CBM. Carrier rules can differ; verify the quote.',aAr:'من معاملات الوزن الحجمي الشائعة 6000 سم³/كجم، أي نحو 167 كجم للمتر المكعب. قد تختلف قواعد الناقل؛ راجع العرض.'},
+  {qEn:'What is the FOB vs CIF trap?',qAr:'ما مصيدة FOB مقابل CIF؟',aEn:'A low CIF offer may exclude destination THC, delivery order, handling, storage and clearance. Compare all listed charges, not just freight.',aAr:'قد لا يشمل عرض CIF المنخفض تداول الميناء وأمر التسليم والمناولة والتخزين والتخليص. قارن جميع الرسوم وليس النولون فقط.'},
+  {qEn:'How do Nafeza, ACID and CargoX fit together?',qAr:'كيف ترتبط نافذة وACID وCargoX؟',aEn:'The importer follows the official Nafeza process for ACID and required documents; CargoX may be used for document exchange where applicable.',aAr:'يتبع المستورد الإجراءات الرسمية لنافذة لإصدار ACID والمستندات المطلوبة؛ وقد تُستخدم CargoX لتبادل المستندات عند انطباق ذلك.'},
+  {qEn:'Is the 19-digit ACID validator an official check?',qAr:'هل مدقق ACID من 19 رقمًا اعتماد رسمي؟',aEn:'No. It checks the number format only. Confirm the ACID and shipment details in the official Nafeza system.',aAr:'لا. يفحص تنسيق الرقم فقط. أكد رقم ACID وبيانات الشحنة في نظام نافذة الرسمي.'},
+  {qEn:'When might GOEIC, EDA or NFSA review apply?',qAr:'متى قد تلزم مراجعة GOEIC أو EDA أو NFSA؟',aEn:'Agency controls depend on the exact product, HS classification and current rules. Treat the site flags as prompts to verify with the relevant authority.',aAr:'تعتمد الرقابة على المنتج وتصنيفه الجمركي واللوائح الحالية. اعتبر مؤشرات الموقع تنبيهًا للتحقق من الجهة المختصة.'},
+  {qEn:'What is customs-bonded warehousing?',qAr:'ما المقصود بالتخزين الجمركي؟',aEn:'Eligible goods may be stored under customs control subject to facility approval, local rules and release procedures.',aAr:'يمكن تخزين بضائع مؤهلة تحت الرقابة الجمركية وفق اعتماد المنشأة واللوائح المحلية وإجراءات الصرف.'},
+  {qEn:'What is a Customer Implant Service?',qAr:'ما خدمة Customer Implant؟',aEn:'A dedicated logistics coordinator can work alongside a customer team under a defined service scope and agreed operating process.',aAr:'يمكن تخصيص منسق لوجستي للعمل مع فريق العميل وفق نطاق خدمة وآلية تشغيل متفق عليهما.'},
+  {qEn:'Can you arrange RO-RO and breakbulk clearance?',qAr:'هل تنسقون تخليص RO-RO والبضائع السائبة؟',aEn:'Project cargo, vessel acceptance, customs documents and port capabilities are reviewed for each shipment before confirmation.',aAr:'تتم مراجعة شحنة المشروع وقبول السفينة ومستندات الجمارك وإمكانات الميناء لكل شحنة قبل التأكيد.'}
+];
+
+let currentLang='en',activeServiceId='Sea Freight',activeInco='EXW',activeSlide=0,staticRevealed=false,servicesRevealed=false,faqRevealed=false;
 let tmsShipIdx=0,tmsTab='map',tmsOpenAcc=0,tmsAuto=true;const tmsOrder=['map','routing','events','docs'];
 let activeTmsShipment=TMS_SHIPMENTS[0];
 const STORAGE_KEY='sls-site-state-v1';
@@ -30,13 +206,12 @@ function showStorageError(error){
 }
 function persistWorkspace(){
   const state={fields:{},toolValues:{},skuRows:typeof getLoadRows==='function'?getLoadRows():[],mapRoute:typeof selRoute==='string'?selRoute:''};
-  const syncedQuoteFields=new Set(['service','volume','origin','destination']);
-  document.querySelectorAll('#request input[name],#request select[name],#request textarea[name]').forEach(field=>{if(syncedQuoteFields.has(field.name))state.fields[field.name]=field.value;});
+  document.querySelectorAll('#request input[name],#request select[name],#request textarea[name]').forEach(field=>{state.fields[field.name]=field.value;});
   ['cL','cW','cH','cWt','cQty','fobValue','cifValue','oceanEstimate','dutyRate','freeDays','portDays','acidInput','hsInput','mapOrigin','mapDestination'].forEach(id=>{const field=document.getElementById(id);if(field)state.toolValues[id]=field.value;});
   try{
     localStorage.setItem(STORAGE_KEY,JSON.stringify(state));
     const status=document.getElementById('storageStatus');
-    if(status)status.textContent=currentLang==='ar'?'تتم مزامنة بيانات الحاسبة والمسار فقط؛ ولا يتم حفظ بيانات التواصل الشخصية.':'Calculator and route values sync on this device; personal contact details are not saved.';
+    if(status)status.textContent=currentLang==='ar'?'تمت مزامنة بيانات الحاسبة والخريطة والعرض على هذا الجهاز.':'Calculator, map and quote details are synced on this device.';
   }catch(error){showStorageError(error);}
 }
 function restoreWorkspace(){
@@ -46,16 +221,7 @@ function restoreWorkspace(){
     const state=JSON.parse(raw);
     if(!state||typeof state!=='object')throw new Error('Saved workspace data is not an object.');
     const formFields=Array.from(document.querySelectorAll('#request [name]'));
-    const syncedQuoteFields=new Set(['service','volume','origin','destination']);
-    const storedFields=state.fields&&typeof state.fields==='object'?state.fields:{};
-    state.fields={};
-    Object.keys(storedFields).forEach(name=>{
-      if(!syncedQuoteFields.has(name)||typeof storedFields[name]!=='string')return;
-      state.fields[name]=storedFields[name];
-      const field=formFields.find(item=>item.name===name);
-      if(field)field.value=storedFields[name];
-    });
-    localStorage.setItem(STORAGE_KEY,JSON.stringify(state));
+    Object.keys(state.fields||{}).forEach(name=>{const field=formFields.find(item=>item.name===name);if(field)field.value=state.fields[name];});
     Object.keys(state.toolValues||{}).forEach(id=>{const field=document.getElementById(id);if(field)field.value=state.toolValues[id];});
     if(typeof state.mapRoute==='string'&&typeof selRoute!=='undefined'&&FLEET.some(route=>route.id===state.mapRoute))selRoute=state.mapRoute;
     return Array.isArray(state.skuRows)?state.skuRows:null;
@@ -258,7 +424,7 @@ function renderTmsScreen(){
 }
 function renderTmsAcc(){
   const l=document.getElementById('accList');
-  l.innerHTML=TMS_FEATURES.map((f,i)=>'<div class="acc-item '+(i===tmsOpenAcc?'open':'')+'"><button type="button" class="acc-btn" data-idx="'+i+'" aria-expanded="'+(i===tmsOpenAcc)+'" aria-controls="tms-acc-'+i+'"><span>'+(currentLang==='ar'?f.ar:f.en)+'</span><span class="acc-chev" aria-hidden="true">▾</span></button><div class="acc-body" id="tms-acc-'+i+'" role="region" aria-hidden="'+(i!==tmsOpenAcc)+'">'+(currentLang==='ar'?f.dAr:f.dEn)+'</div></div>').join('');
+  l.innerHTML=TMS_FEATURES.map((f,i)=>'<div class="acc-item '+(i===tmsOpenAcc?'open':'')+'"><button type="button" class="acc-btn" data-idx="'+i+'"><span>'+(currentLang==='ar'?f.ar:f.en)+'</span><span class="acc-chev">▾</span></button><div class="acc-body">'+(currentLang==='ar'?f.dAr:f.dEn)+'</div></div>').join('');
   l.querySelectorAll('.acc-btn').forEach(b=>b.onclick=()=>{const i=+b.dataset.idx;tmsOpenAcc=i;tmsTab=TMS_FEATURES[i].tab;tmsAuto=false;updateAutoTmsBtn();renderTmsAcc();renderTmsScreen();});
 }
 function updateAutoTmsBtn(){const b=document.getElementById('autoToggle');b.classList.toggle('paused',!tmsAuto);b.textContent=tmsAuto?(currentLang==='ar'?'▶ عرض تلقائي':'▶ Auto Demo ON'):(currentLang==='ar'?'⏸ متوقف':'⏸ Paused');}
@@ -289,12 +455,8 @@ setInterval(()=>{if(!tmsAuto)return;const nxt=(tmsOrder.indexOf(tmsTab)+1)%tmsOr
 
 function renderFaq(){
   const l=document.getElementById('faqList');
-  l.innerHTML=FAQS.map((f,i)=>'<div class="faq-item '+(faqRevealed?'reveal in':'reveal')+(i===0?' open':'')+'" data-search="'+(f.qEn+' '+f.aEn+' '+f.qAr+' '+f.aAr).toLowerCase()+'" style="--d:'+(i*80)+'ms"><button type="button" class="faq-q" aria-expanded="'+(i===0)+'" aria-controls="faq-answer-'+i+'"><span>'+(currentLang==='ar'?f.qAr:f.qEn)+'</span><span aria-hidden="true">+</span></button><div class="faq-a" id="faq-answer-'+i+'" role="region" aria-hidden="'+(i!==0)+'">'+(currentLang==='ar'?f.aAr:f.aEn)+'</div></div>').join('');
-  l.querySelectorAll('.faq-q').forEach(button=>button.onclick=()=>{
-    const item=button.parentElement,open=item.classList.toggle('open');
-    button.setAttribute('aria-expanded',String(open));
-    item.querySelector('.faq-a').setAttribute('aria-hidden',String(!open));
-  });
+  l.innerHTML=FAQS.map((f,i)=>'<div class="faq-item '+(faqRevealed?'reveal in':'reveal')+(i===0?' open':'')+'" data-search="'+(f.qEn+' '+f.aEn+' '+f.qAr+' '+f.aAr).toLowerCase()+'" style="--d:'+(i*80)+'ms"><button type="button" class="faq-q"><span>'+(currentLang==='ar'?f.qAr:f.qEn)+'</span><span>+</span></button><div class="faq-a">'+(currentLang==='ar'?f.aAr:f.aEn)+'</div></div>').join('');
+  l.querySelectorAll('.faq-q').forEach(b=>b.onclick=()=>b.parentElement.classList.toggle('open'));
   if(!faqRevealed)observeReveals(l);
   filterKnowledge(document.getElementById('faqSearch').value);
 }
@@ -343,17 +505,11 @@ function getQuickSearchItems(){
     ...FAQS.map(faq=>({en:faq.qEn,ar:faq.qAr,href:'#insights',descEn:faq.aEn,descAr:faq.aAr}))
   ];
 }
-let quickSearchReturnFocus=null;
 function closeQuickSearch(){
-  const dialog=document.getElementById('quickSearch');
-  if(!dialog.classList.contains('open'))return;
-  dialog.classList.remove('open');dialog.setAttribute('aria-hidden','true');
-  if(quickSearchReturnFocus&&quickSearchReturnFocus.isConnected)quickSearchReturnFocus.focus();
-  quickSearchReturnFocus=null;
+  const dialog=document.getElementById('quickSearch');dialog.classList.remove('open');dialog.setAttribute('aria-hidden','true');
 }
 function openQuickSearch(){
   const dialog=document.getElementById('quickSearch'),input=document.getElementById('quickSearchInput');
-  if(!dialog.classList.contains('open'))quickSearchReturnFocus=document.activeElement;
   dialog.classList.add('open');dialog.setAttribute('aria-hidden','false');input.value='';renderQuickSearch('');
   input.focus();
 }
@@ -373,13 +529,6 @@ document.getElementById('quickSearch').addEventListener('click',event=>{if(event
 document.addEventListener('keydown',event=>{
   if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==='k'){event.preventDefault();openQuickSearch();}
   if(event.key==='Escape')closeQuickSearch();
-  const dialog=document.getElementById('quickSearch');
-  if(dialog.classList.contains('open')&&event.key==='Tab'){
-    const focusable=[...dialog.querySelectorAll('input:not([disabled]),a[href],button:not([disabled])')];
-    if(!focusable.length)return;
-    if(event.shiftKey&&document.activeElement===focusable[0]){event.preventDefault();focusable[focusable.length-1].focus();}
-    else if(!event.shiftKey&&document.activeElement===focusable[focusable.length-1]){event.preventDefault();focusable[0].focus();}
-  }
 });
 
 function buildArc(a,b,bend,n){const pts=[],mx=(a[0]+b[0])/2+bend,my=(a[1]+b[1])/2+bend*.4;for(let i=0;i<=n;i++){const t=i/n;pts.push([(1-t)*(1-t)*a[0]+2*(1-t)*t*mx+t*t*b[0],(1-t)*(1-t)*a[1]+2*(1-t)*t*my+t*t*b[1]]);}return pts;}
@@ -446,8 +595,8 @@ function selectRoute(id,fly=true,keep=false){
   document.getElementById('hudVessel').textContent=f.v+' ('+(currentLang==='ar'?f.sAr:f.sEn)+')';
   if(fly&&gMap)gMap.flyToBounds(f.b.getBounds(),{padding:[40,40],duration:1});
 }
-function initializeInteractiveMap(){
-  if(!window.L)throw new Error('Leaflet is unavailable after loading its script.');
+(function(){
+  if(!window.L){document.getElementById('mapStatus').textContent=currentLang==='ar'?'تعذر تحميل مكتبة الخريطة. تحقق من الاتصال بالإنترنت.':'The map library did not load. Check your internet connection.';return;}
   try{
     gMap=L.map('real-world-map',{scrollWheelZoom:false,minZoom:0,maxZoom:12,worldCopyJump:true}).setView([22,18],2);
     const sat=L.layerGroup([L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{attribution:'Esri',maxZoom:18}),L.tileLayer('https://services.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}',{maxZoom:18,opacity:.85})]).addTo(gMap);
@@ -476,12 +625,9 @@ function initializeInteractiveMap(){
     gMap.on('dragstart',()=>{if(following){following=false;updateFollowBtn();}});
     document.querySelectorAll('#modeFilters .map-pill').forEach(b=>b.onclick=()=>{document.querySelectorAll('#modeFilters .map-pill').forEach(x=>x.classList.remove('active'));b.classList.add('active');mFilter=b.dataset.filter;fRun.forEach(f=>{const sh=mFilter==='all'||f.t===mFilter;[f.b,f.tr,f.m].forEach(l=>{if(sh){if(!gMap.hasLayer(l))l.addTo(gMap);}else if(gMap.hasLayer(l))gMap.removeLayer(l);});});renderFleetPanel();});
     let last=performance.now();
-    const frameInterval=1000/30;
     function tick(now){
       routeAnimFrame=0;if(!routeMapVisible||document.hidden)return;
-      const elapsed=now-last;
-      if(elapsed<frameInterval){routeAnimFrame=requestAnimationFrame(tick);return;}
-      const dt=Math.min(.1,elapsed/1000);last=now;
+      const dt=Math.min(.1,(now-last)/1000);last=now;
       fRun.forEach(f=>{
         f.pr=(f.pr+dt*f.sf)%1;const td=f.pr*f.tot,seg=f.segs.find(s=>td<=s.st+s.l)||f.segs[f.segs.length-1],k=seg.l>0?(td-seg.st)/seg.l:0;
         const lat=seg.a[0]+(seg.d[0]-seg.a[0])*k,lng=seg.a[1]+(seg.d[1]-seg.a[1])*k;f.pos=[lat,lng];f.m.setLatLng(f.pos);
@@ -492,8 +638,7 @@ function initializeInteractiveMap(){
       });
       routeAnimFrame=requestAnimationFrame(tick);
     }
-    const reduceMotion=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)');
-    const startRouteAnimation=()=>{if(routeMapVisible&&!document.hidden&&!routeAnimFrame&&!(reduceMotion&&reduceMotion.matches)){last=performance.now();routeAnimFrame=requestAnimationFrame(tick);}};
+    const startRouteAnimation=()=>{if(routeMapVisible&&!document.hidden&&!routeAnimFrame){last=performance.now();routeAnimFrame=requestAnimationFrame(tick);}};
     if('IntersectionObserver' in window){
       const mapVisibilityObserver=new IntersectionObserver(entries=>{
         routeMapVisible=entries.some(entry=>entry.isIntersecting);
@@ -503,41 +648,9 @@ function initializeInteractiveMap(){
       mapVisibilityObserver.observe(document.getElementById('real-world-map'));
     }else{routeMapVisible=true;startRouteAnimation();}
     document.addEventListener('visibilitychange',()=>{if(document.hidden&&routeAnimFrame){cancelAnimationFrame(routeAnimFrame);routeAnimFrame=0;}else startRouteAnimation();});
-    if(reduceMotion&&reduceMotion.addEventListener)reduceMotion.addEventListener('change',event=>{if(event.matches&&routeAnimFrame){cancelAnimationFrame(routeAnimFrame);routeAnimFrame=0;}else startRouteAnimation();});
     setTimeout(()=>gMap.invalidateSize(),350);
   }catch(error){console.error('The interactive route map could not be initialized.',error);document.getElementById('mapStatus').textContent=currentLang==='ar'?'تعذر تهيئة الخريطة. أعد تحميل الصفحة أو تحقق من الاتصال.':'The route map could not be initialized. Reload the page or check your connection.';}
-}
-function loadLeafletStyles(){
-  if(document.querySelector('link[data-leaflet-styles]'))return Promise.resolve();
-  return new Promise((resolve,reject)=>{
-    const link=document.createElement('link');
-    link.rel='stylesheet';link.href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';link.dataset.leafletStyles='true';
-    link.onload=resolve;link.onerror=()=>reject(new Error('Leaflet styles could not be loaded.'));
-    document.head.appendChild(link);
-  });
-}
-function loadLeafletScript(){
-  if(window.L)return Promise.resolve();
-  return new Promise((resolve,reject)=>{
-    const script=document.createElement('script');
-    script.src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';script.async=true;script.dataset.leafletScript='true';
-    script.onload=resolve;script.onerror=()=>reject(new Error('Leaflet script could not be loaded.'));
-    document.body.appendChild(script);
-  });
-}
-function requestInteractiveMap(){
-  Promise.all([loadLeafletStyles(),loadLeafletScript()]).then(initializeInteractiveMap).catch(error=>{
-    console.error('The interactive route map could not be loaded.',error);
-    document.getElementById('mapStatus').textContent=currentLang==='ar'?'تعذر تحميل الخريطة التفاعلية. تحقق من الاتصال ثم أعد المحاولة.':'The interactive map could not load. Check your connection and try again.';
-  });
-}
-const mapElement=document.getElementById('real-world-map');
-if('IntersectionObserver' in window){
-  const mapLoadObserver=new IntersectionObserver(entries=>{
-    if(entries.some(entry=>entry.isIntersecting)){mapLoadObserver.disconnect();requestInteractiveMap();}
-  },{rootMargin:'320px 0px'});
-  mapLoadObserver.observe(mapElement);
-}else requestInteractiveMap();
+})();
 
 const GUIDE_COPY={
   en:{
@@ -691,7 +804,6 @@ renderGuide();
 
 document.getElementById('lang').onclick=()=>{
   currentLang=currentLang==='en'?'ar':'en';document.documentElement.lang=currentLang;document.documentElement.dir=currentLang==='ar'?'rtl':'ltr';document.body.dir=document.documentElement.dir;
-  updatePageMetadata();
   document.querySelectorAll('[data-en]').forEach(el=>{
     const text=el.dataset[currentLang];
     if(el.tagName==='OPTION'){el.textContent=text;return;}
@@ -704,9 +816,6 @@ document.getElementById('lang').onclick=()=>{
   });
   document.querySelectorAll('[data-ph-en]').forEach(el=>{el.placeholder=currentLang==='ar'?el.dataset.phAr:el.dataset.phEn;});
   document.getElementById('lang').textContent=currentLang==='ar'?'English':'عربي';
-  SLSNavigation.updateMenuAccess(document.getElementById('nav').classList.contains('open'));
-  document.getElementById('quickSearch').setAttribute('aria-label',currentLang==='ar'?'البحث السريع':'Quick search');
-  document.getElementById('quickSearchInput').setAttribute('aria-label',currentLang==='ar'?'ابحث عن الخدمات والأدلة والأدوات':'Search services, guides, and tools');
   renderStaticGrids();renderHeroSlide(false);renderServices(false);renderIndustries();renderTradeGuides();updateCalc();updateLoadPlanner();updateLandedCost();validatePreflight();populatePortOptions();updateRouteDistance();renderIncoterm(false);renderFaq();updateAutoTmsBtn();renderTmsAcc();renderTmsScreen();renderPortalDemo();renderFleetPanel();updateFollowBtn();selectRoute(selRoute,false,true);refreshMapPopups();
   const guideOpen=document.getElementById('guidePanel').classList.contains('open');
   stopGuideVoice();renderGuide();
@@ -735,7 +844,6 @@ function observeReveals(root){
 }
 function initRevealSystem(){
   prepareRevealDelays(document);
-  if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches){document.querySelectorAll('.reveal').forEach(el=>el.classList.add('in'));return;}
   if(!('IntersectionObserver' in window)){document.querySelectorAll('.reveal').forEach(el=>el.classList.add('in'));return;}
   revObs=new IntersectionObserver((entries,obs)=>{
     entries.forEach(en=>{
@@ -764,21 +872,16 @@ function initRevealSystem(){
   observeReveals(document);
 }
 
-let portalReturnFocus=null;
-function openPortal(event){
-  portalReturnFocus=event&&event.currentTarget;
-  SLSNavigation.closeMenu();
-  const modal=document.getElementById('portalModal');renderPortalDemo();modal.classList.add('open');modal.setAttribute('aria-hidden','false');
-  modal.querySelector('.modal-close').focus();
+function updateActiveNav(){
+  const marker=window.scrollY+150,sections=Array.from(document.querySelectorAll('main section[id]')).filter(section=>section.offsetTop<=marker),active=sections.length?sections[sections.length-1].id:'';
+  document.querySelectorAll('.nav a[href^="#"]').forEach(link=>{const selected=link.getAttribute('href')==='#'+active;link.classList.toggle('active',selected);if(selected)link.setAttribute('aria-current','location');else link.removeAttribute('aria-current');});
 }
-function closePortal(){
-  const modal=document.getElementById('portalModal');
-  if(!modal.classList.contains('open'))return;
-  modal.classList.remove('open');modal.setAttribute('aria-hidden','true');
-  if(portalReturnFocus&&portalReturnFocus.isConnected&&portalReturnFocus.getClientRects().length)portalReturnFocus.focus();
-  else document.getElementById('menu').focus();
-  portalReturnFocus=null;
-}
+window.addEventListener('scroll',()=>{const h=document.documentElement;document.getElementById('scrollBar').style.width=((window.scrollY/Math.max(1,h.scrollHeight-h.clientHeight))*100)+'%';updateActiveNav();},{passive:true});
+window.addEventListener('hashchange',updateActiveNav);
+document.getElementById('menu').onclick=()=>document.getElementById('nav').classList.toggle('open');
+document.querySelectorAll('.nav a').forEach(a=>a.onclick=()=>document.getElementById('nav').classList.remove('open'));
+function openPortal(){document.getElementById('nav').classList.remove('open');const modal=document.getElementById('portalModal');renderPortalDemo();modal.classList.add('open');modal.setAttribute('aria-hidden','false');}
+function closePortal(){const modal=document.getElementById('portalModal');modal.classList.remove('open');modal.setAttribute('aria-hidden','true');}
 function renderPortalDemo(){
   const list=document.getElementById('portalDemoList');
   if(!list)return;
@@ -846,13 +949,6 @@ document.getElementById('galleryLightboxNext').addEventListener('click',()=>move
 galleryLightbox.addEventListener('click',event=>{if(event.target===galleryLightbox)closeGalleryLightbox();});
 document.addEventListener('keydown',event=>{
   if(event.key==='Escape'){closePortal();closeGalleryLightbox();return;}
-  const portal=document.getElementById('portalModal');
-  if(portal.classList.contains('open')&&event.key==='Tab'){
-    const focusable=[...portal.querySelectorAll('button:not([disabled]),a[href],input:not([disabled])')];
-    if(event.shiftKey&&document.activeElement===focusable[0]){event.preventDefault();focusable[focusable.length-1].focus();}
-    else if(!event.shiftKey&&document.activeElement===focusable[focusable.length-1]){event.preventDefault();focusable[0].focus();}
-    return;
-  }
   if(!galleryLightbox.classList.contains('open'))return;
   if(event.key==='ArrowRight'){event.preventDefault();moveGalleryImage(1);}
   else if(event.key==='ArrowLeft'){event.preventDefault();moveGalleryImage(-1);}
@@ -867,84 +963,8 @@ let subMode='wa';
 document.querySelectorAll('#request button[type="submit"]').forEach(b=>b.addEventListener('click',()=>{subMode=b.dataset.mode||'wa';}));
 document.getElementById('request').addEventListener('input',persistWorkspace);
 document.getElementById('request').addEventListener('change',persistWorkspace);
-let turnstileWidgetId=null;
-function showQuoteApiMessage(message,isError,addContactLinks){
-  const box=document.getElementById('quoteReady'),paragraph=document.createElement('p');
-  paragraph.textContent=message;box.replaceChildren(paragraph);box.classList.add('show');box.classList.toggle('error',isError);
-  if(addContactLinks){
-    const links=document.createElement('div');links.className='quote-ready-btns';
-    const email=document.createElement('a');email.className='btn sm blue';email.href='mailto:'+SITE_CONFIG.email;email.textContent=currentLang==='ar'?'تواصل عبر البريد':'Contact by email';
-    const whatsapp=document.createElement('a');whatsapp.className='btn sm wa';whatsapp.href='https://wa.me/'+SITE_CONFIG.quoteWhatsapp;whatsapp.target='_blank';whatsapp.rel='noopener';whatsapp.textContent=currentLang==='ar'?'تواصل عبر واتساب':'Contact by WhatsApp';
-    links.append(email,whatsapp);box.appendChild(links);
-  }
-}
-function configureTurnstileWidget(){
-  if(!SITE_CONFIG.quoteApiUrl||!SITE_CONFIG.turnstileSiteKey)return;
-  document.getElementById('turnstileShell').hidden=false;
-  const script=document.createElement('script');
-  script.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';script.async=true;script.defer=true;
-  script.onload=()=>{
-    if(!window.turnstile){showQuoteApiMessage(currentLang==='ar'?'تعذر تحميل التحقق الأمني. لم يتم إرسال الطلب.':'Security verification could not load. The request was not sent.',true,true);return;}
-    turnstileWidgetId=window.turnstile.render('#turnstileWidget',{
-      sitekey:SITE_CONFIG.turnstileSiteKey,
-      action:'quote_request',
-      callback:token=>{document.getElementById('turnstileToken').value=token;},
-      'expired-callback':()=>{document.getElementById('turnstileToken').value='';},
-      'error-callback':()=>showQuoteApiMessage(currentLang==='ar'?'تعذر التحقق الأمني. أعد المحاولة.':'Security verification failed. Please try again.',true,true)
-    });
-  };
-  script.onerror=()=>showQuoteApiMessage(currentLang==='ar'?'تعذر تحميل التحقق الأمني. لم يتم إرسال الطلب.':'Security verification could not load. The request was not sent.',true,true);
-  document.head.appendChild(script);
-}
-configureTurnstileWidget();
-async function submitQuoteToApi(form,formData){
-  const buttons=[...form.querySelectorAll('button[type="submit"]')];
-  buttons.forEach(button=>button.disabled=true);
-  const quoteNumberPattern=/^SLS-Q-[A-F0-9]{8}$/;
-  try{
-    if(!SITE_CONFIG.turnstileSiteKey||turnstileWidgetId===null||!document.getElementById('turnstileToken').value){
-      throw new Error('protection_required');
-    }
-    if(!form.dataset.requestId){
-      if(!window.crypto||!window.crypto.randomUUID)throw new Error('secure_request_id_unavailable');
-      form.dataset.requestId=window.crypto.randomUUID();
-    }
-    const payload=Object.fromEntries(formData.entries());
-    payload.requestId=form.dataset.requestId;payload.locale=currentLang;
-    const response=await fetch(SITE_CONFIG.quoteApiUrl,{
-      method:'POST',
-      headers:{'Content-Type':'application/json'},
-      body:JSON.stringify(payload)
-    });
-    let result;
-    try{result=await response.json();}catch{throw new Error('invalid_server_response');}
-    if(!response.ok)throw new Error(typeof result.error==='string'?result.error:'request_failed');
-    if(typeof result.quoteNumber!=='string'||!quoteNumberPattern.test(result.quoteNumber))throw new Error('invalid_server_response');
-    const sent=result.notificationStatus==='sent',notificationFailed=result.notificationStatus==='failed';
-    const message=currentLang==='ar'
-      ?(sent?'تم استلام طلبك '+result.quoteNumber+' وإرساله لفريق العمليات.':notificationFailed?'تم حفظ طلبك '+result.quoteNumber+' لكن تعذر إرسال إشعار البريد؛ تواصل مع العمليات مباشرة.':'تم حفظ طلبك '+result.quoteNumber+' لكن تعذر تأكيد حالة إشعار البريد؛ تواصل مع العمليات مباشرة.')
-      :(sent?'Request '+result.quoteNumber+' was received and sent to the operations team.':notificationFailed?'Request '+result.quoteNumber+' was saved, but its email notification failed. Contact operations directly.':'Request '+result.quoteNumber+' was saved, but its email notification could not be confirmed. Contact operations directly.');
-    showQuoteApiMessage(message,!sent,!sent);
-    if(sent)form.dataset.requestId='';
-  }catch(error){
-    console.error('SLS quote request could not be submitted.',error instanceof Error?error.message:'unknown error');
-    const code=error instanceof Error?error.message:'';
-    const message=currentLang==='ar'
-      ?(code==='protection_required'?'أكمل التحقق الأمني قبل إرسال الطلب.':code==='validation_failed'?'راجع بيانات الطلب المطلوبة وحاول مرة أخرى.':'تعذر تأكيد حالة الطلب. أعد المحاولة أو تواصل مع العمليات؛ قد يكون الطلب قد حُفظ بالفعل.')
-      :(code==='protection_required'?'Complete the security check before sending your request.':code==='validation_failed'?'Review the required request details and try again.':'The request could not be confirmed. Retry or contact operations; it may already have been stored.');
-    showQuoteApiMessage(message,true,true);
-  }finally{
-    if(window.turnstile&&turnstileWidgetId!==null){
-      try{window.turnstile.reset(turnstileWidgetId);}
-      catch(error){console.error('The quote security widget could not be reset.',error);}
-      document.getElementById('turnstileToken').value='';
-    }
-    buttons.forEach(button=>button.disabled=false);
-  }
-}
 document.getElementById('request').onsubmit=e=>{
   e.preventDefault();const f=new FormData(e.target);
-  if(SITE_CONFIG.quoteApiUrl){submitQuoteToApi(e.currentTarget,f);return;}
   const txt=['Smart Logistics Quote','Name: '+(f.get('name')||'-'),'Company: '+(f.get('company')||'-'),'Email: '+(f.get('email')||'-'),'Phone: '+(f.get('phone')||'-'),'Service: '+(f.get('service')||'-'),'Volume: '+(f.get('volume')||'-'),'Origin: '+(f.get('origin')||'-'),'Dest: '+(f.get('destination')||'-'),'Details: '+(f.get('details')||'-')].join('\n');
   const waUrl='https://wa.me/'+SITE_CONFIG.quoteWhatsapp+'?text='+encodeURIComponent(txt),mailUrl='mailto:'+SITE_CONFIG.email+'?subject=Freight%20Quote&body='+encodeURIComponent(txt),box=document.getElementById('quoteReady');
   box.innerHTML='<p>'+(currentLang==='ar'?'✓ تم تجهيز ملخص التسعيرة:':'✓ Quote summary ready:')+'</p><div class="quote-ready-btns"><a class="btn sm wa" href="'+waUrl+'" target="_blank" rel="noopener">'+(currentLang==='ar'?'فتح واتساب':'Open WhatsApp')+'</a><a class="btn sm blue" href="'+mailUrl+'">'+(currentLang==='ar'?'فتح الإيميل':'Open Email')+'</a><button type="button" class="copy-btn" id="copyQuoteBtn">'+(currentLang==='ar'?'نسخ':'Copy')+'</button></div>';
@@ -983,4 +1003,4 @@ const savedLoadRows=restoreWorkspace();
 (savedLoadRows&&savedLoadRows.length?savedLoadRows:[{}]).forEach(addLoadRow);
 try{document.getElementById('quoteNumber').textContent='SLS-Q-'+String((Number(localStorage.getItem('sls-quote-counter'))||0)+1).padStart(4,'0');}
 catch(error){showStorageError(error);document.getElementById('quoteNumber').textContent='SLS-Q-0001';}
-renderStaticGrids();renderHeroSlide(false);renderServices(false);renderIndustries();renderTradeGuides();updateCalc();updateLoadPlanner();updateLandedCost();validatePreflight();updateRouteDistance();renderIncoterm(false);renderTmsAcc();renderTmsScreen();updateAutoTmsBtn();renderFaq();renderFleetPanel();selectRoute(selRoute,false,true);SLSNavigation.updateActiveNav();initRevealSystem();
+renderStaticGrids();renderHeroSlide(false);renderServices(false);renderIndustries();renderTradeGuides();updateCalc();updateLoadPlanner();updateLandedCost();validatePreflight();updateRouteDistance();renderIncoterm(false);renderTmsAcc();renderTmsScreen();updateAutoTmsBtn();renderFaq();renderFleetPanel();selectRoute(selRoute,false,true);updateActiveNav();initRevealSystem();
