@@ -12,7 +12,7 @@ const references = htmlFiles.flatMap((htmlPath) => {
   const page = readFileSync(htmlPath, 'utf8');
   return [...page.matchAll(/(?:src|href)=["']([^"']+)["']/g)]
     .map((match) => match[1])
-    .filter((reference) => reference.startsWith('./') || reference.endsWith('.html'));
+    .filter((reference) => reference.startsWith('./') || (reference.endsWith('.html') && !reference.includes('://')));
 });
 
 for (const reference of references) {

@@ -90,8 +90,8 @@ const SERVICE_DETAILS={
       ar:'الإسكندرية، الدخيلة، دمياط، بورسعيد، العين السخنة والسويس'
     },
     contactDesk:{
-      en:'142 Galal Eldesoky St., Office 4, Alexandria | (+2) 03 4049232/3 | +20 1280203030 | +20 1004194143 | info@sls-eg.com',
-      ar:'142 Galal Eldesoky St., Office 4, Alexandria | (+2) 03 4049232/3 | +20 1280203030 | +20 1004194143 | info@sls-eg.com'
+      en:'142 Galal Eldesoky St., Office 4, Alexandria | (+2) 03 4049232/3 | info@sls-eg.com | waziz@sls-eg.com',
+      ar:'142 Galal Eldesoky St., Office 4, Alexandria | (+2) 03 4049232/3 | info@sls-eg.com | waziz@sls-eg.com'
     },
     whyChooseSLS:{
       en:'Our Alexandria office is close to Alexandria Port, supporting local port-call coordination through a 24/7 desk. SLS also coordinates port and offshore marine construction support, aligning vessel services, cargo operations, crews and local stakeholders.',
