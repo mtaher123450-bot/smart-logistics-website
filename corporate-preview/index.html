@@ -3,7 +3,34 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SLS — SMART LOGISTICS SOLUTIONS | Master Corporate Experience</title>
+  <title>Smart Logistics Solutions (SLS) | Freight Forwarding, Customs & Shipping Agency</title>
+  <meta name="theme-color" content="#020306" />
+  <meta name="application-name" content="Smart Logistics Solutions (SLS)" />
+  <meta name="description" content="Smart Logistics Solutions (SLS) provides freight forwarding, customs clearance, ACID/NAFEZA compliance, and shipping agency services across Egypt since 2016." />
+  <meta property="og:title" content="Smart Logistics Solutions (SLS) | Freight Forwarding, Customs & Shipping Agency" />
+  <meta property="og:description" content="Egyptian freight forwarding, customs clearance, ACID/NAFEZA compliance, and shipping agency services since 2016." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://www.sls-eg.com/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="SLS — Smart Logistics Solutions" />
+  <meta name="twitter:description" content="Global freight, customs, ACID/NAFEZA, and shipping agency services from Egypt." />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": ["Organization", "LocalBusiness"],
+    "name": "Smart Logistics Solutions (SLS)",
+    "url": "https://www.sls-eg.com",
+    "telephone": "(+2) 03 4049232 / 3",
+    "email": "info@sls-eg.com",
+    "foundingDate": "2016",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "142 Galal Eldesoky St., Office 4",
+      "addressLocality": "Alexandria",
+      "addressCountry": "EG"
+    }
+  }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
@@ -48,7 +75,7 @@
       flex: 1; height: 100%;
       background: linear-gradient(160deg, rgba(8, 11, 18, 0.96), rgba(3, 4, 8, 0.98));
       backdrop-filter: blur(28px); -webkit-backdrop-filter: blur(28px);
-      transition: transform 1.2s cubic-bezier(0.77, 0, 0.175, 1), opacity 1.05s ease;
+      transition: transform .38s cubic-bezier(0.77, 0, 0.175, 1), opacity .34s ease;
     }
     .unveil-door-left { border-right: 1px solid rgba(223, 178, 119, 0.45); transform-origin: left center; }
     .unveil-door-right { border-left: 1px solid rgba(223, 178, 119, 0.45); transform-origin: right center; }
@@ -58,7 +85,7 @@
     .unveil-seal {
       position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 5;
       display: flex; flex-direction: column; align-items: center; gap: 14px;
-      transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.45s ease;
+      transition: transform .25s cubic-bezier(0.16, 1, 0.3, 1), opacity .2s ease;
     }
     .unveil-overlay.opening .unveil-seal { transform: translate(-50%, -50%) scale(1.25); opacity: 0; }
     .seal-crest {
@@ -70,7 +97,7 @@
     @keyframes sealPulse { from { box-shadow: 0 0 25px rgba(223, 178, 119, 0.25); } to { box-shadow: 0 0 55px rgba(235, 107, 45, 0.52); } }
     .seal-label { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.24em; color: var(--gold); white-space: nowrap; }
 
-    .app-shell { transition: transform 1.15s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.95s ease; }
+    .app-shell { transition: transform .42s cubic-bezier(0.16, 1, 0.3, 1), opacity .38s ease; }
     body.is-veiled .app-shell { transform: scale(0.94); opacity: 0.15; }
 
     /* Ambient Light Orbs & Star Dust */
@@ -106,19 +133,19 @@
     .glass:hover::before { opacity: 1; }
 
     /* Interactive Micro-Animations */
-    .interactive-word, .nav-item, .footer-link {
+    .interactive-word, .nav-item {
       position: relative; display: inline-flex; align-items: center; cursor: pointer;
       transition: color 0.25s ease, transform 0.18s cubic-bezier(0.2, 0.8, 0.2, 1); user-select: none;
     }
-    .interactive-word::after, .footer-link::after {
+    .interactive-word::after {
       content: ''; position: absolute; left: 0; bottom: -3px; width: 100%; height: 1px;
       background: linear-gradient(90deg, var(--gold), var(--ice)); transform: scaleX(0); transform-origin: left;
       transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
     }
-    html[dir="rtl"] .interactive-word::after, html[dir="rtl"] .footer-link::after { transform-origin: right; }
-    .interactive-word:hover, .footer-link:hover { color: #fff; }
-    .interactive-word:hover::after, .footer-link:hover::after { transform: scaleX(1); }
-    .interactive-word:active, .nav-item:active, .footer-link:active { transform: scale(0.94); }
+    html[dir="rtl"] .interactive-word::after { transform-origin: right; }
+    .interactive-word:hover { color: #fff; }
+    .interactive-word:hover::after { transform: scaleX(1); }
+    .interactive-word:active, .nav-item:active { transform: scale(0.94); }
 
     .btn {
       position: relative; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; gap: 9px;
@@ -148,27 +175,12 @@
       position: sticky; top: 0; z-index: 50; border-bottom: 1px solid rgba(255, 255, 255, 0.08);
       background: rgba(3, 5, 10, 0.48); backdrop-filter: blur(24px) saturate(160%); -webkit-backdrop-filter: blur(24px) saturate(160%);
     }
-    .top-meta { border-bottom: 1px solid rgba(255, 255, 255, 0.05); padding: 6px 0; font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.11em; color: var(--text-dim); }
-    .top-meta-inner { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
-    .live-indicator { display: inline-flex; align-items: center; gap: 8px; color: var(--text-soft); }
-    .live-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--copper); box-shadow: 0 0 12px var(--copper); animation: pulseGlow 2.2s infinite; }
-    @keyframes pulseGlow { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.45; transform: scale(1.4); } }
-
-    .replay-btn {
-      background: rgba(223, 178, 119, 0.1); border: 1px solid rgba(223, 178, 119, 0.35);
-      color: var(--gold); padding: 3px 10px; border-radius: 999px; font-family: var(--font-mono);
-      font-size: 9px; letter-spacing: 0.1em; cursor: pointer; transition: all 0.25s;
-    }
-    .replay-btn:hover { background: rgba(223, 178, 119, 0.22); color: #fff; }
-    .replay-btn:active { transform: scale(0.93); }
-
     .navbar { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; gap: 16px; }
     .brand { display: flex; align-items: center; gap: 12px; cursor: pointer; color: #fff; transition: transform 0.2s; }
     .brand:active { transform: scale(0.96); }
     .brand-monogram {
-      width: 38px; height: 38px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.22);
-      background: linear-gradient(135deg, rgba(235, 107, 45, 0.25), rgba(37, 99, 235, 0.25));
-      display: grid; place-items: center; font-family: var(--font-display); font-weight: 800; font-size: 13px;
+      display: block; width: 78px; height: 44px; border: 0; border-radius: 0;
+      object-fit: contain; background: transparent; padding: 0;
     }
     .brand-text strong { display: block; font-family: var(--font-display); font-size: 14px; letter-spacing: 0.14em; }
     .brand-text span { font-family: var(--font-mono); font-size: 9px; color: var(--text-dim); letter-spacing: 0.18em; }
@@ -234,7 +246,7 @@
     .scale-item strong { display: block; font-family: var(--font-display); font-size: 22px; color: #fff; }
     .scale-item span { font-family: var(--font-mono); font-size: 10px; color: var(--gold); letter-spacing: 0.12em; }
 
-    .pillars-dock { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; position: relative; z-index: 10; }
+    .pillars-dock { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; position: relative; z-index: 10; }
     .pillar-card { padding: 22px; cursor: pointer; text-align: left; }
     html[dir="rtl"] .pillar-card { text-align: right; }
     .pillar-card:hover { transform: translateY(-6px); border-color: rgba(223, 178, 119, 0.5); background: rgba(255, 255, 255, 0.07); }
@@ -258,7 +270,7 @@
     .editorial-box h2 { font-family: var(--font-display); font-size: 24px; margin-bottom: 14px; }
     .editorial-box p { color: var(--text-soft); margin-bottom: 14px; font-size: 15px; }
 
-    /* Synchronized Internal Command Architecture */
+    /* Unified Operations Team Architecture */
     .sync-box { padding: 36px; margin-bottom: 28px; }
     .sync-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 28px; align-items: center; margin-top: 20px; }
     .sync-diagram {
@@ -297,12 +309,6 @@
       transition: transform .55s cubic-bezier(.16,1,.3,1), filter .55s;
     }
     .proof-frame:hover img { transform: scale(1.035); filter: saturate(.88) contrast(1.05) brightness(.72); }
-    .proof-frame::after {
-      content: 'ILLUSTRATIVE STOCK PREVIEW'; font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.14em;
-      position: absolute; bottom: 12px; left: 12px; z-index: 3;
-      color: #fff; border: 1px solid rgba(255,255,255,.45); background: rgba(2,3,6,.72);
-      backdrop-filter: blur(8px); padding: 5px 9px; border-radius: 999px;
-    }
     .proof-frame-copy { position: relative; z-index: 2; text-shadow: 0 2px 18px #000; }
 
     .shared-success-banner {
@@ -314,73 +320,31 @@
     html[dir="rtl"] .quote-serif { font-family: 'Cairo', sans-serif; font-style: normal; font-weight: 700; }
 
     /* ============================================================
-       PAGE 2: LEADERSHIP + EXECUTIVE AUDIO BRIEFING + SIGNATURE
-       ============================================================ */
-    .leader-grid { display: grid; grid-template-columns: 400px 1fr; gap: 30px; align-items: start; }
-    .portrait-vault { padding: 20px; position: relative; }
-    .portrait-stage {
-      position: relative; height: 430px; border-radius: 14px;
-      background: radial-gradient(circle at 50% 28%, rgba(223, 178, 119, 0.16), transparent 58%), radial-gradient(circle at 20% 85%, rgba(37, 99, 235, 0.18), transparent 55%), rgba(255, 255, 255, 0.02);
-      border: 1px solid rgba(255, 255, 255, 0.14); overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center;
-    }
-    .orbit-ring { position: absolute; width: 260px; height: 260px; border-radius: 50%; border: 1px dashed rgba(223, 178, 119, 0.32); animation: spinSlow 28s linear infinite; pointer-events: none; }
-    .orbit-ring-2 { position: absolute; width: 310px; height: 310px; border-radius: 50%; border: 1px solid rgba(125, 211, 252, 0.14); border-top-color: rgba(235, 107, 45, 0.5); animation: spinSlow 18s linear infinite reverse; pointer-events: none; }
-    @keyframes spinSlow { to { transform: rotate(360deg); } }
-
-    .portrait-avatar {
-      position: relative; z-index: 2; width: 175px; height: 175px; border-radius: 50%;
-      border: 2px solid rgba(223, 178, 119, 0.55); background: linear-gradient(160deg, rgba(255,255,255,0.08), rgba(10,14,24,0.6));
-      backdrop-filter: blur(12px); display: grid; place-items: center; box-shadow: 0 0 45px rgba(223, 178, 119, 0.22); overflow: hidden;
-    }
-    .portrait-badge-bottom {
-      position: absolute; bottom: 14px; left: 14px; right: 14px; padding: 12px 14px; border-radius: 10px;
-      background: rgba(5, 8, 15, 0.62); backdrop-filter: blur(14px); border: 1px solid rgba(255, 255, 255, 0.14);
-      display: flex; justify-content: space-between; align-items: center; z-index: 4;
-    }
-    .corner-mark { position: absolute; width: 14px; height: 14px; border-color: var(--gold); border-style: solid; opacity: 0.7; z-index: 5; }
-    .cm-tl { top: 10px; left: 10px; border-width: 1.5px 0 0 1.5px; }
-    .cm-tr { top: 10px; right: 10px; border-width: 1.5px 1.5px 0 0; }
-    .cm-bl { bottom: 10px; left: 10px; border-width: 0 0 1.5px 1.5px; }
-    .cm-br { bottom: 10px; right: 10px; border-width: 0 1.5px 1.5px 0; }
-
-    /* Executive Audio Briefing Player (Replaces Robotic Web Speech API) */
-    .audio-briefing {
-      margin-top: 22px; padding: 16px 20px; border-radius: 14px;
-      background: rgba(255,255,255,0.035); border: 1px solid rgba(223,178,119,0.28);
-      display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
-    }
-    .play-circle {
-      width: 44px; height: 44px; border-radius: 50%; border: none; background: #fff; color: #05070c;
-      font-weight: 800; cursor: pointer; display: grid; place-items: center; transition: transform 0.2s; flex-shrink: 0;
-    }
-    .play-circle:hover { transform: scale(1.08); }
-    .play-circle:active { transform: scale(0.92); }
-    .wave-bars { display: flex; align-items: center; gap: 3px; height: 26px; flex: 1; min-width: 120px; }
-    .wave-bar { width: 3px; background: rgba(223, 178, 119, 0.45); border-radius: 3px; height: 8px; transition: height 0.2s; }
-    .audio-briefing.playing .wave-bar { animation: waveDance 0.8s ease-in-out infinite alternate; background: var(--gold); }
-    .audio-briefing.playing .wave-bar:nth-child(2n) { animation-delay: 0.2s; }
-    .audio-briefing.playing .wave-bar:nth-child(3n) { animation-delay: 0.4s; }
-    @keyframes waveDance { from { height: 6px; } to { height: 24px; } }
-
-    .signature-block { margin-top: 26px; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, 0.1); display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 20px; }
-    .sig-svg { width: 255px; height: 76px; overflow: visible; }
-    .sig-path { fill: none; stroke: url(#sigGrad); stroke-width: 2.3; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 900; stroke-dashoffset: 900; }
-    .page-view.active .sig-path { animation: drawSignature 2.4s cubic-bezier(0.25, 0.8, 0.25, 1) 0.25s forwards; }
-    @keyframes drawSignature { to { stroke-dashoffset: 0; } }
-
-    .timeline-list { margin-top: 24px; border-left: 1px solid rgba(255, 255, 255, 0.14); padding-left: 24px; display: flex; flex-direction: column; gap: 18px; }
-    html[dir="rtl"] .timeline-list { border-left: none; border-right: 1px solid rgba(255, 255, 255, 0.14); padding-left: 0; padding-right: 24px; }
-    .tl-item { position: relative; }
-    .tl-item::before { content: ''; position: absolute; left: -29px; top: 7px; width: 9px; height: 9px; border-radius: 50%; background: var(--copper); box-shadow: 0 0 14px var(--copper); }
-    html[dir="rtl"] .tl-item::before { left: auto; right: -29px; }
-    .tl-year { font-family: var(--font-mono); font-size: 11px; color: var(--ice); }
-
-    /* ============================================================
        PAGE 3: IMPACT + EXTERNAL ECOSYSTEM MATRIX
        ============================================================ */
     .kpi-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-bottom: 34px; }
     .kpi-card { padding: 28px; }
     .kpi-num { font-family: var(--font-display); font-size: 40px; font-weight: 700; background: linear-gradient(90deg, #ffffff, var(--gold)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; line-height: 1.1; margin-bottom: 8px; }
+    .agency-grid, .port-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin-bottom: 34px; }
+    .agency-card, .port-card { padding: 24px; }
+    .agency-card h3, .port-card h3 { font-family: var(--font-display); margin: 8px 0 10px; }
+    .agency-card p, .port-card p { color: var(--text-soft); font-size: 13px; }
+    .agency-card ul, .compliance-list { list-style: none; display: grid; gap: 8px; margin-top: 14px; }
+    .agency-card li, .compliance-list li { position: relative; padding-left: 18px; color: var(--text-soft); font-size: 13px; }
+    .agency-card li::before, .compliance-list li::before { content: '✓'; position: absolute; left: 0; color: var(--emerald); }
+    .compliance-box { padding: 26px; margin-bottom: 34px; }
+    .compliance-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .site-footer { margin-top: 70px; border-top: 1px solid rgba(255,255,255,.09); background: rgba(3,5,10,.72); backdrop-filter: blur(18px); }
+    .footer-grid { display: grid; grid-template-columns: 1.35fr .8fr 1fr; gap: 38px; padding: 42px 0 28px; }
+    .footer-logo { width: 110px; height: 62px; object-fit: contain; display: block; margin-bottom: 14px; }
+    .footer-summary { color: var(--text-soft); font-size: 13px; max-width: 420px; }
+    .footer-title { font-family: var(--font-mono); font-size: 11px; color: var(--gold); letter-spacing: .12em; margin-bottom: 14px; }
+    .footer-links { display: grid; gap: 9px; }
+    .footer-link { color: var(--text-soft); background: none; border: none; padding: 0; font: inherit; text-align: left; cursor: pointer; }
+    .footer-link:hover { color: #fff; }
+    .footer-contact { display: grid; gap: 8px; color: var(--text-soft); font-size: 13px; }
+    .footer-contact a { color: var(--ice); text-decoration: none; }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,.07); padding: 16px 0 22px; color: var(--text-dim); font-size: 11px; text-align: center; }
     .filter-bar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 24px; }
     .filter-btn { padding: 9px 18px; border-radius: 999px; background: rgba(255, 255, 255, 0.035); border: 1px solid var(--glass-border); color: var(--text-soft); font-family: var(--font-mono); font-size: 11px; cursor: pointer; transition: all 0.25s; }
     .filter-btn.active, .filter-btn:hover { background: rgba(235, 107, 45, 0.18); border-color: var(--copper); color: #fff; }
@@ -398,7 +362,7 @@
     }
 
     /* ============================================================
-       PAGE 4: 7-STAGE SHIPMENT CONTROL BLUEPRINT + CRISIS SHIELD + 10 DIVISIONS
+       PAGE 4: 7-STAGE SHIPMENT CONTROL BLUEPRINT + CRISIS SHIELD + 11 DIVISIONS
        ============================================================ */
     .blueprint-box { padding: 34px; margin-bottom: 28px; }
     .stages-track { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; margin: 22px 0; }
@@ -435,6 +399,18 @@
     .srv-detail { padding: 34px; display: flex; flex-direction: column; justify-content: space-between; }
 
     .tools-dock { padding: 30px; }
+    .status-readout { display: none; margin-top: 14px; padding: 16px; border-radius: 14px; border: 1px solid rgba(125,211,252,.25); background: rgba(125,211,252,.06); }
+    .status-readout.open { display: block; }
+    .status-readout strong { display: block; color: #fff; margin-bottom: 4px; }
+    .status-readout p { color: var(--text-soft); font-size: 12.5px; margin-bottom: 12px; }
+    .trade-tool-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 18px; }
+    .trade-tool-card { padding: 22px; }
+    .trade-tool-card h3 { font-family: var(--font-display); font-size: 18px; margin: 7px 0 14px; }
+    .trade-tool-card input, .trade-tool-card select { width: 100%; }
+    .tool-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .tool-result { margin-top: 12px; padding: 12px; border-radius: 10px; background: rgba(125,211,252,.06); border: 1px solid rgba(125,211,252,.18); color: var(--text-soft); font-size: 12.5px; }
+    .wa-pill { position: fixed; right: 18px; bottom: 18px; z-index: 80; display: inline-flex; align-items: center; gap: 9px; min-height: 48px; padding: 10px 16px; border-radius: 999px; background: #25D366; color: #07130b; font-family: var(--font-mono); font-size: 11px; font-weight: 700; text-decoration: none; box-shadow: 0 16px 35px rgba(37,211,102,.24); }
+    html[dir="rtl"] .wa-pill { right: auto; left: 18px; }
     .glass-input {
       width: 100%; padding: 13px 16px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.14);
       background: rgba(255, 255, 255, 0.035); backdrop-filter: blur(10px); color: #fff;
@@ -445,19 +421,18 @@
     /* Modal */
     .modal-backdrop { position: fixed; inset: 0; z-index: 100; background: rgba(2, 3, 6, 0.72); backdrop-filter: blur(16px); display: none; place-items: center; padding: 20px; }
     .modal-backdrop.open { display: grid; }
-    .modal-card { width: 100%; max-width: 620px; padding: 36px; position: relative; animation: unfoldReveal 0.4s ease; }
+    .modal-card { width: 100%; max-width: 620px; max-height: calc(100dvh - 40px); padding: 36px; position: relative; overflow-y: auto; overscroll-behavior: contain; animation: unfoldReveal 0.4s ease; }
     .modal-close { position: absolute; top: 20px; right: 20px; background: rgba(255,255,255,0.06); border: 1px solid var(--glass-border); color: #fff; width: 34px; height: 34px; border-radius: 50%; cursor: pointer; }
     html[dir="rtl"] .modal-close { right: auto; left: 20px; }
-
-    footer { border-top: 1px solid rgba(255, 255, 255, 0.07); padding: 28px 0; font-family: var(--font-mono); font-size: 11px; color: var(--text-dim); position: relative; z-index: 5; }
-    .footer-inner { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 14px; align-items: center; }
+    .modal-status { min-height: 20px; margin-top: 12px; color: var(--emerald); font-size: 12px; text-align: center; }
+    .mobile-only { display: none; }
 
     @media (max-width: 1140px) {
       .globe-wrap { position: relative; right: auto; left: auto; top: auto; transform: none; width: 100%; max-width: 500px; height: 470px; margin: 24px auto 0; }
       html[dir="rtl"] .globe-wrap { left: auto; }
       .hero-stage { flex-direction: column; padding-top: 28px; }
       .pillars-dock { grid-template-columns: repeat(2, 1fr); }
-      .leader-grid, .split-grid, .cap-layout, .sync-grid, .stage-diagnostic { grid-template-columns: 1fr; }
+      .split-grid, .cap-layout, .sync-grid, .stage-diagnostic { grid-template-columns: 1fr; }
       .cases-grid, .proof-grid, .eco-grid, .crisis-grid { grid-template-columns: repeat(2, 1fr); }
       .kpi-row, .scale-ribbon { grid-template-columns: repeat(2, 1fr); }
       .stages-track { grid-template-columns: repeat(2, 1fr); }
@@ -466,12 +441,22 @@
     @media (max-width: 820px) {
       .nav-links { display: none; }
       .mobile-menu-btn { display: inline-flex; }
+      .brand-text { display: none; }
+      .brand-monogram { width: 58px; }
+      .nav-actions > .btn-primary { display: none; }
+      .mobile-only { display: flex; }
       .nav-links.mobile-open {
         display: flex; flex-direction: column; position: absolute; top: 100%; left: 20px; right: 20px;
         background: rgba(6, 9, 16, 0.94); backdrop-filter: blur(24px); border: 1px solid var(--glass-border); border-radius: 16px; padding: 12px; z-index: 60;
       }
-      .pillars-dock, .cases-grid, .kpi-row, .srv-list, .scale-ribbon, .proof-grid, .eco-grid, .crisis-grid, .sync-nodes { grid-template-columns: 1fr; }
+      .pillars-dock, .cases-grid, .kpi-row, .srv-list, .scale-ribbon, .proof-grid, .eco-grid, .crisis-grid, .sync-nodes, .agency-grid, .port-grid, .footer-grid { grid-template-columns: 1fr; }
+      .compliance-list { grid-template-columns: 1fr; }
+      .trade-tool-grid, .tool-fields { grid-template-columns: 1fr; }
       .globe-controls { flex-wrap: wrap; justify-content: center; border-radius: 16px; width: 92%; }
+      .modal-backdrop { padding: 10px; }
+      .modal-card { max-height: calc(100dvh - 20px); padding: 28px 20px 24px; }
+      .modal-close { top: 12px; right: 12px; }
+      html[dir="rtl"] .modal-close { right: auto; left: 12px; }
     }
   </style>
 </head>
@@ -483,7 +468,7 @@
     <div class="unveil-door unveil-door-right"></div>
     <div class="unveil-seal">
       <div class="seal-crest">SLS</div>
-      <div class="seal-label">UNVEILING GLOBAL TRADE ARCHITECTURE</div>
+      <div class="seal-label" data-i18n="seal_label">SMART LOGISTICS SOLUTIONS · EST. 2016</div>
     </div>
   </div>
 
@@ -492,72 +477,61 @@
 
   <div class="app-shell">
     <!-- Sticky Header -->
-    <div class="navbar-wrap">
-      <div class="top-meta">
-        <div class="container top-meta-inner">
-          <span class="live-indicator">
-            <span class="live-dot"></span>
-            <span class="interactive-word" onclick="goToPage('capabilities')" data-i18n="top_status">GLOBAL NETWORK: 5 CONTINENTS • SEA • AIR • LAND • MULTIMODAL</span>
-          </span>
-          <div style="display:flex; align-items:center; gap:12px;">
-            <button class="replay-btn" onclick="playUnveil()" data-i18n="replay_btn">✦ REPLAY UNVEIL</button>
-            <span class="interactive-word" onclick="goToPage('company')" data-i18n="top_since">INSTITUTIONAL LOGISTICS • EST. 2016</span>
-          </div>
-        </div>
-      </div>
-
+    <header class="navbar-wrap">
       <div class="container navbar">
         <div class="brand" onclick="goToPage('home')">
-          <div class="brand-monogram">SLS</div>
+          <img class="brand-monogram" src="../website/assets/sls-logo-transparent.png" alt="Smart Logistics Solutions (SLS)">
           <div class="brand-text">
-            <strong>SMART LOGISTICS</strong>
-            <span>SOLUTIONS • GLOBAL</span>
+            <strong>SMART LOGISTICS SOLUTIONS (SLS)</strong>
+            <span>CONNECT · SHIP · DELIVER</span>
           </div>
         </div>
 
         <div class="nav-links" id="navLinks">
-          <button class="nav-item active" data-page="home" onclick="goToPage('home')" data-i18n="nav_home">OVERVIEW</button>
+          <button class="nav-item active" data-page="home" onclick="goToPage('home')" data-i18n="nav_home" aria-current="page">OVERVIEW</button>
           <button class="nav-item" data-page="company" onclick="goToPage('company')" data-i18n="nav_company">01 COMPANY</button>
-          <button class="nav-item" data-page="leadership" onclick="goToPage('leadership')" data-i18n="nav_leader">02 LEADERSHIP</button>
+          <button class="nav-item" data-page="agency" onclick="goToPage('agency')" data-i18n="nav_agency">02 AGENCY &amp; PORTS</button>
           <button class="nav-item" data-page="impact" onclick="goToPage('impact')" data-i18n="nav_impact">03 IMPACT</button>
-          <button class="nav-item" data-page="capabilities" onclick="goToPage('capabilities')" data-i18n="nav_cap">04 CAPABILITIES</button>
+          <button class="nav-item" data-page="capabilities" onclick="goToPage('capabilities')" data-i18n="nav_cap">04 SERVICES &amp; TOOLS</button>
+          <button class="nav-item mobile-only" onclick="openQuote()" data-i18n="nav_cta">REQUEST A QUOTE</button>
         </div>
 
         <div class="nav-actions">
           <button class="lang-switch" id="langBtn">AR / EN</button>
-          <button class="btn btn-primary" onclick="openQuote()" data-i18n="nav_cta">STRATEGIC DESK</button>
-          <button class="mobile-menu-btn" onclick="toggleMobileNav()">MENU</button>
+          <button class="btn btn-primary" onclick="openQuote()" data-i18n="nav_cta">REQUEST A QUOTE</button>
+          <button class="mobile-menu-btn" id="mobileMenuBtn" onclick="toggleMobileNav()" aria-controls="navLinks" aria-expanded="false">MENU</button>
         </div>
       </div>
-    </div>
+    </header>
 
     <!-- =========================================================
          PAGE 0: OVERVIEW
          ========================================================= -->
-    <main class="page-view active" id="page-home">
+    <main id="main-content">
+    <div class="page-view active" id="page-home">
       <section class="container hero-stage">
         <div class="hero-left">
-          <div class="eyebrow interactive-word" onclick="goToPage('company')" data-i18n="hero_eye">GLOBAL MULTIMODAL TRADE INSTITUTION</div>
+          <div class="eyebrow interactive-word" onclick="goToPage('company')" data-i18n="hero_eye">GLOBAL FREIGHT &amp; CUSTOMS PARTNER</div>
           <h1 class="hero-h1" data-i18n="hero_h1">
-            Commanding <em>Every</em><br>
-            Global Corridor &amp;<br>
-            Freight Mode.
+            SHIP SMARTER.<br>
+            CLEAR WITH <em>ZERO DELAYS.</em>
           </h1>
           <p class="hero-desc" data-i18n="hero_p">
-            From ocean vessels and express air charters to cross-border trucking, cold chain, and heavy project engineering—SLS commands end-to-end global logistics connecting Egypt to all five continents since 2016.
+            Since 2016, Smart Logistics Solutions (SLS) has coordinated sea, air, land, customs, shipping agency, NVOCC, and port operations for businesses in Egypt—working with overseas agents and confirming route availability for every shipment.
           </p>
 
           <div class="modes-strip">
-            <span class="mode-chip" onclick="setGlobeMode('sea')">● OCEAN (FCL/LCL/BULK)</span>
-            <span class="mode-chip" onclick="setGlobeMode('air')">● AIR EXPRESS &amp; CHARTER</span>
-            <span class="mode-chip" onclick="setGlobeMode('land')">● OVERLAND &amp; GCC</span>
-            <span class="mode-chip" onclick="goToPage('capabilities')">● REEFER &amp; DG / IMO</span>
-            <span class="mode-chip" onclick="goToPage('capabilities')">● 7-STAGE CONTROL</span>
+            <span class="mode-chip" onclick="setGlobeMode('sea')" data-i18n="mode_sea">● OCEAN (FCL/LCL/BULK)</span>
+            <span class="mode-chip" onclick="setGlobeMode('air')" data-i18n="mode_air">● AIR EXPRESS &amp; CHARTER</span>
+            <span class="mode-chip" onclick="setGlobeMode('land')" data-i18n="mode_land">● OVERLAND &amp; GCC</span>
+            <span class="mode-chip" onclick="goToPage('capabilities')" data-i18n="mode_reefer">● REEFER &amp; DG / IMO</span>
+            <span class="mode-chip" onclick="goToPage('capabilities')" data-i18n="mode_acid">● 48H PRE-LOADING ACID AUDIT</span>
+            <span class="mode-chip" onclick="goToPage('agency')" data-i18n="mode_agency">● SHIPPING AGENCY &amp; VESSEL HUSBANDRY</span>
           </div>
 
           <div class="hero-cta-row">
-            <button class="btn btn-primary" onclick="goToPage('capabilities')" data-i18n="hero_btn1">SHIPMENT CONTROL &amp; MODES</button>
-            <button class="btn btn-ghost" onclick="goToPage('company')" data-i18n="hero_btn2">INTERNAL &amp; GLOBAL NETWORK</button>
+            <button class="btn btn-primary" onclick="openQuote()" data-i18n="hero_btn1">REQUEST LANDED-COST QUOTE →</button>
+            <button class="btn btn-ghost" onclick="goToPage('company')" data-i18n="hero_btn2">ABOUT SMART LOGISTICS</button>
           </div>
         </div>
 
@@ -566,20 +540,20 @@
           <div class="globe-hover-hint" data-i18n="globe_hint">HOVER ANY PORT FOR AGENT &amp; TRANSIT INTEL</div>
           <canvas id="globeCanvas"></canvas>
           <div class="globe-controls">
-            <button class="gc-btn active" data-mode="all" onclick="setGlobeMode('all')">ALL ROUTES (20+)</button>
-            <button class="gc-btn" data-mode="sea" onclick="setGlobeMode('sea')">OCEAN SEA</button>
-            <button class="gc-btn" data-mode="air" onclick="setGlobeMode('air')">AIR CARGO</button>
-            <button class="gc-btn" data-mode="land" onclick="setGlobeMode('land')">LAND / GCC</button>
+            <button class="gc-btn active" data-mode="all" onclick="setGlobeMode('all')" data-i18n="globe_all">ALL ROUTES</button>
+            <button class="gc-btn" data-mode="sea" onclick="setGlobeMode('sea')" data-i18n="globe_sea">OCEAN SEA</button>
+            <button class="gc-btn" data-mode="air" onclick="setGlobeMode('air')" data-i18n="globe_air">AIR CARGO</button>
+            <button class="gc-btn" data-mode="land" onclick="setGlobeMode('land')" data-i18n="globe_land">LAND / GCC</button>
           </div>
         </div>
       </section>
 
       <section class="container">
         <div class="glass scale-ribbon">
-          <div class="scale-item"><strong>5 CONTINENTS</strong><span data-i18n="sc_1">CERTIFIED PARTNER HUBS</span></div>
+          <div class="scale-item"><strong data-i18n="sc_head1">GLOBAL PORTS</strong><span data-i18n="sc_1">MOST GLOBAL PORTS VIA OVERSEAS AGENTS</span></div>
           <div class="scale-item"><strong>ALL MODES</strong><span data-i18n="sc_2">SEA • AIR • LAND • MULTIMODAL</span></div>
-          <div class="scale-item"><strong>6,000+ OPS*</strong><span data-i18n="sc_3">EXECUTED SINCE 2016</span></div>
-          <div class="scale-item"><strong>5 EGYPT HUBS</strong><span data-i18n="sc_4">ALEX • SOKHNA • DAMIETTA • CAIRO • SAFAGA</span></div>
+          <div class="scale-item"><strong>≈6,000 OPS*</strong><span data-i18n="sc_3">ESTIMATED OPERATIONS SINCE 2016</span></div>
+          <div class="scale-item"><strong data-i18n="sc_head4">7 EGYPTIAN PORTS</strong><span data-i18n="sc_4">ALEX • DEKHEILA • DAMIETTA • PORT SAID • SOKHNA • SUEZ • SAFAGA</span></div>
         </div>
       </section>
 
@@ -588,12 +562,12 @@
           <div class="glass pillar-card" onclick="goToPage('company')">
             <span class="pillar-num">01 — THE COMPANY</span>
             <h3 data-i18n="pil1_t">Internal Sync &amp; DNA</h3>
-            <p data-i18n="pil1_d">Unified Cairo HQ, Port Taskforce &amp; Field Proof since 2016.</p>
+            <p data-i18n="pil1_d">Unified Alexandria HQ, Port Taskforce &amp; Field Proof since 2016.</p>
           </div>
-          <div class="glass pillar-card" onclick="goToPage('leadership')">
-            <span class="pillar-num">02 — THE LEADERSHIP</span>
-            <h3 data-i18n="pil2_t">Waleed Aziz</h3>
-            <p data-i18n="pil2_d">Executive vision, briefing &amp; signature governance.</p>
+          <div class="glass pillar-card" onclick="goToPage('agency')">
+            <span class="pillar-num">02 — AGENCY &amp; PORTS</span>
+            <h3 data-i18n="pil_agency_t">Shipping Agency &amp; Egyptian Ports</h3>
+            <p data-i18n="pil_agency_d">Vessel husbandry, liner/NVOCC representation, and seven-port coverage.</p>
           </div>
           <div class="glass pillar-card" onclick="goToPage('impact')">
             <span class="pillar-num">03 — OUR IMPACT</span>
@@ -602,17 +576,91 @@
           </div>
           <div class="glass pillar-card" onclick="goToPage('capabilities')">
             <span class="pillar-num">04 — CONTROL</span>
-            <h3 data-i18n="pil4_t">7-Stage Mastery</h3>
-            <p data-i18n="pil4_d">Risk prevention blueprint, crisis shield &amp; 10 divisions.</p>
-          </div>
-          <div class="glass pillar-card" onclick="goToPage('company')">
-            <span class="pillar-num">05 — DOCTRINE</span>
-            <h3 data-i18n="pil5_t">Shared Success</h3>
-            <p data-i18n="pil5_d">We don't broker space—we engineer supply chain certainty.</p>
+            <h3 data-i18n="pil4_t">Services &amp; Tools</h3>
+            <p data-i18n="pil4_d">Risk prevention blueprint, crisis shield &amp; 11 divisions.</p>
           </div>
         </div>
       </section>
-    </main>
+    </div>
+
+    <!-- =========================================================
+         PAGE 2: SHIPPING AGENCY & EGYPTIAN PORTS
+         ========================================================= -->
+    <section class="page-view" id="page-agency">
+      <div class="container">
+        <div class="subpage-header">
+          <div class="eyebrow" data-i18n="agency_eye">02 — SHIPPING AGENCY &amp; PORTS</div>
+          <h1 data-i18n="agency_h1">Shipping Agency &amp; Vessel Husbandry</h1>
+          <p data-i18n="agency_sub">24/7 port-call coordination, liner/NVOCC representation, and Egyptian gateway operations from Alexandria.</p>
+        </div>
+        <div class="agency-grid">
+          <div class="glass agency-card">
+            <span class="eyebrow" data-i18n="agency_1_eye">LINER &amp; NVOCC REPRESENTATION</span>
+            <h3 data-i18n="agency_1_t">Booking, Slot &amp; Documentation Control</h3>
+            <p data-i18n="agency_1_p">Representation for multiple shipping lines and NVOCC partners with route-specific coordination.</p>
+            <ul>
+              <li data-i18n="agency_1_a">Booking confirmation and slot coordination</li>
+              <li data-i18n="agency_1_b">Delivery Order issuance and release support</li>
+              <li data-i18n="agency_1_c">Empty container control and return coordination</li>
+            </ul>
+          </div>
+          <div class="glass agency-card">
+            <span class="eyebrow" data-i18n="agency_2_eye">VESSEL HUSBANDRY</span>
+            <h3 data-i18n="agency_2_t">Port-Call Operations</h3>
+            <p data-i18n="agency_2_p">Arrival, sailing, and local formalities coordinated through a 24/7 operations desk.</p>
+            <ul>
+              <li data-i18n="agency_2_a">Pilotage, berthing, and terminal coordination</li>
+              <li data-i18n="agency_2_b">PDA/FDA accounts and statement-of-facts support</li>
+              <li data-i18n="agency_2_c">Port, customs, immigration, and authority liaison</li>
+            </ul>
+          </div>
+          <div class="glass agency-card">
+            <span class="eyebrow" data-i18n="agency_3_eye">CREW &amp; PEOPLE SUPPORT</span>
+            <h3 data-i18n="agency_3_t">Crew Change &amp; Meet &amp; Greet</h3>
+            <p data-i18n="agency_3_p">Local attendance for vessel crews and marine project teams.</p>
+            <ul>
+              <li data-i18n="agency_3_a">Crew change and airport/port meet &amp; greet</li>
+              <li data-i18n="agency_3_b">Shore passes and immigration coordination</li>
+              <li data-i18n="agency_3_c">Medical assistance and local transport</li>
+            </ul>
+          </div>
+          <div class="glass agency-card">
+            <span class="eyebrow" data-i18n="agency_4_eye">VESSEL SUPPLY</span>
+            <h3 data-i18n="agency_4_t">Bunkering &amp; Ship Stores</h3>
+            <p data-i18n="agency_4_p">Coordinated vessel requirements, subject to confirmed port scope and supplier availability.</p>
+            <ul>
+              <li data-i18n="agency_4_a">Bunkering and lubricants coordination</li>
+              <li data-i18n="agency_4_b">Provisions, fresh water, and ship spares delivery</li>
+              <li data-i18n="agency_4_c">Cash to Master and port-service coordination</li>
+            </ul>
+          </div>
+        </div>
+        <div class="eyebrow" data-i18n="agency_ports_eye">SEVEN EGYPTIAN PORTS COVERAGE MATRIX</div>
+        <div class="port-grid">
+          <div class="glass port-card"><h3 data-i18n="port_alex_t">Alexandria</h3><p data-i18n="port_alex_p">Mediterranean FCL/LCL, customs clearance, warehousing, and international freight coordination.</p></div>
+          <div class="glass port-card"><h3 data-i18n="port_dekheila_t">El Dekheila</h3><p data-i18n="port_dekheila_p">Bulk, breakbulk, project cargo, and industrial port operations.</p></div>
+          <div class="glass port-card"><h3 data-i18n="port_damietta_t">Damietta</h3><p data-i18n="port_damietta_p">Container, reefer, feeder, and export-focused cargo handling.</p></div>
+          <div class="glass port-card"><h3 data-i18n="port_portsaid_t">Port Said</h3><p data-i18n="port_portsaid_p">Suez Canal gateway, transshipment, and feeder-vessel coordination.</p></div>
+          <div class="glass port-card"><h3 data-i18n="port_sokhna_t">Ain Sokhna</h3><p data-i18n="port_sokhna_p">Asia/Gulf maritime gateway, FCL/LCL, and inland distribution.</p></div>
+          <div class="glass port-card"><h3 data-i18n="port_suez_t">Suez</h3><p data-i18n="port_suez_p">Canal-zone port-call coordination, cargo operations, and local formalities.</p></div>
+          <div class="glass port-card"><h3 data-i18n="port_safaga_t">Safaga</h3><p data-i18n="port_safaga_p">Red Sea gateway for breakbulk/OOG and GCC overland corridors.</p></div>
+        </div>
+        <div class="glass compliance-box">
+          <span class="eyebrow" data-i18n="acid_eye">ACID / NAFEZA PRE-ARRIVAL COMPLIANCE</span>
+          <h2 style="font-family:var(--font-display); margin-bottom:10px;" data-i18n="acid_t">Quick-Reference Import Checklist</h2>
+          <p style="color:var(--text-soft); margin-bottom:16px;" data-i18n="acid_p">Prepare and align these items before loading to reduce ACID and customs exceptions.</p>
+          <ul class="compliance-list">
+            <li data-i18n="acid_1">ACID Number / importer registration</li>
+            <li data-i18n="acid_2">Commercial Invoice</li>
+            <li data-i18n="acid_3">Packing List</li>
+            <li data-i18n="acid_4">Bill of Lading / AWB</li>
+            <li data-i18n="acid_5">Certificate of Origin</li>
+            <li data-i18n="acid_6">HS Code alignment across documents</li>
+            <li data-i18n="acid_7">CargoX document exchange where applicable</li>
+          </ul>
+        </div>
+      </div>
+    </section>
 
     <!-- =========================================================
          PAGE 1: 01 COMPANY + INTERNAL COMMAND SYNC + FIELD PROOF
@@ -621,14 +669,41 @@
       <div class="container">
         <div class="subpage-header">
           <div class="eyebrow">01 — INTERNAL ARCHITECTURE &amp; GOVERNANCE</div>
-          <h1 data-i18n="comp_h1">Synchronized Internal Command Since 2016</h1>
+          <h1 data-i18n="comp_h1">Unified Operations Team Since 2016</h1>
           <p data-i18n="comp_sub">Why SLS never drops the baton between sales, customs, and port gates: every internal department operates inside one live chain of command.</p>
         </div>
 
-        <!-- Synchronized Internal Relationships Diagram -->
+        <div class="split-grid" style="margin-bottom:34px;">
+          <div class="glass editorial-box">
+            <span class="eyebrow" data-i18n="company_profile_eye">COMPANY PROFILE • EST. 2016</span>
+            <h2 data-i18n="company_profile_title">A Shipping Agency Built Around Accountable Execution</h2>
+            <p data-i18n="company_profile_p">Smart Logistics Solutions (SLS) is an Egyptian shipping agency specializing in global container, bulk, breakbulk, sea, air, land, customs, and port-call services.</p>
+            <p data-i18n="company_mission_p">SLS serves as an agent for multiple shipping lines and NVOCC partners, coordinating route availability, documents, cargo operations, and delivery details with overseas agents.</p>
+            <a class="btn btn-ghost" href="../website/assets/sls-company-profile.pdf" download data-i18n="company_profile_download">DOWNLOAD COMPANY PROFILE (PDF) →</a>
+          </div>
+          <div class="glass editorial-box">
+            <span class="eyebrow" data-i18n="company_contact_eye">ALEXANDRIA OPERATIONS DESK</span>
+            <h2 data-i18n="company_contact_title">Verified Company Details</h2>
+            <div style="display:grid; gap:12px; margin-top:18px;">
+              <div><small style="color:var(--text-dim);" data-i18n="company_address_label">ADDRESS</small><strong style="display:block;" data-i18n="company_address">142 Galal Eldesoky St., Office 4, Alexandria, Egypt</strong></div>
+              <div><small style="color:var(--text-dim);" data-i18n="company_phone_label">PHONE / FAX</small><strong style="display:block;" data-i18n="company_phone">(+2) 03 4049232 / 3</strong></div>
+              <div><small style="color:var(--text-dim);" data-i18n="company_email_label">EMAIL</small><strong style="display:block;" data-i18n="company_email">info@sls-eg.com • waziz@sls-eg.com</strong></div>
+              <div><small style="color:var(--text-dim);" data-i18n="company_web_label">WEBSITE</small><strong style="display:block;" data-i18n="company_web">www.sls-eg.com</strong></div>
+              <div><small style="color:var(--text-dim);" data-i18n="company_whatsapp_label">WHATSAPP OPS</small><strong style="display:block;" data-i18n="company_whatsapp">+20 1280203030 • +20 1004194143</strong></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass" style="padding:26px; margin-bottom:34px;">
+          <span class="eyebrow" data-i18n="ports_eye">EGYPTIAN PORT COVERAGE</span>
+          <h2 style="font-family:var(--font-display); margin-bottom:12px;" data-i18n="ports_title">Seven Egyptian Gateways</h2>
+          <p style="color:var(--text-soft);" data-i18n="ports_desc">Alexandria, El Dekheila, Damietta, Port Said, Ain Sokhna, Suez, and Safaga—coordinated through a 24/7 port-call desk, with 14–21 free-day options where carrier terms allow.</p>
+        </div>
+
+        <!-- Unified Internal Relationships Diagram -->
         <div class="glass sync-box">
           <span class="eyebrow" style="margin-bottom:8px;">INTERNAL RELATIONSHIPS • ZERO DISCONNECT</span>
-          <h2 style="font-family:var(--font-display);" data-i18n="sync_title">How Our Internal Units Synchronize Around Your Shipment</h2>
+          <h2 style="font-family:var(--font-display);" data-i18n="sync_title">One Operations File. Three Coordinated Teams.</h2>
 
           <div class="sync-grid">
             <div class="sync-diagram">
@@ -636,7 +711,7 @@
               <div class="sync-nodes">
                 <div class="sync-node active" onclick="selectSyncUnit(0, this)">
                   <small>UNIT 01</small>
-                  <strong>Cairo HQ &amp; Key Accounts</strong>
+                  <strong>Alexandria HQ &amp; Key Accounts</strong>
                 </div>
                 <div class="sync-node" onclick="selectSyncUnit(1, this)">
                   <small>UNIT 02</small>
@@ -651,7 +726,7 @@
 
             <div style="padding:22px; border-radius:14px; background:rgba(255,255,255,0.03); border:1px solid var(--glass-border);" id="syncDetail">
               <span style="font-family:var(--font-mono); font-size:10px; color:var(--ice); letter-spacing:0.12em;" id="syncTag">UNIT 01 • STRATEGIC OVERSIGHT</span>
-              <h3 style="font-family:var(--font-display); font-size:20px; margin:8px 0;" id="syncHead">Cairo HQ &amp; Executive Key Accounts</h3>
+              <h3 style="font-family:var(--font-display); font-size:20px; margin:8px 0;" id="syncHead">Alexandria HQ &amp; Executive Key Accounts</h3>
               <p style="font-size:14px; color:var(--text-soft);" id="syncDesc">
                 Owns commercial alignment, overseas agent coordination, carrier contract rates, and executive reporting—ensuring clients speak to one decision-maker, not five disconnected clerks.
               </p>
@@ -659,150 +734,49 @@
           </div>
         </div>
 
-        <!-- Real Operational Proof Slots (Replaces Unsplash) -->
+        <!-- Operational Proof Slots -->
         <div class="eyebrow">FIELD VERIFICATION • REAL OPERATIONS</div>
         <div class="proof-grid">
           <div class="glass proof-card">
             <div class="proof-frame">
-              <img src="https://images.unsplash.com/photo-1578575437130-527eed3abbec?auto=format&amp;fit=crop&amp;w=1200&amp;q=84" alt="Illustrative container port operations" loading="lazy">
+              <img src="../website/assets/services/port-operations.webp" alt="Container and port operations" loading="lazy">
               <div class="proof-frame-copy">
-                <strong style="font-family:var(--font-display);">Alexandria &amp; Sokhna Port Gates</strong>
+                <strong style="font-family:var(--font-display);">Alexandria &amp; Egyptian Gateways</strong>
                 <span style="display:block;font-size:12px; color:#e2e8f0;">On-ground customs supervision</span>
               </div>
             </div>
-            <p style="font-size:12.5px; color:var(--text-soft);">Illustrative preview of container inspection and port clearance operations. Replace with verified company photography when available.</p>
+            <p style="font-size:12.5px; color:var(--text-soft);">Port-side handling and customs coordination across Egyptian gateways.</p>
           </div>
           <div class="glass proof-card">
             <div class="proof-frame">
-              <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&amp;fit=crop&amp;w=1200&amp;q=84" alt="Illustrative logistics warehouse operations" loading="lazy">
+              <img src="../website/assets/services/warehouse.webp" alt="Logistics warehouse and cargo handling" loading="lazy">
               <div class="proof-frame-copy">
-                <strong style="font-family:var(--font-display);">Cairo Operations Command</strong>
+                <strong style="font-family:var(--font-display);">Alexandria Operations Desk</strong>
                 <span style="display:block;font-size:12px; color:#e2e8f0;">ACID &amp; NAFEZA pre-arrival desk</span>
               </div>
             </div>
-            <p style="font-size:12.5px; color:var(--text-soft);">Illustrative preview of warehouse and dispatch operations. Replace with authorized office and team photography later.</p>
+            <p style="font-size:12.5px; color:var(--text-soft);">Warehouse, palletizing, inventory, and inland dispatch coordination.</p>
           </div>
           <div class="glass proof-card">
             <div class="proof-frame">
-              <img src="https://images.unsplash.com/photo-1565793298595-6a879b1d9492?auto=format&amp;fit=crop&amp;w=1200&amp;q=84" alt="Illustrative industrial logistics execution" loading="lazy">
+              <img src="../website/assets/services/project-cargo.webp" alt="Industrial project cargo operations" loading="lazy">
               <div class="proof-frame-copy">
                 <strong style="font-family:var(--font-display);">Documented Execution Proof</strong>
                 <span style="display:block;font-size:12px; color:#e2e8f0;">Redacted B/L &amp; Project Handovers</span>
               </div>
             </div>
-            <p style="font-size:12.5px; color:var(--text-soft);">Illustrative industrial and project-cargo visual. Verified loading and handover photos will replace this stock preview.</p>
+            <p style="font-size:12.5px; color:var(--text-soft);">Heavy-lift, out-of-gauge, and project-cargo planning for industrial operations.</p>
           </div>
         </div>
 
         <div class="glass shared-success-banner">
           <div>
-            <span class="eyebrow" style="margin-bottom:10px;">05 — SHARED SUCCESS DOCTRINE</span>
+            <span class="eyebrow" style="margin-bottom:10px;" data-i18n="commitment_eye">OUR COMMITMENT</span>
             <div class="quote-serif" data-i18n="shared_quote">
               “Your cargo carries your market reputation. When we assume command of a trade lane, your deadlines and commercial risks become our own.”
             </div>
           </div>
-          <button class="btn btn-primary" onclick="openQuote()" data-i18n="partner_btn">INITIATE BRIEFING →</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- =========================================================
-         PAGE 2: LEADERSHIP (WALEED AZIZ + AUDIO BRIEFING + SIGNATURE)
-         ========================================================= -->
-    <section class="page-view" id="page-leadership">
-      <div class="container">
-        <div class="subpage-header">
-          <div class="eyebrow">02 — EXECUTIVE LEADERSHIP</div>
-          <h1 data-i18n="lead_h1">Waleed Aziz — The Vision Behind SLS</h1>
-          <p data-i18n="lead_sub">Replacing fragmented shipping habits with disciplined corporate governance and accountable leadership.</p>
-        </div>
-
-        <div class="leader-grid">
-          <div class="glass portrait-vault">
-            <div class="corner-mark cm-tl"></div><div class="corner-mark cm-tr"></div>
-            <div class="corner-mark cm-bl"></div><div class="corner-mark cm-br"></div>
-
-            <div class="portrait-stage">
-              <div class="orbit-ring"></div>
-              <div class="orbit-ring-2"></div>
-              <div class="portrait-avatar">
-                <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;">
-                  <svg width="86" height="86" viewBox="0 0 80 80" fill="none">
-                    <circle cx="40" cy="28" r="14" stroke="#dfb277" stroke-width="1.4" opacity="0.88"/>
-                    <path d="M16 66C16 52.7 26.7 44 40 44C53.3 44 64 52.7 64 66" stroke="#dfb277" stroke-width="1.4" opacity="0.88"/>
-                  </svg>
-                  <span style="font-family:var(--font-mono); font-size:9px; color:var(--gold); letter-spacing:0.16em;">EXECUTIVE PORTRAIT</span>
-                </div>
-              </div>
-              <div class="portrait-badge-bottom">
-                <div>
-                  <strong style="display:block; font-family:var(--font-display); font-size:15px;">Waleed Aziz</strong>
-                  <span style="font-family:var(--font-mono); font-size:10px; color:var(--gold); letter-spacing:0.1em;">FOUNDER &amp; CEO • SLS</span>
-                </div>
-                <span style="font-family:var(--font-mono); font-size:10px; color:var(--ice); border:1px solid rgba(125,211,252,0.3); padding:4px 8px; border-radius:6px;">EST. 2016</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="glass editorial-box">
-            <div class="quote-serif" style="font-size:25px; margin-bottom:18px; color:var(--gold);" data-i18n="lead_quote">
-              “Scale means nothing without discipline. True logistics leadership is proven when the most complex shipment arrives silently, cleanly, and right on schedule.”
-            </div>
-            <p data-i18n="lead_bio1">
-              Waleed Aziz founded Smart Logistics Solutions in 2016 to build an Egyptian logistics institution operating with multinational rigor across every freight mode—sea, air, overland, and specialized project cargo.
-            </p>
-
-            <!-- Executive Voice Briefing Player (Replaces Robotic Web Speech API) -->
-            <div class="audio-briefing" id="audioPlayer">
-              <button class="play-circle" id="playBtn" onclick="toggleBriefing()">▶</button>
-              <div style="min-width:170px;">
-                <strong style="display:block; font-size:13px;" data-i18n="audio_title">Executive Voice Briefing (0:30)</strong>
-                <span style="font-family:var(--font-mono); font-size:10px; color:var(--gold);" id="audioSub">WALEED AZIZ • LEADERSHIP NOTE</span>
-              </div>
-              <div class="wave-bars">
-                <span class="wave-bar"></span><span class="wave-bar"></span><span class="wave-bar"></span><span class="wave-bar"></span>
-                <span class="wave-bar"></span><span class="wave-bar"></span><span class="wave-bar"></span><span class="wave-bar"></span>
-                <span class="wave-bar"></span><span class="wave-bar"></span><span class="wave-bar"></span><span class="wave-bar"></span>
-                <span class="wave-bar"></span><span class="wave-bar"></span><span class="wave-bar"></span><span class="wave-bar"></span>
-              </div>
-            </div>
-
-            <div class="timeline-list">
-              <div class="tl-item">
-                <div class="tl-year">2016 — INSTITUTIONAL LAUNCH</div>
-                <strong class="interactive-word">Founding of Smart Logistics Solutions</strong>
-                <p style="font-size:13px; margin:4px 0 0;">Established Cairo &amp; Alexandria command linking Egyptian industry to global sea &amp; air networks.</p>
-              </div>
-              <div class="tl-item">
-                <div class="tl-year">2019–2022 — FULL-SPECTRUM EXPANSION</div>
-                <strong class="interactive-word">5 Egyptian Gateways &amp; Specialized Divisions</strong>
-                <p style="font-size:13px; margin:4px 0 0;">Expanded into Reefer Cold Chain, Dangerous Goods, Heavy OOG Projects, and GCC overland corridors.</p>
-              </div>
-              <div class="tl-item">
-                <div class="tl-year">PRESENT — GLOBAL ENTERPRISE ERA</div>
-                <strong class="interactive-word">5-Continent Network &amp; Digital Clarity</strong>
-                <p style="font-size:13px; margin:4px 0 0;">Directing multi-continent trade corridors backed by modern tracking &amp; compliance workflows.</p>
-              </div>
-            </div>
-
-            <div class="signature-block">
-              <div>
-                <svg class="sig-svg" viewBox="0 0 280 80">
-                  <defs>
-                    <linearGradient id="sigGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                      <stop offset="0%" stop-color="#ffffff" /><stop offset="55%" stop-color="#dfb277" /><stop offset="100%" stop-color="#eb6b2d" />
-                    </linearGradient>
-                  </defs>
-                  <path class="sig-path" d="M18,52 C24,22 30,18 32,52 C36,34 42,20 46,52 C52,32 58,14 66,46 C72,38 78,48 84,42 C88,38 92,48 98,42 C104,22 108,16 105,46 C110,44 116,36 122,42 C128,48 134,34 140,42 C146,48 156,14 162,48 M174,48 C182,16 190,14 196,48 M178,36 L196,34 M204,36 L220,34 L204,48 L222,46 M228,36 L230,47 M228,27 L230,28 M236,36 L252,34 L236,48 L256,46 C262,45 268,42 272,38" />
-                  <path class="sig-path" d="M22,63 C88,58 175,57 260,60" style="stroke-width:1.4; opacity:0.65;" />
-                </svg>
-                <div style="font-family:var(--font-mono); font-size:10px; color:var(--text-dim); letter-spacing:0.14em;">
-                  SIGNED: WALEED AZIZ — FOUNDER &amp; CEO, SLS
-                </div>
-              </div>
-              <button class="btn btn-ghost" onclick="goToPage('impact')">EXTERNAL ALLIANCES &amp; IMPACT →</button>
-            </div>
-          </div>
+          <button class="btn btn-primary" onclick="openQuote()" data-i18n="partner_btn">REQUEST A QUOTE →</button>
         </div>
       </div>
     </section>
@@ -819,10 +793,10 @@
         </div>
 
         <div class="kpi-row">
-          <div class="glass kpi-card"><div class="kpi-num">6,000+</div><div style="font-size:13px; color:var(--text-soft);">Operations Executed Since 2016*</div></div>
-          <div class="glass kpi-card"><div class="kpi-num">20+</div><div style="font-size:13px; color:var(--text-soft);">Active Global Trade Corridors</div></div>
-          <div class="glass kpi-card"><div class="kpi-num">5 Hubs</div><div style="font-size:13px; color:var(--text-soft);">Alexandria • Sokhna • Damietta • Cairo • Safaga</div></div>
-          <div class="glass kpi-card"><div class="kpi-num">All Modes</div><div style="font-size:13px; color:var(--text-soft);">Sea, Air, Land, Reefer, DG &amp; OOG</div></div>
+          <div class="glass kpi-card"><div class="kpi-num">≈6,000*</div><div style="font-size:13px; color:var(--text-soft);" data-i18n="kpi_ops">Estimated Operations Since 2016</div></div>
+          <div class="glass kpi-card"><div class="kpi-num" data-i18n="kpi_ports_num">7 Ports</div><div style="font-size:13px; color:var(--text-soft);" data-i18n="kpi_ports">Alexandria • El Dekheila • Damietta • Port Said • Ain Sokhna • Suez • Safaga</div></div>
+          <div class="glass kpi-card"><div class="kpi-num" data-i18n="kpi_desk_num">24/7</div><div style="font-size:13px; color:var(--text-soft);" data-i18n="kpi_desk">Port-Call &amp; Operations Desk</div></div>
+          <div class="glass kpi-card"><div class="kpi-num" data-i18n="kpi_modes_num">All Modes</div><div style="font-size:13px; color:var(--text-soft);" data-i18n="kpi_modes">Sea, Air, Land, Customs, Reefer &amp; Project Cargo</div></div>
         </div>
 
         <!-- External Relationships Matrix -->
@@ -830,8 +804,8 @@
         <div class="eco-grid" style="margin-bottom:34px;">
           <div class="glass eco-card">
             <span style="font-family:var(--font-mono); font-size:10px; color:var(--gold);">01 • OVERSEAS NETWORK</span>
-            <h3 style="font-family:var(--font-display); margin:8px 0;">5-Continent Partner Agencies</h3>
-            <p style="font-size:13px; color:var(--text-soft);">Vetted origin agents handling factory pickup, export clearance, and LCL consolidation at source.</p>
+            <h3 style="font-family:var(--font-display); margin:8px 0;" data-i18n="eco1_t">Overseas Partner Agencies</h3>
+            <p style="font-size:13px; color:var(--text-soft);" data-i18n="eco1_p">Origin agents supporting factory pickup, export clearance, and LCL consolidation at source.</p>
             <div class="eco-badges">
               <span class="eco-pill">SHANGHAI • BUSAN</span>
               <span class="eco-pill">ROTTERDAM • HAMBURG</span>
@@ -842,65 +816,65 @@
 
           <div class="glass eco-card">
             <span style="font-family:var(--font-mono); font-size:10px; color:var(--ice);">02 • CARRIER &amp; AIRLINE ACCESS</span>
-            <h3 style="font-family:var(--font-display); margin:8px 0;">Multi-Carrier Space Allocation</h3>
-            <p style="font-size:13px; color:var(--text-soft);">Direct booking agility across Tier-1 ocean lines &amp; air freighters (ready for verified partner logos).</p>
+            <h3 style="font-family:var(--font-display); margin:8px 0;" data-i18n="eco2_t">Multi-Carrier Space Allocation</h3>
+            <p style="font-size:13px; color:var(--text-soft);" data-i18n="eco2_p">Direct booking agility across Tier-1 ocean lines, NVOCC partners, and cargo airlines.</p>
             <div class="eco-badges">
               <span class="eco-pill">CONTAINER LINES (FCL)</span>
               <span class="eco-pill">BREAKBULK &amp; RO-RO</span>
               <span class="eco-pill">CARGO AIRLINES</span>
-              <span class="eco-pill">VERIFIED PARTNER SLOTS</span>
+              <span class="eco-pill" data-i18n="eco2_badge4">DIRECT LINER &amp; NVOCC ACCESS</span>
             </div>
           </div>
 
           <div class="glass eco-card">
             <span style="font-family:var(--font-mono); font-size:10px; color:var(--copper);">03 • REGULATORY HARMONY</span>
-            <h3 style="font-family:var(--font-display); margin:8px 0;">Egyptian Trade Authorities</h3>
-            <p style="font-size:13px; color:var(--text-soft);">Daily operational fluency across Egypt's mandatory digital trade and inspection frameworks.</p>
+            <h3 style="font-family:var(--font-display); margin:8px 0;" data-i18n="eco3_t">Egyptian Trade Authorities</h3>
+            <p style="font-size:13px; color:var(--text-soft);" data-i18n="eco3_p">Operational coordination across Egypt's digital trade and inspection frameworks.</p>
             <div class="eco-badges">
-              <span class="eco-pill">NAFEZA PLATFORM</span>
-              <span class="eco-pill">ACID PRE-CLEARANCE</span>
-              <span class="eco-pill">EGYPTIAN CUSTOMS</span>
-              <span class="eco-pill">GOEIC INSPECTION</span>
+              <span class="eco-pill" data-i18n="eco3_badge1">NAFEZA PLATFORM</span>
+              <span class="eco-pill" data-i18n="eco3_badge2">ACID PRE-CLEARANCE</span>
+              <span class="eco-pill" data-i18n="eco3_badge3">EGYPTIAN CUSTOMS</span>
+              <span class="eco-pill" data-i18n="eco3_badge4">GOEIC INSPECTION</span>
             </div>
           </div>
         </div>
 
         <div class="filter-bar">
-          <button class="filter-btn active" onclick="filterCases('all', this)">ALL CASE FILES</button>
-          <button class="filter-btn" onclick="filterCases('sea', this)">OCEAN &amp; HEAVY PROJECT</button>
-          <button class="filter-btn" onclick="filterCases('air', this)">AIR &amp; COLD CHAIN</button>
-          <button class="filter-btn" onclick="filterCases('customs', this)">MULTIMODAL &amp; ACID</button>
+          <button class="filter-btn active" onclick="filterCases('all', this)" data-i18n="case_filter_all">ALL CASE FILES</button>
+          <button class="filter-btn" onclick="filterCases('sea', this)" data-i18n="case_filter_sea">OCEAN &amp; HEAVY PROJECT</button>
+          <button class="filter-btn" onclick="filterCases('air', this)" data-i18n="case_filter_air">AIR &amp; COLD CHAIN</button>
+          <button class="filter-btn" onclick="filterCases('customs', this)" data-i18n="case_filter_customs">MULTIMODAL &amp; ACID</button>
         </div>
 
         <div class="cases-grid" id="casesGrid">
           <div class="glass case-card" data-cat="sea">
             <div>
-              <span class="case-tag">CASE 01 • SHANGHAI → AIN SOKHNA • PROJECT OOG</span>
-              <h3 class="interactive-word" style="margin:10px 0;">Heavy Industrial Plant Deployment</h3>
-              <p style="font-size:13px; color:var(--text-soft);">Flat Rack &amp; Low-Bed multimodal execution for oversized factory turbines to 10th of Ramadan Industrial City.</p>
+              <span class="case-tag" data-i18n="case1_tag">CASE 01 • SHANGHAI → AIN SOKHNA • PROJECT OOG</span>
+              <h3 class="interactive-word" style="margin:10px 0;" data-i18n="case1_t">Heavy Industrial Plant Deployment</h3>
+              <p style="font-size:13px; color:var(--text-soft);" data-i18n="case1_p">Flat Rack &amp; Low-Bed multimodal execution for oversized factory turbines to 10th of Ramadan Industrial City.</p>
             </div>
             <div style="border-top:1px solid rgba(255,255,255,0.1); padding-top:14px; font-family:var(--font-mono); font-size:11px; color:var(--gold);">
-              RESULT: ZERO DEMURRAGE • DELIVERED ON COMMISSIONING DATE
+              <span data-i18n="case1_result">RESULT: ZERO DEMURRAGE • DELIVERED ON COMMISSIONING DATE</span>
             </div>
           </div>
           <div class="glass case-card" data-cat="air">
             <div>
-              <span class="case-tag">CASE 02 • FRANKFURT → CAIRO • AIR &amp; TEMP-CONTROLLED</span>
-              <h3 class="interactive-word" style="margin:10px 0;">Priority Pharma &amp; Precision Spares</h3>
-              <p style="font-size:13px; color:var(--text-soft);">Express air consolidation with active thermal monitoring and pre-cleared customs release at Cairo Air Cargo.</p>
+              <span class="case-tag" data-i18n="case2_tag">CASE 02 • FRANKFURT → CAIRO • AIR &amp; TEMP-CONTROLLED</span>
+              <h3 class="interactive-word" style="margin:10px 0;" data-i18n="case2_t">Priority Pharma &amp; Precision Spares</h3>
+              <p style="font-size:13px; color:var(--text-soft);" data-i18n="case2_p">Express air consolidation with active thermal monitoring and pre-cleared customs release at Cairo Air Cargo.</p>
             </div>
             <div style="border-top:1px solid rgba(255,255,255,0.1); padding-top:14px; font-family:var(--font-mono); font-size:11px; color:var(--ice);">
-              RESULT: 48-HOUR RUNWAY-TO-FACILITY HANDOVER
+              <span data-i18n="case2_result">RESULT: 48-HOUR RUNWAY-TO-FACILITY HANDOVER</span>
             </div>
           </div>
           <div class="glass case-card" data-cat="customs">
             <div>
-              <span class="case-tag">CASE 03 • ROTTERDAM &amp; JEDDAH → ALEXANDRIA / SAFAGA</span>
-              <h3 class="interactive-word" style="margin:10px 0;">Multi-Corridor Sea + GCC Land Flow</h3>
-              <p style="font-size:13px; color:var(--text-soft);">Synchronized European FCL imports and Safaga overland trucking backed by automated NAFEZA/ACID auditing.</p>
+              <span class="case-tag" data-i18n="case3_tag">CASE 03 • ROTTERDAM &amp; JEDDAH → ALEXANDRIA / SAFAGA</span>
+              <h3 class="interactive-word" style="margin:10px 0;" data-i18n="case3_t">Multi-Corridor Sea + GCC Land Flow</h3>
+              <p style="font-size:13px; color:var(--text-soft);" data-i18n="case3_p">Synchronized European FCL imports and Safaga overland trucking backed by automated NAFEZA/ACID auditing.</p>
             </div>
             <div style="border-top:1px solid rgba(255,255,255,0.1); padding-top:14px; font-family:var(--font-mono); font-size:11px; color:var(--copper);">
-              RESULT: 35% FASTER TERMINAL TURNAROUND
+              <span data-i18n="case3_result">RESULT: 35% FASTER TERMINAL TURNAROUND</span>
             </div>
           </div>
         </div>
@@ -908,12 +882,12 @@
     </section>
 
     <!-- =========================================================
-         PAGE 4: 7-STAGE CONTROL BLUEPRINT + CRISIS SHIELD + 10 DIVISIONS
+         PAGE 4: 7-STAGE CONTROL BLUEPRINT + CRISIS SHIELD + 11 DIVISIONS
          ========================================================= -->
     <section class="page-view" id="page-capabilities">
       <div class="container">
         <div class="subpage-header">
-          <div class="eyebrow">04 — SHIPMENT MASTERY &amp; CAPABILITIES</div>
+          <div class="eyebrow" data-i18n="cap_eye">04 — SERVICES &amp; TOOLS</div>
           <h1 data-i18n="cap_h1">How SLS Commands Every Mile—Even Under Pressure</h1>
           <p data-i18n="cap_sub">Click any of the 7 lifecycle stages below to inspect how SLS neutralizes operational risks before they ever reach your balance sheet.</p>
         </div>
@@ -947,7 +921,7 @@
               </p>
             </div>
             <div class="diag-panel diag-sls">
-              <span style="font-family:var(--font-mono); font-size:10px; color:var(--emerald); letter-spacing:0.12em;">SLS SOVEREIGN CONTROL PROTOCOL</span>
+              <span style="font-family:var(--font-mono); font-size:10px; color:var(--emerald); letter-spacing:0.12em;" data-i18n="execution_standard">SLS EXECUTION STANDARD</span>
               <h4 style="margin:8px 0;" id="stSlsTitle">Origin Agent Inspection &amp; 72h Pre-Gate Audit</h4>
               <p style="font-size:13.5px; color:var(--text-soft);" id="stSlsDesc">
                 Our overseas partner verifies cargo readiness, weight, and draft B/L against Egyptian customs rules before cargo even leaves the supplier floor.
@@ -962,33 +936,34 @@
           <div class="glass crisis-card">
             <span style="font-family:var(--font-mono); font-size:10px; color:var(--copper);">PROTOCOL A • ROUTE DISRUPTION</span>
             <h4>Multi-Port Redundancy</h4>
-            <p style="font-size:13px; color:var(--text-soft);">Rapid cargo diversion across Alexandria, Sokhna, Damietta, or Safaga when maritime schedules shift unexpectedly.</p>
+            <p style="font-size:13px; color:var(--text-soft);" data-i18n="crisis1_p">Rapid cargo diversion across Alexandria, Port Said, Ain Sokhna, Damietta, or Safaga when maritime schedules shift unexpectedly.</p>
           </div>
           <div class="glass crisis-card">
             <span style="font-family:var(--font-mono); font-size:10px; color:var(--ice);">PROTOCOL B • URGENT DEADLINES</span>
             <h4>Sea-to-Air Split Uplift</h4>
-            <p style="font-size:13px; color:var(--text-soft);">Detaching critical components onto Cairo Air Cargo express flights to keep industrial assembly lines running.</p>
+            <p style="font-size:13px; color:var(--text-soft);" data-i18n="crisis2_p">Coordinate critical components onto Cairo Air Cargo express flights to keep industrial assembly lines running.</p>
           </div>
           <div class="glass crisis-card">
             <span style="font-family:var(--font-mono); font-size:10px; color:var(--gold);">PROTOCOL C • DEMURRAGE SHIELD</span>
             <h4>Pre-Arrival Detention Control</h4>
-            <p style="font-size:13px; color:var(--text-soft);">Negotiated container free-time extensions and pre-cleared NAFEZA files to eliminate costly port storage penalties.</p>
+            <p style="font-size:13px; color:var(--text-soft);" data-i18n="crisis3_p">Coordinate container free-time terms and pre-arrival NAFEZA files to reduce avoidable port storage costs.</p>
           </div>
         </div>
 
-        <!-- All 10 Divisions -->
+        <!-- All Divisions -->
         <div class="cap-layout">
           <div class="srv-list">
-            <button class="srv-btn active" onclick="selectService(0, this)"><small>01 • SEA</small>Ocean Freight (FCL / LCL / Bulk)</button>
-            <button class="srv-btn" onclick="selectService(1, this)"><small>02 • AIR</small>Air Freight (Express &amp; Charter)</button>
-            <button class="srv-btn" onclick="selectService(2, this)"><small>03 • LAND</small>Overland &amp; GCC Trucking</button>
-            <button class="srv-btn" onclick="selectService(3, this)"><small>04 • MULTIMODAL</small>Sea-Air &amp; Sea-Land Combined</button>
-            <button class="srv-btn" onclick="selectService(4, this)"><small>05 • COLD CHAIN</small>Reefer &amp; Temperature-Controlled</button>
-            <button class="srv-btn" onclick="selectService(5, this)"><small>06 • HEAVY</small>Project, Breakbulk &amp; OOG</button>
-            <button class="srv-btn" onclick="selectService(6, this)"><small>07 • HAZMAT</small>Dangerous Goods (IMO / IATA)</button>
-            <button class="srv-btn" onclick="selectService(7, this)"><small>08 • CUSTOMS</small>ACID, NAFEZA &amp; Compliance</button>
-            <button class="srv-btn" onclick="selectService(8, this)"><small>09 • STORAGE</small>Bonded Warehousing &amp; Packing</button>
-            <button class="srv-btn" onclick="selectService(9, this)"><small>10 • TURNKEY</small>DDP Door-to-Door &amp; Insurance</button>
+            <button class="srv-btn active" onclick="selectService(0, this)"><small>01 • SEA</small><span>Ocean Freight (FCL / LCL / Bulk)</span></button>
+            <button class="srv-btn" onclick="selectService(1, this)"><small>02 • AIR</small><span>Air Freight (Express &amp; Charter)</span></button>
+            <button class="srv-btn" onclick="selectService(2, this)"><small>03 • LAND</small><span>Overland &amp; GCC Trucking</span></button>
+            <button class="srv-btn" onclick="selectService(3, this)"><small>04 • MULTIMODAL</small><span>Sea-Air &amp; Sea-Land Combined</span></button>
+            <button class="srv-btn" onclick="selectService(4, this)"><small>05 • COLD CHAIN</small><span>Reefer &amp; Temperature-Controlled</span></button>
+            <button class="srv-btn" onclick="selectService(5, this)"><small>06 • HEAVY</small><span>Project, Breakbulk &amp; OOG</span></button>
+            <button class="srv-btn" onclick="selectService(6, this)"><small>07 • HAZMAT</small><span>Dangerous Goods (IMO / IATA)</span></button>
+            <button class="srv-btn" onclick="selectService(7, this)"><small>08 • CUSTOMS</small><span>ACID, NAFEZA &amp; Compliance</span></button>
+            <button class="srv-btn" onclick="selectService(8, this)"><small>09 • STORAGE</small><span>Bonded Warehousing &amp; Packing</span></button>
+            <button class="srv-btn" onclick="selectService(9, this)"><small>10 • TURNKEY</small><span>DDP Door-to-Door &amp; Insurance</span></button>
+            <button class="srv-btn" onclick="selectService(10, this)"><small>11 • VESSEL AGENCY</small><span>Shipping Agencies &amp; Vessel Husbandry</span></button>
           </div>
 
           <div class="glass srv-detail">
@@ -1003,7 +978,7 @@
               </div>
             </div>
             <div style="margin-top:26px;">
-              <button class="btn btn-primary" onclick="openQuote()">INITIATE DIVISION BRIEFING →</button>
+              <button class="btn btn-primary" onclick="openQuote()" data-i18n="service_quote_btn">GET A QUOTE FOR THIS SERVICE →</button>
             </div>
           </div>
         </div>
@@ -1012,52 +987,122 @@
         <div class="glass tools-dock">
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; margin-bottom:22px;">
             <div>
-              <span class="eyebrow" style="margin-bottom:4px;">CLIENT UTILITIES</span>
-              <h3 style="font-family:var(--font-display);">Demo Tracking &amp; Volumetric Estimator</h3>
+              <span class="eyebrow" style="margin-bottom:4px;" data-i18n="tools_eye">CLIENT UTILITIES</span>
+              <h3 style="font-family:var(--font-display);" data-i18n="tools_title">Shipment Status Lookup &amp; Volumetric Estimator</h3>
             </div>
             <div style="display:flex; gap:10px; flex-wrap:wrap;">
-              <input type="text" id="capTrack" class="glass-input" style="width:205px;" value="SLS-2510007">
-              <button class="btn btn-ghost" onclick="alert('Demo Preview: Shipment SLS-2510007 is IN TRANSIT via Red Sea Corridor → Ain Sokhna Port (ETA 48h).')">VERIFY DEMO STATUS</button>
+              <input type="text" id="capTrack" class="glass-input" style="width:205px;" value="SLS-2510007" data-i18n-placeholder="tracking_placeholder" placeholder="Tracking / B/L number">
+              <button class="btn btn-ghost" onclick="showShipmentStatus()" data-i18n="tools_lookup">LOOK UP STATUS</button>
             </div>
           </div>
+          <div class="status-readout" id="shipmentStatus" role="status" aria-live="polite">
+            <strong id="statusTitle"></strong>
+            <p id="statusText"></p>
+            <button class="btn btn-primary" type="button" onclick="requestLiveStatus()" data-i18n="tools_whatsapp">Request Live Status via WhatsApp</button>
+          </div>
           <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(145px, 1fr)); gap:12px; align-items:end;">
-            <div><label style="font-size:11px; color:var(--text-dim);">L (cm)</label><input type="number" id="cL" class="glass-input" value="120" oninput="calcCapCBM()"></div>
-            <div><label style="font-size:11px; color:var(--text-dim);">W (cm)</label><input type="number" id="cW" class="glass-input" value="100" oninput="calcCapCBM()"></div>
-            <div><label style="font-size:11px; color:var(--text-dim);">H (cm)</label><input type="number" id="cH" class="glass-input" value="100" oninput="calcCapCBM()"></div>
-            <div><label style="font-size:11px; color:var(--text-dim);">Qty</label><input type="number" id="cQ" class="glass-input" value="4" oninput="calcCapCBM()"></div>
+            <div><label style="font-size:11px; color:var(--text-dim);" data-i18n="length_label">L (cm)</label><input type="number" id="cL" class="glass-input" value="120" oninput="calcCapCBM()"></div>
+            <div><label style="font-size:11px; color:var(--text-dim);" data-i18n="width_label">W (cm)</label><input type="number" id="cW" class="glass-input" value="100" oninput="calcCapCBM()"></div>
+            <div><label style="font-size:11px; color:var(--text-dim);" data-i18n="height_label">H (cm)</label><input type="number" id="cH" class="glass-input" value="100" oninput="calcCapCBM()"></div>
+            <div><label style="font-size:11px; color:var(--text-dim);" data-i18n="qty_label">Qty</label><input type="number" id="cQ" class="glass-input" value="4" oninput="calcCapCBM()"></div>
+            <div><label style="font-size:11px; color:var(--text-dim);" data-i18n="unit_weight_label">Unit Weight (kg)</label><input type="number" id="cWt" class="glass-input" value="200" oninput="calcCapCBM()"></div>
             <div style="padding:12px 16px; border-radius:10px; background:rgba(125,211,252,0.08); border:1px solid rgba(125,211,252,0.28);">
-              <small style="display:block; font-size:10px; color:var(--text-soft);">VOLUME / AIR WT</small>
+              <small style="display:block; font-size:10px; color:var(--text-soft);" data-i18n="volume_air_label">VOLUME / AIR WT</small>
               <strong id="cRes" style="font-family:var(--font-mono); color:var(--ice);">4.80 CBM / 800 kg</strong>
+              <button class="btn btn-ghost" type="button" style="margin-top:10px;width:100%;" onclick="useDimensionsInQuote()" data-i18n="use_quote_btn">USE DIMENSIONS IN QUOTE →</button>
+            </div>
+          </div>
+          <div class="trade-tool-grid">
+            <div class="glass trade-tool-card">
+              <span class="eyebrow" data-i18n="acid_validator_eye">NAFEZA / ACID FORMAT CHECK</span>
+              <h3 data-i18n="acid_validator_title">ACID &amp; HS Code Readiness</h3>
+              <div class="tool-fields">
+                <input type="text" id="acidInput" class="glass-input" inputmode="numeric" maxlength="19" placeholder="19-digit ACID number" oninput="validateAcidHs()" data-i18n-placeholder="acid_placeholder">
+                <input type="text" id="hsInput" class="glass-input" inputmode="numeric" maxlength="10" placeholder="6–10 digit HS Code" oninput="validateAcidHs()" data-i18n-placeholder="hs_placeholder">
+              </div>
+              <div class="tool-result" id="validatorResult" data-i18n="validator_default">Enter your ACID number and HS Code for an indicative format check.</div>
+              <button class="btn btn-primary" type="button" style="width:100%;margin-top:12px;" onclick="useValidatorInQuote()" data-i18n="use_validator_quote">ATTACH CHECK TO QUOTE →</button>
+            </div>
+            <div class="glass trade-tool-card">
+              <span class="eyebrow" data-i18n="landed_eye">FOB / CIF FREE-TIME CHECK</span>
+              <h3 data-i18n="landed_title">Landed Cost &amp; Demurrage Exposure</h3>
+              <div class="tool-fields">
+                <input type="number" id="fobValue" class="glass-input" value="10000" min="0" oninput="calcLandedCost()" data-i18n-placeholder="fob_placeholder" placeholder="FOB Cargo Value (USD)">
+                <input type="number" id="cifValue" class="glass-input" value="11000" min="0" oninput="calcLandedCost()" data-i18n-placeholder="cif_placeholder" placeholder="CIF Supplier Offer (USD)">
+                <input type="number" id="oceanEstimate" class="glass-input" value="1800" min="0" oninput="calcLandedCost()" data-i18n-placeholder="freight_placeholder" placeholder="Sea Freight (USD)">
+                <input type="number" id="dutyRate" class="glass-input" value="5" min="0" max="100" oninput="calcLandedCost()" data-i18n-placeholder="duty_placeholder" placeholder="Duty %">
+              </div>
+              <div class="tool-fields" style="margin-top:10px;">
+                <input type="number" id="freeDays" class="glass-input" value="7" min="0" oninput="calcLandedCost()" data-i18n-placeholder="free_placeholder" placeholder="CIF Free Days">
+                <input type="number" id="portDays" class="glass-input" value="18" min="0" oninput="calcLandedCost()" data-i18n-placeholder="port_placeholder" placeholder="Expected Port Days">
+              </div>
+              <div class="tool-result" id="costCompare" data-i18n="cost_default">Enter shipment values to compare FOB and CIF exposure.</div>
+              <button class="btn btn-primary" type="button" style="width:100%;margin-top:12px;" onclick="useCostInQuote()" data-i18n="use_cost_quote">ATTACH COMPARISON TO QUOTE →</button>
             </div>
           </div>
         </div>
       </div>
     </section>
 
+    </main>
+
     <!-- Strategic Desk Modal -->
-    <div class="modal-backdrop" id="quoteModal">
-      <div class="glass modal-card">
-        <button class="modal-close" onclick="closeQuote()">✕</button>
-        <div class="eyebrow">EXECUTIVE COMMERCIAL DESK</div>
-        <h2 style="font-family:var(--font-display); margin-bottom:8px;">Strategic Operations Briefing</h2>
-        <p style="font-size:13px; color:var(--text-soft); margin-bottom:20px;">Submit your trade corridor requirements for evaluation by our Cairo &amp; Alexandria leadership.</p>
-        <div style="display:grid; gap:12px; margin-bottom:18px;">
-          <input type="text" class="glass-input" placeholder="Enterprise Name & Executive Contact">
-          <input type="text" class="glass-input" placeholder="Global Corridor (Origin Hub → Egyptian / Regional Destination)">
-          <input type="text" class="glass-input" placeholder="Freight Mode (Sea / Air / Land / Reefer / DG / OOG) & Volume">
-          <input type="text" class="glass-input" placeholder="Corporate Email or Direct Executive Line">
-        </div>
-        <button class="btn btn-primary" style="width:100%;" onclick="closeQuote(); alert('Briefing parameters prepared for WhatsApp / Corporate Email dispatch.');">SUBMIT BRIEFING PARAMETERS →</button>
+    <div class="modal-backdrop" id="quoteModal" aria-hidden="true" onclick="handleModalBackdrop(event)">
+      <div class="glass modal-card" role="dialog" aria-modal="true" aria-labelledby="quoteTitle" aria-describedby="quoteDescription" tabindex="-1">
+        <button class="modal-close" type="button" onclick="closeQuote()" aria-label="Close briefing form" data-i18n-aria="quote_close">✕</button>
+        <div class="eyebrow" data-i18n="quote_eye">FREIGHT &amp; AGENCY QUOTE DESK</div>
+        <h2 id="quoteTitle" style="font-family:var(--font-display); margin-bottom:8px;" data-i18n="quote_title">Request a Freight or Port-Call Quote</h2>
+        <p id="quoteDescription" style="font-size:13px; color:var(--text-soft); margin-bottom:20px;" data-i18n="quote_desc">Submit your trade corridor requirements for evaluation by our Alexandria operations desk.</p>
+        <form id="quoteForm" novalidate>
+          <div style="display:grid; gap:12px; margin-bottom:18px;">
+            <input type="text" name="enterprise" class="glass-input" required minlength="2" autocomplete="organization" aria-label="Enterprise name and executive contact" data-i18n-aria="quote_enterprise_aria" data-i18n-placeholder="quote_enterprise" placeholder="Enterprise Name & Executive Contact">
+            <input type="text" name="corridor" class="glass-input" required minlength="3" aria-label="Global corridor" data-i18n-aria="quote_corridor_aria" data-i18n-placeholder="quote_corridor" placeholder="Global Corridor (Origin Hub → Egyptian / Regional Destination)">
+            <input type="text" name="freight" class="glass-input" required minlength="3" aria-label="Freight mode and volume" data-i18n-aria="quote_freight_aria" data-i18n-placeholder="quote_freight" placeholder="Freight Mode (Sea / Air / Land / Reefer / DG / OOG) & Volume">
+            <input type="text" name="contact" class="glass-input" required minlength="5" autocomplete="email" aria-label="Corporate email or direct executive line" data-i18n-aria="quote_contact_aria" data-i18n-placeholder="quote_contact" placeholder="Corporate Email or Direct Executive Line">
+          </div>
+          <button class="btn btn-primary" type="submit" style="width:100%;" data-i18n="quote_submit">SEND QUOTE VIA WHATSAPP →</button>
+          <p class="modal-status" id="quoteStatus" role="status" aria-live="polite"></p>
+        </form>
       </div>
     </div>
 
-    <footer>
-      <div class="container footer-inner">
-        <span class="footer-link" onclick="goToPage('home')">© SMART LOGISTICS SOLUTIONS (SLS) — GLOBAL TRADE • EST. 2016</span>
-        <span class="footer-link" onclick="goToPage('leadership')">LEADERSHIP: WALEED AZIZ</span>
-        <span>* Demo tracking, transit estimates &amp; sample metrics shown for visual prototype</span>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <img class="footer-logo" src="../website/assets/sls-logo-transparent.png" alt="Smart Logistics Solutions (SLS)">
+        <p class="footer-summary" data-i18n="footer_summary">Smart Logistics Solutions (SLS) — Egyptian freight forwarding, customs, and shipping agency services — Est. 2016.</p>
+        <a class="footer-link" href="../website/assets/sls-company-profile.pdf" download data-i18n="footer_profile">Download Company Profile (PDF)</a>
       </div>
-    </footer>
+      <div>
+        <div class="footer-title" data-i18n="footer_links_title">QUICK LINKS</div>
+        <div class="footer-links">
+          <button class="footer-link" onclick="goToPage('home')" data-i18n="nav_home">Overview</button>
+          <button class="footer-link" onclick="goToPage('company')" data-i18n="nav_company">Company</button>
+          <button class="footer-link" onclick="goToPage('agency')" data-i18n="nav_agency">Agency &amp; Ports</button>
+          <button class="footer-link" onclick="goToPage('impact')" data-i18n="nav_impact">Impact</button>
+          <button class="footer-link" onclick="goToPage('capabilities')" data-i18n="footer_services">Services &amp; Tools</button>
+          <button class="footer-link" onclick="openQuote()" data-i18n="nav_cta">Request Quote</button>
+        </div>
+      </div>
+      <div>
+        <div class="footer-title" data-i18n="footer_contact_title">ALEXANDRIA HQ</div>
+        <div class="footer-contact">
+          <span data-i18n="company_address">142 Galal Eldesoky St., Office 4, Alexandria, Egypt</span>
+          <span data-i18n="company_phone">(+2) 03 4049232 / 3</span>
+          <a href="mailto:info@sls-eg.com">info@sls-eg.com</a>
+          <a href="mailto:waziz@sls-eg.com">waziz@sls-eg.com</a>
+          <a href="https://wa.me/201280203030" target="_blank" rel="noopener">WhatsApp +20 1280203030</a>
+          <a href="https://wa.me/201004194143" target="_blank" rel="noopener">WhatsApp +20 1004194143</a>
+          <a href="https://www.sls-eg.com" target="_blank" rel="noopener">www.sls-eg.com</a>
+        </div>
+      </div>
+    </div>
+    <div class="container footer-bottom" data-i18n="footer_copyright">© 2026 Smart Logistics Solutions (SLS). All rights reserved.</div>
+  </footer>
+  <a class="wa-pill" href="https://wa.me/201280203030" target="_blank" rel="noopener" aria-label="Contact SLS on WhatsApp">
+    <span aria-hidden="true">◉</span>
+    <span data-i18n="wa_pill">WhatsApp Operations</span>
+  </a>
   </div>
 
   <script>
@@ -1066,12 +1111,24 @@
        ============================================================ */
     function playUnveil() {
       const overlay = document.getElementById('unveilOverlay');
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduceMotion || sessionStorage.getItem('slsCurtainPlayed') === '1') {
+        overlay.classList.add('done');
+        document.body.classList.remove('is-veiled');
+        return;
+      }
+      sessionStorage.setItem('slsCurtainPlayed', '1');
       document.body.classList.add('is-veiled');
       overlay.classList.remove('done', 'opening');
-      setTimeout(() => { overlay.classList.add('opening'); document.body.classList.remove('is-veiled'); }, 600);
-      setTimeout(() => { overlay.classList.add('done'); }, 1450);
+      setTimeout(() => { overlay.classList.add('opening'); document.body.classList.remove('is-veiled'); }, 180);
+      setTimeout(() => { overlay.classList.add('done'); }, 450);
     }
-    window.addEventListener('DOMContentLoaded', playUnveil);
+    window.addEventListener('DOMContentLoaded', () => {
+      playUnveil();
+      if (typeof calcCapCBM === 'function') calcCapCBM();
+      if (typeof calcLandedCost === 'function') calcLandedCost();
+      if (typeof validateAcidHs === 'function') validateAcidHs();
+    });
 
     /* ============================================================
        2. GLASS SPOTLIGHT + CLICK RIPPLES
@@ -1103,25 +1160,111 @@
        ============================================================ */
     function goToPage(pageId) {
       document.querySelectorAll('.page-view').forEach(p => p.classList.remove('active'));
-      document.getElementById('page-' + pageId).classList.add('active');
-      document.querySelectorAll('.nav-item').forEach(btn => btn.classList.toggle('active', btn.dataset.page === pageId));
+      const page = document.getElementById('page-' + pageId);
+      if (!page) return;
+      page.classList.add('active');
+      document.querySelectorAll('.nav-item').forEach(btn => {
+        const isActive = btn.dataset.page === pageId;
+        btn.classList.toggle('active', isActive);
+        if (isActive) btn.setAttribute('aria-current', 'page');
+        else btn.removeAttribute('aria-current');
+      });
       document.getElementById('navLinks').classList.remove('mobile-open');
+      document.getElementById('mobileMenuBtn').setAttribute('aria-expanded', 'false');
       window.scrollTo({ top: 0, behavior: 'smooth' });
       if (pageId === 'home') setTimeout(resizeGlobe, 50);
+      if (window.location.hash !== '#' + pageId) window.history.pushState(null, '', '#' + pageId);
     }
-    function toggleMobileNav() { document.getElementById('navLinks').classList.toggle('mobile-open'); }
-    function openQuote() { document.getElementById('quoteModal').classList.add('open'); }
-    function closeQuote() { document.getElementById('quoteModal').classList.remove('open'); }
+    function applyHashRoute() {
+      const pageId = (window.location.hash || '#home').replace('#', '');
+      const allowed = ['home', 'company', 'agency', 'impact', 'capabilities'];
+      goToPage(allowed.includes(pageId) ? pageId : 'home');
+    }
+    window.addEventListener('hashchange', applyHashRoute);
+    window.addEventListener('popstate', applyHashRoute);
+    window.addEventListener('DOMContentLoaded', () => {
+      if (window.location.hash) applyHashRoute();
+    });
+    function toggleMobileNav() {
+      const menu = document.getElementById('navLinks');
+      const isOpen = menu.classList.toggle('mobile-open');
+      document.getElementById('mobileMenuBtn').setAttribute('aria-expanded', String(isOpen));
+    }
+    let quotePreviousFocus = null;
+    let quotePreviousOverflow = '';
+    function openQuote() {
+      const modal = document.getElementById('quoteModal');
+      const activeElement = document.activeElement;
+      quotePreviousFocus = activeElement && activeElement.closest('.mobile-only')
+        ? document.getElementById('mobileMenuBtn')
+        : activeElement;
+      quotePreviousOverflow = document.body.style.overflow;
+      modal.classList.add('open');
+      modal.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+      document.getElementById('navLinks').classList.remove('mobile-open');
+      document.getElementById('mobileMenuBtn').setAttribute('aria-expanded', 'false');
+      requestAnimationFrame(() => modal.querySelector('.modal-close').focus());
+    }
+    function closeQuote() {
+      const modal = document.getElementById('quoteModal');
+      modal.classList.remove('open');
+      modal.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = quotePreviousOverflow;
+      if (quotePreviousFocus && document.contains(quotePreviousFocus)) quotePreviousFocus.focus();
+    }
+    function handleModalBackdrop(event) {
+      if (event.target === event.currentTarget) closeQuote();
+    }
+    document.addEventListener('keydown', (event) => {
+      const modal = document.getElementById('quoteModal');
+      if (!modal.classList.contains('open')) return;
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        closeQuote();
+        return;
+      }
+      if (event.key !== 'Tab') return;
+      const focusable = [...modal.querySelectorAll('button:not([disabled]), input:not([disabled])')];
+      if (!focusable.length) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    });
+    document.getElementById('quoteForm').addEventListener('submit', (event) => {
+      event.preventDefault();
+      const form = event.currentTarget;
+      const status = document.getElementById('quoteStatus');
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        status.textContent = lang === 'ar' ? 'يرجى استكمال الحقول المطلوبة.' : 'Please complete all required fields.';
+        return;
+      }
+      const payload = Object.fromEntries(new FormData(form).entries());
+      form.dispatchEvent(new CustomEvent('sls:briefing-submit', { detail: payload, bubbles: true }));
+      const message = lang === 'ar'
+        ? `طلب عرض سعر شحن أو وكالة ملاحية من SLS\n\nالشركة / المسؤول: ${payload.enterprise}\nالمسار: ${payload.corridor}\nنوع الشحن والحجم: ${payload.freight}\nبيانات التواصل: ${payload.contact}`
+        : `SLS freight or port-call quote request\n\nEnterprise / Contact: ${payload.enterprise}\nCorridor: ${payload.corridor}\nFreight / Volume: ${payload.freight}\nContact: ${payload.contact}`;
+      status.textContent = lang === 'ar' ? 'جارٍ فتح واتساب العمليات...' : 'Opening the operations WhatsApp...';
+      window.open(`https://wa.me/201004194143?text=${encodeURIComponent(message)}`, '_blank', 'noopener');
+      form.reset();
+    });
 
     // Internal Sync Units (Page 1)
     const syncUnits = [
-      { tag: "UNIT 01 • STRATEGIC OVERSIGHT", head: "Cairo HQ & Executive Key Accounts", desc: "Owns commercial alignment, overseas agent coordination, carrier contract rates, and executive reporting—ensuring clients speak to one decision-maker, not five disconnected clerks." },
-      { tag: "UNIT 02 • ON-GROUND PORT COMMAND", head: "Port & Customs Taskforce", desc: "Dedicated SLS field officers stationed across Alexandria, Ain Sokhna, Damietta, Safaga, and Cairo Airport—handling inspections, gate releases, and live exception resolution." },
+      { tag: "UNIT 01 • STRATEGIC OVERSIGHT", head: "Alexandria HQ & Executive Key Accounts", desc: "Owns commercial alignment, overseas agent coordination, carrier contract rates, and executive reporting—ensuring clients speak to one decision-maker, not five disconnected clerks." },
+      { tag: "UNIT 02 • ON-GROUND PORT COMMAND", head: "Port & Customs Taskforce", desc: "SLS coordinates port-call operations across Alexandria, El Dekheila, Damietta, Port Said, Ain Sokhna, Suez, and Safaga—handling vessel attendance, inspections, gate releases, and live exception resolution." },
       { tag: "UNIT 03 • COMPLIANCE & DELIVERY", head: "ACID Desk & Inland Fleet", desc: "Manages pre-arrival NAFEZA / ACID validation, GOEIC compliance files, and GPS-monitored container trailers directly to your industrial zone." }
     ];
     const syncUnitsAr = [
-      { tag: "الوحدة 01 • إشراف استراتيجي", head: "مكتب القاهرة والحسابات الرئيسية", desc: "تدير مواءمة الخدمات، تنسيق الوكلاء بالخارج، عروض شركات النقل والتقارير التنفيذية؛ ليكون للعميل قرار مسؤول واحد بدل عدة جهات منفصلة." },
-      { tag: "الوحدة 02 • قيادة الموانئ ميدانياً", head: "قوة الموانئ والجمارك", desc: "ضباط ميدانيون لدى الإسكندرية والسخنة ودمياط وسفاجا ومطار القاهرة، يتابعون المعاينات والخروج والإفراج وحل الاستثناءات لحظياً." },
+      { tag: "الوحدة 01 • إشراف استراتيجي", head: "مكتب الإسكندرية والحسابات الرئيسية", desc: "تدير مواءمة الخدمات، تنسيق الوكلاء بالخارج، عروض شركات النقل والتقارير التنفيذية؛ ليكون للعميل قرار مسؤول واحد بدل عدة جهات منفصلة." },
+      { tag: "الوحدة 02 • قيادة الموانئ ميدانياً", head: "قوة الموانئ والجمارك", desc: "تنسق SLS زيارات الموانئ في الإسكندرية والدخيلة ودمياط وبورسعيد والعين السخنة والسويس وسفاجا، وتشرف على حضور السفن والمعاينات والخروج والإفراج وحل الاستثناءات." },
       { tag: "الوحدة 03 • الامتثال والتوصيل", head: "فريق ACID والأسطول الداخلي", desc: "يدير التحقق المسبق من نافذة وACID وملفات GOEIC، ويخطط حركات التريلات المراقبة حتى وصولها لمصنعك." }
     ];
     function selectSyncUnit(idx, el) {
@@ -1131,18 +1274,6 @@
       document.getElementById('syncTag').textContent = data.tag;
       document.getElementById('syncHead').textContent = data.head;
       document.getElementById('syncDesc').textContent = data.desc;
-    }
-
-    // Executive Audio Briefing Player (Page 2)
-    let audioPlaying = false;
-    function toggleBriefing() {
-      audioPlaying = !audioPlaying;
-      const box = document.getElementById('audioPlayer');
-      const btn = document.getElementById('playBtn');
-      const sub = document.getElementById('audioSub');
-      box.classList.toggle('playing', audioPlaying);
-      btn.textContent = audioPlaying ? '❚❚' : '▶';
-      sub.textContent = audioPlaying ? 'PLAYING BRIEFING • READY FOR STUDIO MP3' : 'WALEED AZIZ • LEADERSHIP NOTE';
     }
 
     // 7-Stage Shipment Control Blueprint (Page 4)
@@ -1157,9 +1288,9 @@
     ];
     const stagesDataAr = [
       { rt: "تغليف المورد غير المؤكد وتأخر مستندات التصدير", rd: "اختلاف الفاتورة أو رمز HS أو ترتيب الحاوية يؤدي لرفض الحجز والجمارك عند الوصول.", st: "فحص وكيل المنشأ وتدقيق قبل الميناء بـ72 ساعة", sd: "يتحقق الوكيل في بلد المنشأ من جاهزية البضاعة والوزن ومسودة البوليصة وفق قواعد مصر قبل خروج الشحنة." },
-      { rt: "رفض ACID أو عدم تطابق نافذة", rd: "خطأ رمز HS أو تأخر ACID يوقف تحميل السفينة أو يحجز الحاوية عند الوصول.", st: "إغلاق امتثالي خالي من التعقيد لـACID وHS", sd: "يتحقق فريق الامتثال من تسجيل ACID ورقم المصدر ورقمنة نافذة قبل الرحلة بوقت كافٍ." },
+      { rt: "رفض ACID أو عدم تطابق نافذة", rd: "خطأ رمز HS أو تأخر ACID يوقف تحميل السفينة أو يحجز الحاوية عند الوصول.", st: "إغلاق امتثالي خالٍ من التعقيد لـACID وHS", sd: "يتحقق فريق الامتثال من تسجيل ACID ورقم المصدر ورقمنة نافذة قبل الرحلة بوقت كافٍ." },
       { rt: "إلغاءات الحجز وفقد مساحة الشحن في المواسم", rd: "حجز السوق الفوري قد يُلغى من شركة الملاحة في فترات الذروة.", st: "عقود ناقلات مخصصة وأولوية التحميل", sd: "تعمل تخصيصات متعددة بين خطوط وسفن وطيران للحفاظ على الاستمرارية والمواعيد." },
-      { rt: "الرحلة الأعمى وتغيرات الجدول غير المعلنة", rd: "تأخير الترانزيت أو تغيير خط السير قد يؤثر في جدول المصنع دون تنبيه مبكر.", st: "متابعة المسار وتنبيه طوارئ مسبق", sd: "ترصدنا تغيرات الجدول مبكراً ونفعّل نقل جوي تقطاعي أو تغيير ميناء عند الحاجة." },
+      { rt: "غياب المتابعة أثناء الإبحار وتغيرات جدول الإبحار", rd: "تأخير الترانزيت أو تغيير خط السير قد يؤثر في جدول المصنع دون تنبيه مبكر.", st: "متابعة المسار وتنبيه طوارئ مسبق", sd: "نرصد تغيرات جداول الإبحار مبكراً ونفعّل نقل جوي تقطاعي أو تغيير ميناء عند الحاجة." },
       { rt: "ازدحام المحطة وتأخر الأرضيات والحجز", rd: "بطء تسليم الأوراق بعد رسو السفينة يسبب غرامات أرضيات وحجز حاويات.", st: "تخليص قبل الوصول وحماية أيام السماح", sd: "نجهز أوامر التسليم وملفات الجمارك قبل الرسو ونفاوض على أيام حرة إضافية للحاويات." },
       { rt: "تقييم جمركي واختناق معاينات GOEIC", rd: "الشهادات الناقصة أو ضعف تنسيق المعاينة يوقف الإفراج داخل الميناء.", st: "ضباط موانئ ومنسقو GOEIC", sd: "فريق الموانئ يتابع المعاينات ميدانياً ويحل استفسارات المستندات فوراً." },
       { rt: "النقل الداخلي غير المنظم وازدحام المصانع", rd: "تشتت التريلات يسبب خروجاً متأخراً أو وصولاً غير منسق للمخازن.", st: "أسطول متتبع بـGPS وتسليم متزامن", sd: "تصل التريلات المخصصة مباشرة من المحطة للمصنع مع ETA وإقرار التسليم." }
@@ -1192,19 +1323,21 @@
       { tag: "DIVISION 07 • SPECIALIZED COMPLIANCE", title: "Dangerous Goods (IMO / IATA DG)", desc: "Certified handling, UN-approved packaging verification, and MSDS regulatory clearance for Class 1–9 hazardous industrial chemicals and materials.", meta: "STANDARDS: IMDG CODE & IATA DGR" },
       { tag: "DIVISION 08 • REGULATORY GOVERNANCE", title: "Customs, ACID & NAFEZA Brokerage", desc: "Pre-arrival ACID validation, HS code optimization, and licensed customs clearance ensuring zero terminal bottlenecks.", meta: "PORTALS: NAFEZA • ACID • EGYPTIAN CUSTOMS" },
       { tag: "DIVISION 09 • STORAGE ARCHITECTURE", title: "Bonded Warehousing & Consolidation", desc: "Secure bonded and non-bonded hubs near Alexandria and Cairo for staging, palletizing, labeling, and just-in-time industrial distribution.", meta: "HUBS: ALEXANDRIA & GREATER CAIRO" },
-      { tag: "DIVISION 10 • TURNKEY PROTECTION", title: "Door-to-Door (DDP) & All-Risk Insurance", desc: "Single-invoice turnkey trade execution from overseas supplier factory floor straight to your facility—protected by Institute Cargo Clauses (A).", meta: "ACCOUNTABILITY: 100% END-TO-END OWNERSHIP" }
+      { tag: "DIVISION 10 • TURNKEY PROTECTION", title: "Door-to-Door (DDP) & All-Risk Insurance", desc: "Single-invoice turnkey trade execution from overseas supplier factory floor straight to your facility—protected by Institute Cargo Clauses (A).", meta: "ACCOUNTABILITY: 100% END-TO-END OWNERSHIP" },
+      { tag: "DIVISION 11 • VESSEL AGENCY", title: "Shipping Agencies & Vessel Husbandry", desc: "24/7 Egyptian port-call coordination for ship owners, charterers, and offshore marine operators—from arrival notice to final sailing.", meta: "PORTS: ALEXANDRIA • DEKHEILA • DAMIETTA • PORT SAID • SOKHNA • SUEZ • SAFAGA" }
     ];
     const servicesDataAr = [
-      { tag: "قطاع 01 • قيادة بحرية", title: "الشحن البحري (FCL / LCL / Bulk)", desc: "عقود بحرية دولية للحاويات 20 و40 وHigh Cube وOpen Top والبضائع العامة تصل آسيا وأوروبا والأمريكتين وأفريقيا لمواني الإسكندرية والسخنة ودمياط وسفاجا.", meta: "المسارات: آسيا • أوروبا • الأمريكتين • أفريقيا • الخليج" },
-      { tag: "قطاع 02 • مكتب الطيران", title: "الشحن الجوي السريع والعارض", desc: "حجز عاجل وناقلات جوية عبر مطار القاهرة للشحنات الصناعية العاجلة والإلكترونيات والأدوية.", meta: "المحور: مطار القاهرة • 24–72 ساعة عالمياً" },
-      { tag: "قطاع 03 • أسطول بري", title: "النقل البري والتوصيل عبر الخليج", desc: "أسطول FTL وLTL عابر للحدود متتبع بـGPS يربط الموانئ المصرية بالمناطق الصناعية وممرات الخليج والشام.", meta: "التغطية: مصر وشوارع النقل للسعودية والخليج" },
+      { tag: "قطاع 01 • قيادة بحرية", title: "الشحن البحري (FCL / LCL / Bulk)", desc: "عقود بحرية دولية للحاويات 20 و40 وHigh Cube وOpen Top والبضائع العامة تصل آسيا وأوروبا والأمريكتين وأفريقيا لموانئ الإسكندرية والسخنة ودمياط وسفاجا.", meta: "المسارات: آسيا • أوروبا • الأمريكتين • أفريقيا • الخليج" },
+      { tag: "قطاع 02 • مكتب الطيران", title: "الشحن الجوي السريع والعارتر (Charter)", desc: "حجز عاجل وناقلات جوية عبر مطار القاهرة للشحنات الصناعية العاجلة والإلكترونيات والأدوية.", meta: "المحور: مطار القاهرة • 24–72 ساعة عالمياً" },
+      { tag: "قطاع 03 • أسطول بري", title: "النقل البري والتوصيل عبر الخليج", desc: "أسطول FTL وLTL عابر للحدود متتبع بـGPS يربط الموانئ المصرية بالمناطق الصناعية وممرات الخليج والشام.", meta: "التغطية: مصر ومسارات النقل للسعودية والخليج" },
       { tag: "قطاع 04 • ممرات متكاملة", title: "النقل المتعدد الوسائط بحر-جوي وبحر-بري", desc: "مسارات هجينة مبنية هندسياً توازن السرعة والتكلفة عبر مزامنة السفن والجوي أو النقل البري.", meta: "التحسين: هندسة التكلفة مقابل مدة التسليم" },
       { tag: "قطاع 05 • سلامة الحرارة", title: "سلاسل التبريد والشحن المبرد", desc: "حاويات مبردة نشطة من -25 إلى +25 درجة مع مراقبة مستمرة للأغذية والصادرات والحساسات الدوائية.", meta: "المعدات: Reefer 20/40HC وشحن جوي حراري" },
       { tag: "قطاع 06 • هندسة المشروعات", title: "مشروعات وشحنات ثقيلة وغير قياسية", desc: "حساب المسارات والرافعات والنقل المنخفض للأجزاء الضخمة وآلات المصانع والمعدات الصناعية.", meta: "المعدات: Flat Rack • Open Top • Low-bed" },
       { tag: "قطاع 07 • الامتثال للمواد الخطرة", title: "البضائع الخطرة (IMO / IATA DG)", desc: "فحص التعبئة المعتمدة وMSDS والتصريح للمواد والفئات الخطرة 1–9 حسب القواعد الدولية.", meta: "المعايير: IMDG وIATA DGR" },
       { tag: "قطاع 08 • حوكمة الجمارك", title: "التخليص الجمركي وACID ونافذة", desc: "تحقق ACID قبل الوصول ورموز HS والتخليص لتقليل توقفات المحطات.", meta: "المنصات: نافذة • ACID • الجمارك المصرية" },
       { tag: "قطاع 09 • تخزين مؤسسي", title: "التخزين الجمركي والتجميع والتعبئة", desc: "مخازن جمركية وغير جمركية قرب الإسكندرية والقاهرة للتجهيز والتعبئة والنقل الصناعي الآجل.", meta: "المحاور: الإسكندرية والقاهرة الكبرى" },
-      { tag: "قطاع 10 • تسليم متكامل", title: "توصيل الباب للباب DDP والتأمين الشامل", desc: "تنفيذ متكامل بفاتورة واحدة من مصنع المصدر إلى منشأتك بموجب شروط تسليم وتأمين يناقش وفق احتياج الشحنة.", meta: "المسؤولية: إدارة سلسلة التوريد من البداية للنهاية" }
+      { tag: "قطاع 10 • تسليم متكامل", title: "توصيل الباب للباب DDP والتأمين الشامل", desc: "تنفيذ متكامل بفاتورة واحدة من مصنع المصدر إلى منشأتك بموجب شروط تسليم وتأمين تُناقَش وفق احتياج الشحنة.", meta: "المسؤولية: إدارة سلسلة التوريد من البداية للنهاية" },
+      { tag: "قطاع 11 • وكيل سفن", title: "التوكيلات الملاحية ورعاية السفن", desc: "تنسيق زيارات السفن على مدار 24 ساعة لملاك السفن والمستأجرين ومشغلي الأعمال البحرية، من إخطار الوصول حتى المغادرة.", meta: "الموانئ: الإسكندرية • الدخيلة • دمياط • بورسعيد • السخنة • السويس • سفاجا" }
     ];
     function selectService(idx, btn) {
       document.querySelectorAll('.srv-btn').forEach(b => b.classList.remove('active'));
@@ -1218,8 +1351,127 @@
 
     function calcCapCBM() {
       const l = +document.getElementById('cL').value || 0, w = +document.getElementById('cW').value || 0,
-            h = +document.getElementById('cH').value || 0, q = +document.getElementById('cQ').value || 0;
-      document.getElementById('cRes').textContent = `${(((l*w*h)/1e6)*q).toFixed(2)} CBM / ${(((l*w*h)/6000)*q).toFixed(0)} kg`;
+            h = +document.getElementById('cH').value || 0, q = +document.getElementById('cQ').value || 0,
+            unitWeight = +document.getElementById('cWt').value || 0;
+      const cbm = ((l*w*h)/1e6)*q;
+      const volumetricWeight = ((l*w*h)/6000)*q;
+      const actualWeight = unitWeight*q;
+      const chargeableWeight = Math.max(actualWeight, volumetricWeight);
+      let recommendationEn, recommendationAr;
+      if (cbm < 15) {
+        recommendationEn = 'Recommended: LCL Consolidation or Air Freight';
+        recommendationAr = 'التوصية: تجميع LCL أو الشحن الجوي';
+      } else if (cbm < 28) {
+        recommendationEn = 'Recommended: 1× 20ft Standard Container';
+        recommendationAr = 'التوصية: حاوية قياسية واحدة 20 قدم';
+      } else if (cbm < 58) {
+        recommendationEn = 'Recommended: 1× 40ft Standard Container';
+        recommendationAr = 'التوصية: حاوية قياسية واحدة 40 قدم';
+      } else if (cbm <= 68) {
+        recommendationEn = 'Recommended: 1× 40ft High Cube (HC)';
+        recommendationAr = 'التوصية: حاوية 40 قدم High Cube';
+      } else {
+        recommendationEn = 'Recommended: Multiple Containers / Breakbulk';
+        recommendationAr = 'التوصية: حاويات متعددة / بضائع سائبة';
+      }
+      const recommendation = lang === 'ar' ? recommendationAr : recommendationEn;
+      const actualLabel = lang === 'ar' ? 'الوزن الفعلي' : 'Actual';
+      const chargeLabel = lang === 'ar' ? 'الوزن القابل للشحن' : 'Chargeable';
+      document.getElementById('cRes').innerHTML = `${cbm.toFixed(2)} CBM / ${volumetricWeight.toFixed(0)} kg vol.<br><span style="display:block;font-size:10px;margin-top:5px;color:#e2e8f0;">${actualLabel}: ${actualWeight.toFixed(0)} kg · ${chargeLabel}: ${chargeableWeight.toFixed(0)} kg<br>${recommendation}</span>`;
+    }
+
+    function useDimensionsInQuote() {
+      const l = +document.getElementById('cL').value || 0, w = +document.getElementById('cW').value || 0,
+            h = +document.getElementById('cH').value || 0, q = +document.getElementById('cQ').value || 0,
+            unitWeight = +document.getElementById('cWt').value || 0;
+      const cbm = ((l*w*h)/1e6)*q;
+      const summary = `${q} pcs · ${l}×${w}×${h} cm · ${cbm.toFixed(2)} CBM · ${(unitWeight*q).toFixed(0)} kg actual`;
+      openQuote();
+      document.querySelector('#quoteForm input[name="freight"]').value = summary;
+    }
+
+    function validateAcidHs() {
+      const acid = (document.getElementById('acidInput')?.value || '').trim();
+      const hs = (document.getElementById('hsInput')?.value || '').trim();
+      const acidOk = /^\d{19}$/.test(acid);
+      const hsOk = /^\d{6,10}$/.test(hs);
+      const flags = [];
+      if (hsOk) {
+        const chapter = Number(hs.slice(0, 2));
+        if (chapter >= 1 && chapter <= 24) flags.push(lang === 'ar' ? 'نفسا / تحقق من متطلبات سلامة الغذاء' : 'NFSA / verify food-safety controls');
+        if (chapter === 30) flags.push(lang === 'ar' ? 'هيئة الدواء المصرية / تحقق من متطلبات التسجيل' : 'EDA / verify medicines authority controls');
+        if ([61,62,63,64,84,85,87,90].includes(chapter)) flags.push(lang === 'ar' ? 'GOEIC / تحقق من التسجيل والفحص' : 'GOEIC / verify registration and inspection');
+      }
+      const result = document.getElementById('validatorResult');
+      const status = lang === 'ar'
+        ? `فحص تنسيق إرشادي: ACID ${acidOk ? '19 رقمًا ✓' : 'يحتاج 19 رقمًا'} · HS ${hsOk ? 'بتنسيق مقبول ✓' : 'يحتاج 6–10 أرقام'}`
+        : `Indicative format check: ACID ${acidOk ? '19 digits ✓' : 'needs 19 digits'} · HS ${hsOk ? 'format accepted ✓' : 'needs 6–10 digits'}`;
+      const disclaimer = lang === 'ar'
+        ? 'التأكد الرسمي يتم عبر نظام نافذة والجهات المختصة؛ لا يعتبر هذا الفحص اعتمادًا جمركيًا.'
+        : 'Official confirmation is through NAFEZA and the relevant authorities; this format check is not customs approval.';
+      result.innerHTML = `<strong>${status}</strong><br>${flags.length ? flags.join(' • ') : (lang === 'ar' ? 'لا توجد إشارة أولية حسب البند.' : 'No initial agency flag for this HS chapter.')}<br><small>${disclaimer}</small>`;
+      return { acidOk, hsOk, flags };
+    }
+
+    function useValidatorInQuote() {
+      const result = validateAcidHs();
+      const acid = (document.getElementById('acidInput')?.value || '').trim();
+      const hs = (document.getElementById('hsInput')?.value || '').trim();
+      const summary = `ACID format ${result.acidOk ? 'valid' : 'needs review'} · HS ${hs || 'not entered'} ${result.hsOk ? 'valid' : 'needs review'} · NAFEZA official confirmation required`;
+      openQuote();
+      document.querySelector('#quoteForm input[name="freight"]').value = summary;
+      document.querySelector('#quoteForm input[name="corridor"]').value = acid ? `ACID ${acid}` : '';
+    }
+
+    function calcLandedCost() {
+      const fob = Math.max(0, +document.getElementById('fobValue').value || 0);
+      const cif = Math.max(0, +document.getElementById('cifValue').value || 0);
+      const freight = Math.max(0, +document.getElementById('oceanEstimate').value || 0);
+      const dutyRate = Math.min(100, Math.max(0, +document.getElementById('dutyRate').value || 0)) / 100;
+      const freeDays = Math.max(0, +document.getElementById('freeDays').value || 0);
+      const portDays = Math.max(0, +document.getElementById('portDays').value || 0);
+      const destinationCharges = 650, vatRate = 0.14, demurragePerDay = 75;
+      const exposure = (days) => Math.max(0, portDays - days) * demurragePerDay;
+      const landed = (value) => {
+        const duty = value * dutyRate;
+        const vat = (value + duty) * vatRate;
+        return value + duty + vat + destinationCharges;
+      };
+      const fobTotal = landed(fob + freight) + exposure(freeDays);
+      const cifTotal = landed(cif) + exposure(freeDays);
+      const compare = document.getElementById('costCompare');
+      compare.innerHTML = lang === 'ar'
+        ? `<strong>تقدير FOB: $${Math.round(fobTotal).toLocaleString()} · تقدير CIF: $${Math.round(cifTotal).toLocaleString()}</strong><br>7 أيام: $${exposure(7).toLocaleString()} مخاطر • 18 يومًا: $${exposure(18).toLocaleString()} مخاطر<br><small>تقدير إرشادي؛ تأكد من القيمة الجمركية والرسوم الفعلية.</small>`
+        : `<strong>FOB estimate: $${Math.round(fobTotal).toLocaleString()} · CIF estimate: $${Math.round(cifTotal).toLocaleString()}</strong><br>7 free days exposure: $${exposure(7).toLocaleString()} · 18 free days exposure: $${exposure(18).toLocaleString()}<br><small>Indicative estimate; confirm customs value and actual charges with SLS.</small>`;
+      return { fobTotal, cifTotal, freeDays, portDays };
+    }
+
+    function useCostInQuote() {
+      const cost = calcLandedCost();
+      openQuote();
+      document.querySelector('#quoteForm input[name="freight"]').value = `FOB estimate $${Math.round(cost.fobTotal)} · CIF estimate $${Math.round(cost.cifTotal)} · ${cost.freeDays} free days · ${cost.portDays} port days`;
+    }
+
+    function showShipmentStatus() {
+      const tracking = (document.getElementById('capTrack').value || '').trim();
+      const panel = document.getElementById('shipmentStatus');
+      const title = document.getElementById('statusTitle');
+      const text = document.getElementById('statusText');
+      panel.classList.add('open');
+      title.textContent = lang === 'ar'
+        ? `مرجع الاستعلام: ${tracking || 'غير محدد'}`
+        : `Reference Format: ${tracking || 'Not specified'}`;
+      text.textContent = lang === 'ar'
+        ? 'مرجع تنسيقي فقط — المرحلة المعروضة ليست حالة شحنة مباشرة ويجب تأكيد الحالة من مكتب العمليات.'
+        : 'Reference milestone format only — this is not a live carrier status and must be confirmed by the operations desk.';
+    }
+
+    function requestLiveStatus() {
+      const tracking = (document.getElementById('capTrack').value || '').trim();
+      const message = lang === 'ar'
+        ? `مرحباً، أريد تأكيد الحالة المباشرة للشحنة أو بوليصة الشحن رقم: ${tracking}`
+        : `Hello, please confirm the live status for tracking/B/L number: ${tracking}`;
+      window.open(`https://wa.me/201004194143?text=${encodeURIComponent(message)}`, '_blank', 'noopener');
     }
 
     /* ============================================================
@@ -1313,11 +1565,14 @@
 
     // Global Hubs WITH External Relationship & Transit Metadata
     const hubs = {
-      alex: { name: 'ALEXANDRIA', lat: 31.2, lon: 29.9, main: true, role: 'SLS Mediterranean Port Command', transit: 'Primary Clearance & FCL/LCL Hub' },
-      sokhna: { name: 'SOKHNA', lat: 29.6, lon: 32.3, main: true, role: 'SLS Red Sea Gateway', transit: 'Direct Asia & Gulf Maritime Hub' },
-      damietta: { name: 'DAMIETTA', lat: 31.4, lon: 31.8, main: true, role: 'SLS Container & Reefer Terminal', transit: 'Med & European Feeder Hub' },
-      cairo: { name: 'CAIRO', lat: 30.0, lon: 31.2, main: true, role: 'SLS HQ & Air Cargo Desk', transit: '24–72h Global Air Clearance' },
-      safaga: { name: 'SAFAGA', lat: 26.7, lon: 33.9, main: false, role: 'SLS Red Sea & Overland Hub', transit: '24–48h GCC Land Corridor' },
+      alex: { name: 'ALEXANDRIA', nameAr: 'الإسكندرية', lat: 31.2, lon: 29.9, main: true, role: 'SLS Mediterranean Port Command', roleAr: 'قيادة الموانئ المتوسطية لدى SLS', transit: 'Primary Clearance & FCL/LCL Hub', transitAr: 'المحور الرئيسي للتخليص وFCL/LCL' },
+      dekheila: { name: 'EL DEKHEILA', nameAr: 'الدخيلة', lat: 31.13, lon: 29.82, main: true, role: 'SLS Bulk & Breakbulk Gateway', roleAr: 'بوابة البضائع السائبة والتفريغ لدى SLS', transit: 'Industrial & Project Cargo Hub', transitAr: 'محور الشحن الصناعي والمشروعات' },
+      sokhna: { name: 'AIN SOKHNA', nameAr: 'العين السخنة', lat: 29.6, lon: 32.3, main: true, role: 'SLS Red Sea Gateway', roleAr: 'بوابة البحر الأحمر لدى SLS', transit: 'Direct Asia & Gulf Maritime Hub', transitAr: 'مركز ملاحة مباشر مع آسيا والخليج' },
+      damietta: { name: 'DAMIETTA', nameAr: 'دمياط', lat: 31.4, lon: 31.8, main: true, role: 'SLS Container & Reefer Terminal', roleAr: 'محطة الحاويات والشحن المبرد لدى SLS', transit: 'Med & European Feeder Hub', transitAr: 'محور تغذية المتوسط وأوروبا' },
+      portsaid: { name: 'PORT SAID', nameAr: 'بورسعيد', lat: 31.26, lon: 32.30, main: true, role: 'SLS Suez Canal Gateway', roleAr: 'بوابة قناة السويس لدى SLS', transit: 'Transshipment & Feeder Hub', transitAr: 'محور الترانزيت والسفن المغذية' },
+      suez: { name: 'SUEZ', nameAr: 'السويس', lat: 29.97, lon: 32.55, main: true, role: 'SLS Canal-Zone Operations', roleAr: 'عمليات منطقة القناة لدى SLS', transit: 'Port-Call & Cargo Coordination', transitAr: 'تنسيق زيارات السفن والبضائع' },
+      cairo: { name: 'CAIRO', nameAr: 'القاهرة', lat: 30.0, lon: 31.2, main: true, role: 'SLS HQ & Air Cargo Desk', roleAr: 'مقر SLS ومكتب الشحن الجوي', transit: '24–72h Global Air Clearance', transitAr: 'تخليص جوي عالمي خلال 24–72 ساعة' },
+      safaga: { name: 'SAFAGA', nameAr: 'سفاجا', lat: 26.7, lon: 33.9, main: true, role: 'SLS Red Sea & Overland Hub', roleAr: 'محور البحر الأحمر والنقل البري لدى SLS', transit: 'GCC Overland & Breakbulk Corridor', transitAr: 'ممر الخليج البري وشحنات البضائع الثقيلة' },
       rotterdam: { name: 'ROTTERDAM', lat: 51.9, lon: 4.5, main: false, role: 'European Partner Agency', transit: 'Est. 11–14 Days → Alexandria' },
       hamburg: { name: 'HAMBURG', lat: 53.5, lon: 10.0, main: false, role: 'German Consolidation Desk', transit: 'Est. 13–16 Days → Alexandria' },
       genoa: { name: 'GENOA', lat: 44.4, lon: 8.9, main: false, role: 'Southern Europe Sea Partner', transit: 'Est. 5–7 Days → Alexandria' },
@@ -1339,6 +1594,8 @@
     const routes = [
       { a: hubs.alex, b: hubs.rotterdam, type: 'sea' }, { a: hubs.alex, b: hubs.hamburg, type: 'sea' },
       { a: hubs.alex, b: hubs.genoa, type: 'sea' }, { a: hubs.damietta, b: hubs.valencia, type: 'sea' },
+      { a: hubs.alex, b: hubs.dekheila, type: 'sea' }, { a: hubs.portsaid, b: hubs.damietta, type: 'sea' },
+      { a: hubs.portsaid, b: hubs.suez, type: 'sea' }, { a: hubs.suez, b: hubs.sokhna, type: 'sea' },
       { a: hubs.alex, b: hubs.newyork, type: 'sea' }, { a: hubs.alex, b: hubs.houston, type: 'sea' },
       { a: hubs.alex, b: hubs.santos, type: 'sea' }, { a: hubs.alex, b: hubs.casablanca, type: 'sea' },
       { a: hubs.sokhna, b: hubs.shanghai, type: 'sea' }, { a: hubs.sokhna, b: hubs.singapore, type: 'sea' },
@@ -1480,14 +1737,15 @@
 
           if (!isHov && (port.main || pr.z > radius * 0.45)) {
             ctx.font = '600 9.5px "JetBrains Mono", monospace';
-            const bw = ctx.measureText(port.name).width + 13, bh = 18, bx = pr.x - bw / 2, by = pr.y - 24;
+            const displayName = lang === 'ar' ? (port.nameAr || port.name) : port.name;
+            const bw = ctx.measureText(displayName).width + 13, bh = 18, bx = pr.x - bw / 2, by = pr.y - 24;
             ctx.fillStyle = 'rgba(6, 10, 18, 0.56)';
             ctx.strokeStyle = port.main ? 'rgba(223, 178, 119, 0.72)' : 'rgba(255,255,255,0.2)';
             ctx.lineWidth = 0.9;
             ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(bx, by, bw, bh, 4); else ctx.rect(bx, by, bw, bh);
             ctx.fill(); ctx.stroke();
             ctx.fillStyle = '#f8fafc'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-            ctx.fillText(port.name, pr.x, by + bh / 2 + 0.5);
+            ctx.fillText(displayName, pr.x, by + bh / 2 + 0.5);
           }
         });
 
@@ -1504,18 +1762,22 @@
           ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(cxBox, cyBox, cw, ch, 10); else ctx.rect(cxBox, cyBox, cw, ch);
           ctx.fill(); ctx.stroke();
 
-          ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+          ctx.textAlign = lang === 'ar' ? 'right' : 'left'; ctx.textBaseline = 'top';
+          const nameText = lang === 'ar' ? (port.nameAr || port.name) : port.name;
+          const roleText = lang === 'ar' ? (port.roleAr || port.role) : port.role;
+          const transitText = lang === 'ar' ? (port.transitAr || port.transit) : port.transit;
+          const textX = lang === 'ar' ? cxBox + cw - 12 : cxBox + 12;
           ctx.font = '700 11px "JetBrains Mono", monospace';
           ctx.fillStyle = '#dfb277';
-          ctx.fillText(port.name, cxBox + 12, cyBox + 10);
+          ctx.fillText(nameText, textX, cyBox + 10);
 
           ctx.font = '500 10.5px "Plus Jakarta Sans", sans-serif';
           ctx.fillStyle = '#f8fafc';
-          ctx.fillText(port.role, cxBox + 12, cyBox + 27);
+          ctx.fillText(roleText, textX, cyBox + 27);
 
           ctx.font = '500 10px "JetBrains Mono", monospace';
           ctx.fillStyle = '#7dd3fc';
-          ctx.fillText(port.transit, cxBox + 12, cyBox + 44);
+          ctx.fillText(transitText, textX, cyBox + 44);
         }
       }
     }
@@ -1539,66 +1801,216 @@
        ============================================================ */
     const dict = {
       en: {
-        top_status: "GLOBAL NETWORK: 5 CONTINENTS • SEA • AIR • LAND • MULTIMODAL",
+        top_status: "GLOBAL FREIGHT & CUSTOMS PARTNER • SEA • AIR • LAND • PORT OPERATIONS",
+        seal_label: "SMART LOGISTICS SOLUTIONS · EST. 2016",
         replay_btn: "✦ REPLAY UNVEIL",
         top_since: "INSTITUTIONAL LOGISTICS • EST. 2016",
-        nav_home: "OVERVIEW", nav_company: "01 COMPANY", nav_leader: "02 LEADERSHIP", nav_impact: "03 IMPACT", nav_cap: "04 CAPABILITIES", nav_cta: "STRATEGIC DESK",
-        hero_eye: "GLOBAL MULTIMODAL TRADE INSTITUTION",
-        hero_h1: "Commanding <em>Every</em><br>Global Corridor &amp;<br>Freight Mode.",
-        hero_p: "From ocean vessels and express air charters to cross-border trucking, cold chain, and heavy project engineering—SLS commands end-to-end global logistics connecting Egypt to all five continents since 2016.",
-        hero_btn1: "SHIPMENT CONTROL & MODES", hero_btn2: "INTERNAL & GLOBAL NETWORK",
+        nav_home: "OVERVIEW", nav_company: "01 COMPANY", nav_agency: "02 AGENCY & PORTS", nav_impact: "03 IMPACT", nav_cap: "04 SERVICES & TOOLS", nav_cta: "REQUEST A QUOTE",
+        cap_eye: "04 — SERVICES & TOOLS",
+        hero_eye: "GLOBAL FREIGHT & CUSTOMS PARTNER",
+        hero_h1: "SHIP SMARTER.<br>CLEAR WITH <em>ZERO DELAYS.</em>",
+        hero_p: "Since 2016, Smart Logistics Solutions (SLS) has coordinated sea, air, land, customs, shipping agency, NVOCC, and port operations for businesses in Egypt—working with overseas agents and confirming route availability for every shipment.",
+        mode_agency: "● SHIPPING AGENCY & VESSEL HUSBANDRY",
+        mode_sea: "● OCEAN (FCL/LCL/BULK)", mode_air: "● AIR EXPRESS & CHARTER", mode_land: "● OVERLAND & GCC", mode_reefer: "● REEFER & DG / IMO", mode_acid: "● 48H PRE-LOADING ACID AUDIT",
+        globe_all: "ALL ROUTES", globe_sea: "OCEAN SEA", globe_air: "AIR CARGO", globe_land: "LAND / GCC",
+        hero_btn1: "REQUEST LANDED-COST QUOTE →", hero_btn2: "ABOUT SMART LOGISTICS",
         globe_hint: "HOVER ANY PORT FOR AGENT & TRANSIT INTEL",
-        sc_1: "CERTIFIED PARTNER HUBS", sc_2: "SEA • AIR • LAND • MULTIMODAL", sc_3: "EXECUTED SINCE 2016", sc_4: "ALEX • SOKHNA • DAMIETTA • CAIRO • SAFAGA",
-        pil1_t: "Internal Sync & DNA", pil1_d: "Unified Cairo HQ, Port Taskforce & Field Proof since 2016.",
-        pil2_t: "Waleed Aziz", pil2_d: "Executive vision, briefing & signature governance.",
+        sc_head1: "GLOBAL PORTS", sc_head4: "7 EGYPTIAN PORTS",
+        sc_1: "MOST GLOBAL PORTS VIA OVERSEAS AGENTS", sc_2: "SEA • AIR • LAND • MULTIMODAL", sc_3: "ESTIMATED OPERATIONS SINCE 2016", sc_4: "ALEX • DEKHEILA • DAMIETTA • PORT SAID • SOKHNA • SUEZ • SAFAGA",
+        pil1_t: "Internal Sync & DNA", pil1_d: "Unified Alexandria HQ, Port Taskforce & Field Proof since 2016.",
+        pil_agency_t: "Shipping Agency & Egyptian Ports", pil_agency_d: "Vessel husbandry, liner/NVOCC representation, and seven-port coverage.",
         pil3_t: "Alliances & Cases", pil3_d: "External global network, NAFEZA harmony & projects.",
-        pil4_t: "7-Stage Mastery", pil4_d: "Risk prevention blueprint, crisis shield & 10 divisions.",
+        pil4_t: "Services & Tools", pil4_d: "Freight controls, calculators, compliance checks, and 11 service divisions.",
         pil5_t: "Shared Success", pil5_d: "We don't broker space—we engineer supply chain certainty.",
-        comp_h1: "Synchronized Internal Command Since 2016",
-        comp_sub: "Why SLS never drops the baton between sales, customs, and port gates: every internal department operates inside one live chain of command.",
-        sync_title: "How Our Internal Units Synchronize Around Your Shipment",
-        lead_h1: "Waleed Aziz — The Vision Behind SLS",
-        lead_sub: "Replacing fragmented shipping habits with disciplined corporate governance and accountable leadership.",
-        lead_quote: "“Scale means nothing without discipline. True logistics leadership is proven when the most complex shipment arrives silently, cleanly, and right on schedule.”",
-        lead_bio1: "Waleed Aziz founded Smart Logistics Solutions in 2016 to build an Egyptian logistics institution operating with multinational rigor across every freight mode—sea, air, overland, and specialized project cargo.",
-        audio_title: "Executive Voice Briefing (0:30)",
+        comp_h1: "Unified Operations Team Since 2016",
+        comp_sub: "SLS coordinates commercial, customs, and port operations around one accountable shipment file.",
+        company_profile_eye: "COMPANY PROFILE • EST. 2016",
+        company_profile_title: "A Shipping Agency Built Around Accountable Execution",
+        company_profile_p: "Smart Logistics Solutions (SLS) is an Egyptian shipping agency specializing in global container, bulk, breakbulk, sea, air, land, customs, and port-call services.",
+        company_mission_p: "SLS serves as an agent for multiple shipping lines and NVOCC partners, coordinating route availability, documents, cargo operations, and delivery details with overseas agents.",
+        company_profile_download: "DOWNLOAD COMPANY PROFILE (PDF) →",
+        company_contact_eye: "ALEXANDRIA OPERATIONS DESK",
+        company_contact_title: "Verified Company Details",
+        company_address_label: "ADDRESS",
+        company_address: "142 Galal Eldesoky St., Office 4, Alexandria, Egypt",
+        company_phone_label: "PHONE / FAX",
+        company_phone: "(+2) 03 4049232 / 3",
+        company_email_label: "EMAIL",
+        company_email: "info@sls-eg.com • waziz@sls-eg.com",
+        company_web_label: "WEBSITE",
+        company_web: "www.sls-eg.com",
+        company_whatsapp_label: "WHATSAPP OPS",
+        company_whatsapp: "+20 1280203030 • +20 1004194143",
+        ports_eye: "EGYPTIAN PORT COVERAGE",
+        ports_title: "Seven Egyptian Gateways",
+        ports_desc: "Alexandria, El Dekheila, Damietta, Port Said, Ain Sokhna, Suez, and Safaga—coordinated through a 24/7 port-call desk, with 14–21 free-day options where carrier terms allow.",
+        sync_title: "One Operations File. Three Coordinated Teams.",
+        commitment_eye: "OUR COMMITMENT",
+        execution_standard: "SLS EXECUTION STANDARD",
+        service_quote_btn: "GET A QUOTE FOR THIS SERVICE →",
+        wa_pill: "WhatsApp Operations",
         imp_h1: "Global Alliances & Proven Industrial Execution",
         imp_sub: "Our operational strength rests on trusted external partnerships—across international agents, shipping corridors, and Egyptian regulatory bodies.",
         cap_h1: "How SLS Commands Every Mile—Even Under Pressure",
         cap_sub: "Click any of the 7 lifecycle stages below to inspect how SLS neutralizes operational risks before they ever reach your balance sheet.",
         bp_title: "7-Stage Risk & Control Protocol",
-        shared_quote: "“Your cargo carries your market reputation. When we assume command of a trade lane, your deadlines and commercial risks become our own.”"
+        shared_quote: "“Your cargo carries your market reputation. When we assume command of a trade lane, your deadlines and commercial risks become our own.”",
+        kpi_ops: "Estimated Operations Since 2016",
+        kpi_ports_num: "7 Ports", kpi_ports: "Alexandria • El Dekheila • Damietta • Port Said • Ain Sokhna • Suez • Safaga",
+        kpi_desk_num: "24/7", kpi_desk: "Port-Call & Operations Desk",
+        kpi_modes_num: "All Modes", kpi_modes: "Sea, Air, Land, Customs, Reefer & Project Cargo",
+        eco1_t: "Overseas Partner Agencies", eco1_p: "Origin agents supporting factory pickup, export clearance, and LCL consolidation at source.",
+        eco2_t: "Multi-Carrier Space Allocation", eco2_p: "Direct booking agility across Tier-1 ocean lines, NVOCC partners, and cargo airlines.",
+        eco2_badge4: "DIRECT LINER & NVOCC ACCESS",
+        eco3_t: "Egyptian Trade Authorities", eco3_p: "Operational coordination across Egypt's digital trade and inspection frameworks.",
+        eco3_badge1: "NAFEZA PLATFORM", eco3_badge2: "ACID PRE-CLEARANCE", eco3_badge3: "EGYPTIAN CUSTOMS", eco3_badge4: "GOEIC INSPECTION",
+        case_filter_all: "ALL CASE FILES", case_filter_sea: "OCEAN & HEAVY PROJECT", case_filter_air: "AIR & COLD CHAIN", case_filter_customs: "MULTIMODAL & ACID",
+        case1_tag: "CASE 01 • SHANGHAI → AIN SOKHNA • PROJECT OOG", case1_t: "Heavy Industrial Plant Deployment", case1_p: "Flat Rack & Low-Bed multimodal execution for oversized factory turbines to 10th of Ramadan Industrial City.", case1_result: "RESULT: ZERO DEMURRAGE • DELIVERED ON COMMISSIONING DATE",
+        case2_tag: "CASE 02 • FRANKFURT → CAIRO • AIR & TEMP-CONTROLLED", case2_t: "Priority Pharma & Precision Spares", case2_p: "Express air consolidation with active thermal monitoring and pre-cleared customs release at Cairo Air Cargo.", case2_result: "RESULT: 48-HOUR RUNWAY-TO-FACILITY HANDOVER",
+        case3_tag: "CASE 03 • ROTTERDAM & JEDDAH → ALEXANDRIA / SAFAGA", case3_t: "Multi-Corridor Sea + GCC Land Flow", case3_p: "Synchronized European FCL imports and Safaga overland trucking backed by automated NAFEZA/ACID auditing.", case3_result: "RESULT: 35% FASTER TERMINAL TURNAROUND",
+        crisis1_p: "Rapid cargo diversion across Alexandria, Port Said, Ain Sokhna, Damietta, or Safaga when maritime schedules shift unexpectedly.",
+        crisis2_p: "Coordinate critical components onto Cairo Air Cargo express flights to keep industrial assembly lines running.",
+        crisis3_p: "Coordinate container free-time terms and pre-arrival NAFEZA files to reduce avoidable port storage costs.",
+        tools_eye: "CLIENT UTILITIES", tools_title: "Shipment Status Lookup & Volumetric Estimator", tools_lookup: "LOOK UP STATUS", tools_whatsapp: "Request Live Status via WhatsApp",
+        tracking_placeholder: "Tracking / B/L number", length_label: "L (cm)", width_label: "W (cm)", height_label: "H (cm)", qty_label: "Qty", unit_weight_label: "Unit Weight (kg)", volume_air_label: "VOLUME / AIR WT", use_quote_btn: "USE DIMENSIONS IN QUOTE →",
+        acid_validator_eye: "NAFEZA / ACID FORMAT CHECK", acid_validator_title: "ACID & HS Code Readiness", acid_placeholder: "19-digit ACID number", hs_placeholder: "6–10 digit HS Code", validator_default: "Enter your ACID number and HS Code for an indicative format check.", use_validator_quote: "ATTACH CHECK TO QUOTE →",
+        landed_eye: "FOB / CIF FREE-TIME CHECK", landed_title: "Landed Cost & Demurrage Exposure", fob_placeholder: "FOB Cargo Value (USD)", cif_placeholder: "CIF Supplier Offer (USD)", freight_placeholder: "Sea Freight (USD)", duty_placeholder: "Duty %", free_placeholder: "CIF Free Days", port_placeholder: "Expected Port Days", cost_default: "Enter shipment values to compare FOB and CIF exposure.", use_cost_quote: "ATTACH COMPARISON TO QUOTE →",
+        agency_eye: "02 — SHIPPING AGENCY & PORTS", agency_h1: "Shipping Agency & Vessel Husbandry", agency_sub: "24/7 port-call coordination, liner/NVOCC representation, and Egyptian gateway operations from Alexandria.",
+        agency_1_eye: "LINER & NVOCC REPRESENTATION", agency_1_t: "Booking, Slot & Documentation Control", agency_1_p: "Representation for multiple shipping lines and NVOCC partners with route-specific coordination.", agency_1_a: "Booking confirmation and slot coordination", agency_1_b: "Delivery Order issuance and release support", agency_1_c: "Empty container control and return coordination",
+        agency_2_eye: "VESSEL HUSBANDRY", agency_2_t: "Port-Call Operations", agency_2_p: "Arrival, sailing, and local formalities coordinated through a 24/7 operations desk.", agency_2_a: "Pilotage, berthing, and terminal coordination", agency_2_b: "PDA/FDA accounts and statement-of-facts support", agency_2_c: "Port, customs, immigration, and authority liaison",
+        agency_3_eye: "CREW & PEOPLE SUPPORT", agency_3_t: "Crew Change & Meet & Greet", agency_3_p: "Local attendance for vessel crews and marine project teams.", agency_3_a: "Crew change and airport/port meet & greet", agency_3_b: "Shore passes and immigration coordination", agency_3_c: "Medical assistance and local transport",
+        agency_4_eye: "VESSEL SUPPLY", agency_4_t: "Bunkering & Ship Stores", agency_4_p: "Coordinated vessel requirements, subject to confirmed port scope and supplier availability.", agency_4_a: "Bunkering and lubricants coordination", agency_4_b: "Provisions, fresh water, and ship spares delivery", agency_4_c: "Cash to Master and port-service coordination",
+        agency_ports_eye: "SEVEN EGYPTIAN PORTS COVERAGE MATRIX",
+        port_alex_t: "Alexandria", port_alex_p: "Mediterranean FCL/LCL, customs clearance, warehousing, and international freight coordination.",
+        port_dekheila_t: "El Dekheila", port_dekheila_p: "Bulk, breakbulk, project cargo, and industrial port operations.",
+        port_damietta_t: "Damietta", port_damietta_p: "Container, reefer, feeder, and export-focused cargo handling.",
+        port_portsaid_t: "Port Said", port_portsaid_p: "Suez Canal gateway, transshipment, and feeder-vessel coordination.",
+        port_sokhna_t: "Ain Sokhna", port_sokhna_p: "Asia/Gulf maritime gateway, FCL/LCL, and inland distribution.",
+        port_suez_t: "Suez", port_suez_p: "Canal-zone port-call coordination, cargo operations, and local formalities.",
+        port_safaga_t: "Safaga", port_safaga_p: "Red Sea gateway for breakbulk/OOG and GCC overland corridors.",
+        acid_eye: "ACID / NAFEZA PRE-ARRIVAL COMPLIANCE", acid_t: "Quick-Reference Import Checklist", acid_p: "Prepare and align these items before loading to reduce ACID and customs exceptions.",
+        acid_1: "ACID Number / importer registration", acid_2: "Commercial Invoice", acid_3: "Packing List", acid_4: "Bill of Lading / AWB", acid_5: "Certificate of Origin", acid_6: "HS Code alignment across documents", acid_7: "CargoX document exchange where applicable",
+        footer_summary: "Smart Logistics Solutions (SLS) — Egyptian freight forwarding, customs, and shipping agency services — Est. 2016.", footer_profile: "Download Company Profile (PDF)", footer_links_title: "QUICK LINKS", footer_contact_title: "ALEXANDRIA HQ", footer_copyright: "© 2026 Smart Logistics Solutions (SLS). All rights reserved.",
+        footer_services: "Services & Tools",
+        quote_eye: "FREIGHT & AGENCY QUOTE DESK",
+        quote_title: "Request a Freight or Port-Call Quote",
+        quote_desc: "Submit your trade corridor requirements for evaluation by our Alexandria operations desk.",
+        quote_enterprise: "Enterprise Name & Executive Contact",
+        quote_corridor: "Global Corridor (Origin Hub → Egyptian / Regional Destination)",
+        quote_freight: "Freight Mode (Sea / Air / Land / Reefer / DG / OOG) & Volume",
+        quote_contact: "Corporate Email or Direct Executive Line",
+        quote_submit: "SEND QUOTE VIA WHATSAPP →",
+        quote_close: "Close briefing form",
+        quote_enterprise_aria: "Enterprise name and executive contact",
+        quote_corridor_aria: "Global corridor",
+        quote_freight_aria: "Freight mode and volume",
+        quote_contact_aria: "Corporate email or direct executive line"
       },
       ar: {
-        top_status: "شبكة عالمية: 5 قارات • بحري • جوي • بري • متعدد الوسائط",
+        top_status: "شريك عالمي للشحن والجمارك • بحري • جوي • بري • عمليات موانئ",
+        seal_label: "سمارت لوجيستيكس سوليوشنز · تأسست 2016",
         replay_btn: "✦ إعادة عرض الفتح",
         top_since: "لوجستيات مؤسسية • تأسست 2016",
-        nav_home: "الرئيسية", nav_company: "01 الشركة", nav_leader: "02 القيادة", nav_impact: "03 الأثر", nav_cap: "04 القدرات", nav_cta: "مكتب العمليات",
-        hero_eye: "مؤسسة عالمية متعددة الوسائط للتجارة الدولية",
-        hero_h1: "قيادة <em>كافة</em><br>المسارات العالمية<br>وأنواع الشحن.",
-        hero_p: "من خطوط الملاحة البحرية والطيران السريع إلى النقل البري العابر للحدود، والشحن المبرد، والمشاريع الثقيلة—تُدير SLS سلاسل الإمداد بين مصر والـ 5 قارات منذ عام 2016.",
-        hero_btn1: "السيطرة على الشحنة والخدمات", hero_btn2: "الترابط الداخلي والخارجي",
+        nav_home: "الرئيسية", nav_company: "01 الشركة", nav_agency: "02 الوكالة والموانئ", nav_impact: "03 الأثر", nav_cap: "04 الخدمات والأدوات", nav_cta: "طلب عرض سعر",
+        cap_eye: "04 — الخدمات والأدوات",
+        hero_eye: "شريكك العالمي للشحن والجمارك",
+        hero_h1: "اشحن بذكاء.<br>وخلّص جماركك <em>بدون تأخير.</em>",
+        hero_p: "منذ عام 2016، تنسق سمارت لوجيستيكس سوليوشنز (SLS) الشحن البحري والجوي والبري والجمارك ووكالة السفن وNVOCC والموانئ للشركات في مصر، بالتعاون مع وكلاء بالخارج وتأكيد توافر المسار لكل شحنة.",
+        mode_agency: "● الوكالة الملاحية ورعاية السفن",
+        mode_sea: "● الشحن البحري (FCL/LCL/BULK)", mode_air: "● الشحن الجوي السريع والعارتر", mode_land: "● النقل البري والخليج", mode_reefer: "● المبرد والمواد الخطرة / IMO", mode_acid: "● مراجعة ACID قبل التحميل بـ48 ساعة",
+        globe_all: "كل المسارات", globe_sea: "الملاحة البحرية", globe_air: "الشحن الجوي", globe_land: "البري / الخليج",
+        hero_btn1: "اطلب عرض تسعيرة شاملة ←", hero_btn2: "تعرف على سمارت لوجيستيكس",
         globe_hint: "قف بالماوس على أي ميناء لعرض الوكيل وزمن العبور",
-        sc_1: "مراكز وكلاء معتمدين", sc_2: "بحري • جوي • بري • متعدد الوسائط", sc_3: "عملية منفذة منذ 2016", sc_4: "الإسكندرية • السخنة • دمياط • القاهرة • سفاجا",
-        pil1_t: "التناغم الداخلي", pil1_d: "ترابط مكتب القاهرة وفرق الموانئ والتوثيق الميداني.",
-        pil2_t: "وليد عزيز", pil2_d: "الرسالة القيادية الصوتية، الرؤية والتوقيع الرسمي.",
+        sc_head1: "موانئ عالمية", sc_head4: "7 موانئ مصرية",
+        sc_1: "معظم الموانئ العالمية عبر وكلاء بالخارج", sc_2: "بحري • جوي • بري • متعدد الوسائط", sc_3: "عمليات تقديرية منذ عام 2016", sc_4: "الإسكندرية • الدخيلة • دمياط • بورسعيد • السخنة • السويس • سفاجا",
+        pil1_t: "التناغم الداخلي", pil1_d: "ترابط مكتب الإسكندرية وفرق الموانئ والتوثيق الميداني.",
+        pil_agency_t: "الوكالة الملاحية والموانئ المصرية", pil_agency_d: "رعاية السفن وتمثيل الناقلات وNVOCC وتغطية سبعة موانئ.",
         pil3_t: "التحالفات والأثر", pil3_d: "شبكة الوكلاء الخارجية، نافذة، وقصص النجاح.",
-        pil4_t: "السيطرة في 7 محطات", pil4_d: "منع المخاطر، خطط الطوارئ و10 قطاعات شحن.",
-        pil5_t: "النجاح المشترك", pil5_d: "نحن لا نسمسر مساحات شحن—نحن نصنع يقين سلاسل الإمداد.",
-        comp_h1: "غرفة قيادة داخلية متزامنة منذ عام 2016",
-        comp_sub: "لماذا لا تفقد SLS الاتصال بين المبيعات والجمارك وبوابات الموانئ؟ لأن كل الأقسام تعمل داخل سلسلة قيادة موحدة لحظة بلحظة.",
-        sync_title: "كيف تترابط فرقنا الداخلية لحظياً حول ملف شحنتك",
-        lead_h1: "وليد عزيز — الرؤية القيادية وراء SLS",
-        lead_sub: "استبدال أساليب الشحن المتفرقة بحوكمة مؤسسية منضبطة ومسؤولية تنفيذية واضحة.",
-        lead_quote: "«الحجم وحده لا يكفي بدون انضباط. القيادة الحقيقية تظهر عندما تصل أكثر الشحنات تعقيداً بهدوء ودقة وفي موعدها.»",
-        lead_bio1: "أسس وليد عزيز شركة سمارت لوجيستيكس في عام 2016 لبناء مؤسسة مصرية تعمل بمعايير دولية عبر الشحن البحري والجوي والبري والمشروعات المتخصصة.",
-        audio_title: "الرسالة الصوتية للقيادة (0:30)",
+        pil4_t: "الخدمات والأدوات", pil4_d: "ضوابط الشحن والحاسبات ومراجعة الامتثال و11 قطاع خدمة.",
+        pil5_t: "النجاح المشترك", pil5_d: "نحن لا نعمل كوسطاء للشحن—نحن نخلق يقينًا لسلسلة التوريد.",
+        comp_h1: "فريق عمليات متكامل منذ عام 2016",
+        comp_sub: "تنسق SLS أعمال المبيعات والجمارك والموانئ حول ملف شحنة واحد ومسؤول واضح.",
+        company_profile_eye: "الملف التعريفي للشركة • تأسست 2016",
+        company_profile_title: "وكالة شحن مبنية على التنفيذ المسؤول",
+        company_profile_p: "سمارت لوجيستيكس سوليوشنز (SLS) وكالة شحن مصرية متخصصة في الحاويات والبضائع السائبة والتفريغ والخدمات البحرية والجوية والبرية والجمارك وزيارات الموانئ.",
+        company_mission_p: "تعمل SLS كوكيل لخطوط شحن وشركات NVOCC، وتنسق توافر المسارات والمستندات وعمليات البضائع والتسليم بالتعاون مع وكلاء بالخارج.",
+        company_profile_download: "تحميل الملف التعريفي للشركة (PDF) ←",
+        company_contact_eye: "مكتب عمليات الإسكندرية",
+        company_contact_title: "بيانات الشركة المعتمدة",
+        company_address_label: "العنوان",
+        company_address: "142 شارع جلال الدسوقي، مكتب 4، الإسكندرية، مصر",
+        company_phone_label: "الهاتف / الفاكس",
+        company_phone: "(+2) 03 4049232 / 3",
+        company_email_label: "البريد الإلكتروني",
+        company_email: "info@sls-eg.com • waziz@sls-eg.com",
+        company_web_label: "الموقع الإلكتروني",
+        company_web: "www.sls-eg.com",
+        company_whatsapp_label: "واتساب العمليات",
+        company_whatsapp: "+20 1280203030 • +20 1004194143",
+        ports_eye: "تغطية الموانئ المصرية",
+        ports_title: "سبعة موانئ مصرية",
+        ports_desc: "الإسكندرية والدخيلة ودمياط وبورسعيد والعين السخنة والسويس وسفاجا، بالتنسيق عبر مكتب زيارات سفن متاح على مدار 24 ساعة مع خيارات 14–21 يوم سماح حسب شروط الناقل.",
+        sync_title: "ملف شحنة واحد بتنسيق كامل بين ثلاثة فرق",
+        commitment_eye: "التزامنا مع عملائنا",
+        execution_standard: "معيار التنفيذ لدى SLS",
+        service_quote_btn: "اطلب عرضًا لهذه الخدمة ←",
+        wa_pill: "واتساب العمليات",
         imp_h1: "التحالفات العالمية والتنفيذ الصناعي الموثق",
         imp_sub: "قوة تشغيلنا مبنية على شراكات خارجية موثوقة تشمل الوكلاء الدوليين والمسارات البحرية والجهات المصرية المنظمة.",
         cap_h1: "كيف تسيطر SLS على كل مرحلة — حتى وقت الأزمات",
         cap_sub: "اضغط على أي محطة من محطات دورة الشحنة السبعة لاستعراض كيف تمنع SLS المخاطر قبل وصولها لميزان التكلفة.",
         bp_title: "بروتوكول السيطرة ومنع المخاطر (7 محطات)",
-        shared_quote: "«شحنتك تحمل اسمك في السوق. بمجرد تولينا قيادة مسار شحنتك، تصبح مواعيد تسليمك وتحدياتك التجارية مسؤوليتنا الكاملة.»"
+        shared_quote: "«شحنتك تحمل اسمك في السوق. بمجرد تولينا قيادة مسار شحنتك، تصبح مواعيد تسليمك وتحدياتك التجارية مسؤوليتنا الكاملة.»",
+        kpi_ops: "عمليات تقديرية منذ عام 2016",
+        kpi_ports_num: "7 موانئ", kpi_ports: "الإسكندرية • الدخيلة • دمياط • بورسعيد • السخنة • السويس • سفاجا",
+        kpi_desk_num: "24/7", kpi_desk: "مكتب زيارات الموانئ والعمليات",
+        kpi_modes_num: "كل الوسائط", kpi_modes: "بحري • جوي • بري • جمارك • مبرد • شحن مشروعات",
+        eco1_t: "وكالات شريكة بالخارج", eco1_p: "وكلاء منشأ يدعمون استلام البضائع والتخليص والتجميع للمصادر.",
+        eco2_t: "تخصيص المساحة لعدة ناقلات", eco2_p: "حجز مباشر عبر خطوط ملاحية وNVOCC وشركات طيران شحن.",
+        eco2_badge4: "وصول مباشر للخطوط وNVOCC",
+        eco3_t: "الجهات المصرية المنظمة للتجارة", eco3_p: "تنسيق تشغيلي عبر منصات التجارة الرقمية وعمليات الفحص في مصر.",
+        eco3_badge1: "منصة نافذة", eco3_badge2: "تخليص ACID مسبق", eco3_badge3: "الجمارك المصرية", eco3_badge4: "معاينة GOEIC",
+        case_filter_all: "كل ملفات الحالات", case_filter_sea: "المشروعات البحرية والثقيلة", case_filter_air: "الجوي والسلاسل المبردة", case_filter_customs: "متعدد الوسائط وACID",
+        case1_tag: "الحالة 01 • شنغهاي ← العين السخنة • شحن مشروع غير قياسي", case1_t: "نشر مصنع صناعي ثقيل", case1_p: "تنفيذ متعدد الوسائط بالحاويات المسطحة والمنخفضة لتوربينات مصنع ضخمة إلى مدينة العاشر من رمضان.", case1_result: "النتيجة: صفر غرامات أرضيات • تسليم في موعد التشغيل",
+        case2_tag: "الحالة 02 • فرانكفورت ← القاهرة • جوي وتحكم حراري", case2_t: "أدوية أولويات وقطع غيار دقيقة", case2_p: "تجميع شحن جوي عاجل بمراقبة حرارية وإفراج جمركي مسبق بمطار القاهرة.", case2_result: "النتيجة: تسليم من المدرج للمصنع خلال 48 ساعة",
+        case3_tag: "الحالة 03 • روتردام وجدة ← الإسكندرية / سفاجا", case3_t: "تدفق بحري وبري عبر الخليج", case3_p: "مزامنة واردات FCL أوروبية والنقل البري من سفاجا بدعم تدقيق نافذة وACID.", case3_result: "النتيجة: تعجيل دورات المحطة بنسبة 35%",
+        crisis1_p: "تحويل الشحنة سريعاً عبر الإسكندرية وبورسعيد والعين السخنة ودمياط أو سفاجا عند تغير الجداول.",
+        crisis2_p: "تنسيق المكونات الحرجة على رحلات شحن جوي سريع بمطار القاهرة للحفاظ على استمرارية خطوط الإنتاج.",
+        crisis3_p: "تنسيق أيام السماح للحاويات وتجهيز ملفات نافذة قبل الوصول لتقليل تكاليف التخزين بالميناء.",
+        tools_eye: "أدوات العميل", tools_title: "الاستعلام عن الشحنة وحاسبة الحجم", tools_lookup: "الاستعلام عن الحالة", tools_whatsapp: "طلب الحالة المباشرة عبر واتساب",
+        tracking_placeholder: "رقم التتبع / بوليصة الشحن", length_label: "الطول (سم)", width_label: "العرض (سم)", height_label: "الارتفاع (سم)", qty_label: "الكمية", unit_weight_label: "وزن الوحدة (كجم)", volume_air_label: "الحجم / الوزن الجوي", use_quote_btn: "استخدم الأبعاد في عرض السعر ←",
+        acid_validator_eye: "فحص تنسيق نافذة / ACID", acid_validator_title: "جاهزية ACID ورمز HS", acid_placeholder: "رقم ACID المكون من 19 رقمًا", hs_placeholder: "رمز HS من 6 إلى 10 أرقام", validator_default: "أدخل رقم ACID ورمز HS لفحص التنسيق الإرشادي.", use_validator_quote: "إرفاق الفحص بعرض السعر ←",
+        landed_eye: "مقارنة FOB / CIF وأيام السماح", landed_title: "التكلفة النهائية ومخاطر الغرامات", fob_placeholder: "قيمة البضاعة FOB بالدولار", cif_placeholder: "عرض المورد CIF بالدولار", freight_placeholder: "النولون البحري بالدولار", duty_placeholder: "نسبة الجمارك %", free_placeholder: "أيام السماح في عرض CIF", port_placeholder: "مدة بقاء الشحنة المتوقعة بالميناء", cost_default: "أدخل بيانات الشحنة للمقارنة بين FOB وCIF.", use_cost_quote: "إرفاق المقارنة بعرض السعر ←",
+        agency_eye: "02 — الوكالة الملاحية والموانئ", agency_h1: "الوكالة الملاحية ورعاية السفن", agency_sub: "تنسيق زيارات الموانئ على مدار 24 ساعة وتمثيل الناقلات وNVOCC وتغطية الموانئ المصرية.",
+        agency_1_eye: "تمثيل الخطوط وNVOCC", agency_1_t: "ضبط الحجز والمساحة والمستندات", agency_1_p: "تمثيل خطوط شحن متعددة وشركات NVOCC مع تنسيق خاص بكل مسار.", agency_1_a: "تأكيد الحجز وتنسيق المساحة", agency_1_b: "إصدار أمر التسليم ودعم الإفراج", agency_1_c: "متابعة الحاويات الفارغة وإعادتها",
+        agency_2_eye: "رعاية السفن", agency_2_t: "عمليات زيارات الموانئ", agency_2_p: "تنسيق إجراءات الوصول والمغادرة والأعمال المحلية عبر مكتب متاح 24/7.", agency_2_a: "تنسيق الإرشاد والرسو والمحطة", agency_2_b: "حسابات PDA/FDA ودعم بيان الحقائق", agency_2_c: "التواصل مع الميناء والجمارك والهجرة والجهات",
+        agency_3_eye: "دعم الطاقم والأفراد", agency_3_t: "تغيير الطاقم والاستقبال والترحيب", agency_3_p: "حضور محلي لطاقم السفن وفِرق المشروعات البحرية.", agency_3_a: "تغيير الطاقم والاستقبال بالمطار أو الميناء", agency_3_b: "تصاريح البر وتنسيق الهجرة", agency_3_c: "المساعدات الطبية والنقل المحلي",
+        agency_4_eye: "تموين السفن", agency_4_t: "الوقود ومستلزمات السفن", agency_4_p: "تنسيق متطلبات السفينة حسب نطاق الزيارة وتوافر الموردين.", agency_4_a: "تنسيق الوقود والزيوت", agency_4_b: "المؤن والمياه العذبة وقطع الغيار", agency_4_c: "العهدة النقدية للربان وخدمات الميناء",
+        agency_ports_eye: "مصفوفة تغطية الموانئ المصرية السبعة",
+        port_alex_t: "الإسكندرية", port_alex_p: "FCL/LCL بمتوسط البحر والتخليص والتخزين وتنسيق الشحن الدولي.",
+        port_dekheila_t: "الدخيلة", port_dekheila_p: "البضائع السائبة والتفريغ وشحن المشروعات والعمليات الصناعية.",
+        port_damietta_t: "دمياط", port_damietta_p: "الحاويات والشحن المبرد والسفن المغذية وتصدير البضائع.",
+        port_portsaid_t: "بورسعيد", port_portsaid_p: "بوابة قناة السويس والتشاحن والسفن المغذية.",
+        port_sokhna_t: "العين السخنة", port_sokhna_p: "بوابة بحرية لآسيا والخليج وFCL/LCL والتوزيع الداخلي.",
+        port_suez_t: "السويس", port_suez_p: "زيارات السفن في منطقة القناة وعمليات البضائع والإجراءات المحلية.",
+        port_safaga_t: "سفاجا", port_safaga_p: "بوابة البحر الأحمر للبضائع السائبة وغير القياسية والممرات البرية للخليج.",
+        acid_eye: "امتثال ACID / نافذة قبل الوصول", acid_t: "قائمة تحقق سريعة للاستيراد", acid_p: "جهز هذه المستندات ونسقها قبل التحميل لتقليل استثناءات ACID والجمارك.",
+        acid_1: "رقم ACID وتسجيل المستورد", acid_2: "الفاتورة التجارية", acid_3: "قائمة التعبئة", acid_4: "بوليصة الشحن / بوليصة الجو AWB", acid_5: "شهادة المنشأ", acid_6: "مطابقة رمز HS في المستندات", acid_7: "تبادل مستندات CargoX عند انطباق النظام",
+        footer_summary: "سمارت لوجيستيكس سوليوشنز (SLS) — الشحن الدولي والجمارك والوكالة الملاحية في مصر — تأسست 2016.", footer_profile: "تحميل الملف التعريفي للشركة (PDF)", footer_links_title: "روابط سريعة", footer_contact_title: "مقر الإسكندرية", footer_copyright: "© 2026 سمارت لوجيستيكس سوليوشنز (SLS). جميع الحقوق محفوظة.",
+        footer_services: "الخدمات والأدوات",
+        quote_eye: "مكتب طلبات الشحن والوكالة الملاحية",
+        quote_title: "طلب عرض سعر شحن أو وكالة ملاحية",
+        quote_desc: "أرسل متطلبات مسار التجارة لتقييمها من قبل مكتب عمليات الإسكندرية.",
+        quote_enterprise: "اسم الشركة واسم المسؤول التنفيذي",
+        quote_corridor: "المسار العالمي (من نقطة المنشأ إلى وجهة مصرية أو إقليمية)",
+        quote_freight: "وسيلة الشحن (بحري / جوي / بري / مبرد / مواد خطرة / غير قياسي) والحجم",
+        quote_contact: "البريد الإلكتروني للشركة أو الخط التنفيذي المباشر",
+        quote_submit: "إرسال الطلب عبر واتساب ←",
+        quote_close: "إغلاق نموذج الإحاطة",
+        quote_enterprise_aria: "اسم الشركة واسم المسؤول التنفيذي",
+        quote_corridor_aria: "المسار العالمي",
+        quote_freight_aria: "وسيلة الشحن والحجم",
+        quote_contact_aria: "البريد الإلكتروني للشركة أو الخط التنفيذي المباشر"
       }
     };
 
@@ -1606,23 +2018,29 @@
     const arabicTextMap = {
       "INTERNAL RELATIONSHIPS • ZERO DISCONNECT":"الترابط الداخلي • صفر انفصال",
       "UNIT 01":"الوحدة 01",
+      "01 — THE COMPANY":"01 — الشركة",
+      "02 — AGENCY & PORTS":"02 — الوكالة والموانئ",
+      "03 — OUR IMPACT":"03 — أثرنا",
+      "04 — CONTROL":"04 — السيطرة",
       "Cairo HQ & Key Accounts":"مكتب القاهرة والحسابات الرئيسية",
+      "Alexandria HQ & Key Accounts":"مكتب الإسكندرية والحسابات الرئيسية",
       "UNIT 02":"الوحدة 02",
       "Port & Customs Taskforce":"فريق الموانئ والجمارك",
       "UNIT 03":"الوحدة 03",
       "ACID Desk & Inland Fleet":"فريق ACID والأسطول الداخلي",
       "FIELD VERIFICATION • REAL OPERATIONS":"التحقق الميداني • عمليات حقيقية",
       "Alexandria & Sokhna Port Gates":"بوابات الإسكندرية والسخنة",
+      "Alexandria & Egyptian Gateways":"الإسكندرية وبوابات مصر",
       "On-ground customs supervision":"إشراف جمركي ميداني",
       "Cairo Operations Command":"قيادة العمليات بالقاهرة",
+      "Alexandria Operations Desk":"مكتب عمليات الإسكندرية",
       "ACID & NAFEZA pre-arrival desk":"مكتب ACID ونافذة قبل الوصول",
       "Documented Execution Proof":"إثبات توثيق التنفيذ",
-      "Redacted B/L & Project Handovers":"بوليصات محررة وتسليمات مشروعات",
-      "ILLUSTRATIVE STOCK PREVIEW":"معاينة مخزونية توضيحية",
-      "Illustrative preview of container inspection and port clearance operations. Replace with verified company photography when available.":"معاينة توضيحية لفحص حاوية وتخليص موانئ؛ تُستبدل بصور الشركة المعتمدة عند توفرها.",
-      "Illustrative preview of warehouse and dispatch operations. Replace with authorized office and team photography later.":"معاينة توضيحية للتخزين والتوزيع؛ تُستبدل بصور المكتب والفريق المصرح بها لاحقاً.",
-      "Illustrative industrial and project-cargo visual. Verified loading and handover photos will replace this stock preview.":"صورة توضيحية لمشروعات وشحنات صناعية؛ تُستبدل بصور تحميل وتسليم موثقة.",
-      "05 — SHARED SUCCESS DOCTRINE":"05 — عقيدة النجاح المشترك",
+      "Redacted B/L & Project Handovers":"نماذج بوالص شحن موثقة (مع إخفاء بيانات العملاء) وتسليمات مشروعات",
+      "Port-side handling and customs coordination across Egyptian gateways.":"مناولة الميناء وتنسيق الجمارك عبر الموانئ المصرية.",
+      "Warehouse, palletizing, inventory, and inland dispatch coordination.":"التخزين والتعبئة على الطبالي وإدارة المخزون وتنظيم النقل الداخلي.",
+      "Heavy-lift, out-of-gauge, and project-cargo planning for industrial operations.":"تخطيط الرفع الثقيل والأبعاد الخاصة وشحنات المشروعات للعمليات الصناعية.",
+      "OUR COMMITMENT":"التزامنا مع عملائنا",
       "EXECUTIVE LEADERSHIP":"القيادة التنفيذية",
       "Executive Voice Briefing (0:30)":"الرسالة الصوتية للقيادة (0:30)",
       "WALEED AZIZ • LEADERSHIP NOTE":"وليد عزيز • كلمة قيادية",
@@ -1630,9 +2048,7 @@
       "2016 — INSTITUTIONAL LAUNCH":"2016 • الانطلاق المؤسسي",
       "Founding of Smart Logistics Solutions":"تأسيس سمارت لوجيستيكس",
       "2019–2022 — FULL-SPECTRUM EXPANSION":"2019–2022 • توسع متكامل",
-      "5 Egyptian Gateways & Specialized Divisions":"خمس بوابات مصرية وأقسام متخصصة",
       "PRESENT — GLOBAL ENTERPRISE ERA":"الحاضر • عصر المؤسسة العالمية",
-      "5-Continent Network & Digital Clarity":"شبكة خمس قارات ووضوح رقمي",
       "EXTERNAL ALLIANCES & IMPACT":"تحالفات خارجية وأثر",
       "03 — EXTERNAL ECOSYSTEM & MEASURED IMPACT":"03 — النظام الخارجي والأثر القابل للقياس",
       "EXTERNAL RELATIONSHIPS • GLOBAL & REGULATORY MESH":"العلاقات الخارجية • شبكة عالمية وتنظيمية",
@@ -1643,6 +2059,13 @@
       "04 — SHIPMENT MASTERY & CAPABILITIES":"04 — إتقان الشحن والقدرات",
       "SHIPMENT ANATOMY • INTERACTIVE CONTROL MAP":"تشريح الشحنة • خريطة سيطرة تفاعلية",
       "SELECT A STAGE TO INSPECT PROTOCOL":"اختر مرحلة لفحص البروتوكول",
+      "STAGE 01":"المرحلة 01",
+      "STAGE 02":"المرحلة 02",
+      "STAGE 03":"المرحلة 03",
+      "STAGE 04":"المرحلة 04",
+      "STAGE 05":"المرحلة 05",
+      "STAGE 06":"المرحلة 06",
+      "STAGE 07":"المرحلة 07",
       "Supplier Pickup":"استلام المورد",
       "ACID & Docs Audit":"تدقيق ACID والمستندات",
       "Vessel / Air Uplift":"تحميل سفينة أو طائرة",
@@ -1651,24 +2074,20 @@
       "Customs & GOEIC":"الجمارك وGOEIC",
       "Factory Handover":"تسليم المصنع",
       "COMMON INDUSTRY VULNERABILITY":"نقاط ضعف متكررة في السوق",
-      "SLS SOVEREIGN CONTROL PROTOCOL":"بروتوكول السيطرة لدى SLS",
+      "SLS EXECUTION STANDARD":"معيار التنفيذ لدى SLS",
       "RESILIENCE & CONTINGENCY • WHEN CORRIDORS SHIFT":"المرونة والطوارئ • عند تغير المسارات",
       "CLIENT UTILITIES":"أدوات العميل",
-      "Demo Tracking & Volumetric Estimator":"تتبع تجريبي وحاسبة الحجم",
       "VERIFY DEMO STATUS":"تحقق من الحالة التجريبية",
       "VOLUME / AIR WT":"الحجم / الوزن الجوي",
-      "EXECUTIVE COMMERCIAL DESK":"مكتب التواصل التنفيذي",
-      "Strategic Operations Briefing":"إحاطة عمليات استراتيجية",
-      "INITIATE DIVISION BRIEFING →":"ابدأ إحاطة القسم ←",
+      "FREIGHT & AGENCY QUOTE DESK":"مكتب طلبات الشحن والوكالة الملاحية",
+      "Request a Freight or Port-Call Quote":"طلب عرض سعر شحن أو وكالة ملاحية",
       "KPI Snapshot":"ملخص المؤشرات",
       "All Modes":"كل الوسائط",
-      "5 Hubs":"5 محاور",
       "Operations Executed Since 2016*":"عمليات منفذة منذ عام 2016*",
       "Active Global Trade Corridors":"ممرات تجارية عالمية نشطة",
       "Alexandria • Sokhna • Damietta • Cairo • Safaga":"الإسكندرية • السخنة • دمياط • القاهرة • سفاجا",
       "Sea, Air, Land, Reefer, DG & OOG":"بحري • جوي • بري • مبرد • مواد خطرة • غير قياسي",
       "01 • OVERSEAS NETWORK":"01 • شبكة خارجية",
-      "5-Continent Partner Agencies":"وكالات شريكة في خمس قارات",
       "02 • CARRIER & AIRLINE ACCESS":"02 • خطوط وناقلات جوية",
       "Multi-Carrier Space Allocation":"تخصيص مساحة لعدة ناقلات",
       "03 • REGULATORY HARMONY":"03 • التنسيق التنظيمي",
@@ -1683,26 +2102,92 @@
       "Sea-to-Air Split Uplift":"تحويل جوي تقسيمياً من البحر",
       "PROTOCOL C • DEMURRAGE SHIELD":"البروتوكول ج • درع الأرضيات",
       "Pre-Arrival Detention Control":"التحكم في الحجز قبل الوصول",
+      "Rapid cargo diversion across Alexandria, Port Said, Ain Sokhna, Damietta, or Safaga when maritime schedules shift unexpectedly.":"تحويل الشحنة سريعاً عبر الإسكندرية وبورسعيد والعين السخنة ودمياط أو سفاجا عند تغير الجداول.",
+      "Coordinate critical components onto Cairo Air Cargo express flights to keep industrial assembly lines running.":"تنسيق المكونات الحرجة على رحلات شحن جوي سريع بمطار القاهرة للحفاظ على استمرارية خطوط الإنتاج.",
+      "Coordinate container free-time terms and pre-arrival NAFEZA files to reduce avoidable port storage costs.":"تنسيق أيام السماح وتجهيز ملفات نافذة قبل الوصول لتقليل تكاليف التخزين بالميناء.",
       "Ocean Freight (FCL / LCL / Bulk)":"الشحن البحري (FCL / LCL / Bulk)",
-      "Air Freight (Express & Charter)":"الشحن الجوي السريع والعارض",
+      "01 • SEA":"01 • بحري",
+      "Air Freight (Express & Charter)":"الشحن الجوي السريع والعارتر (Charter)",
+      "02 • AIR":"02 • جوي",
       "Overland & GCC Cross-Border Trucking":"النقل البري عبر الخليج والحدود",
+      "Overland & GCC Trucking":"النقل البري عبر الخليج",
+      "03 • LAND":"03 • بري",
       "Multimodal (Sea-Air & Sea-Land)":"النقل متعدد الوسائط",
+      "Sea-Air & Sea-Land Combined":"النقل المشترك بحر-جوي وبحر-بري",
+      "04 • MULTIMODAL":"04 • متعدد الوسائط",
       "Reefer & Cold Chain Logistics":"سلاسل التبريد والشحن المبرد",
+      "Reefer & Temperature-Controlled":"الشحن المبرد والتحكم بالحرارة",
+      "05 • COLD CHAIN":"05 • سلسلة تبريد",
       "Project, Breakbulk & OOG Cargo":"مشروعات وبضائع ثقيلة وغير قياسية",
+      "Project, Breakbulk & OOG":"مشروعات وبضائع ثقيلة وغير قياسية",
+      "06 • HEAVY":"06 • ثقيل",
       "Dangerous Goods (IMO / IATA DG)":"البضائع الخطرة (IMO / IATA DG)",
+      "Dangerous Goods (IMO / IATA)":"البضائع الخطرة (IMO / IATA)",
+      "07 • HAZMAT":"07 • مواد خطرة",
       "Customs, ACID & NAFEZA Brokerage":"التخليص الجمركي وACID ونافذة",
+      "ACID, NAFEZA & Compliance":"ACID ونافذة والامتثال",
+      "08 • CUSTOMS":"08 • جمارك",
       "Bonded Warehousing & Consolidation":"التخزين الجمركي والتجميع",
-      "Door-to-Door (DDP) & All-Risk Insurance":"من الباب للباب DDP والتأمين الشامل"
+      "Bonded Warehousing & Packing":"التخزين الجمركي والتعبئة",
+      "09 • STORAGE":"09 • تخزين",
+      "Door-to-Door (DDP) & All-Risk Insurance":"من الباب للباب DDP والتأمين الشامل",
+      "DDP Door-to-Door & Insurance":"من الباب للباب DDP والتأمين",
+      "10 • TURNKEY":"10 • متكامل",
+      "Shipping Agencies & Vessel Husbandry":"التوكيلات الملاحية ورعاية السفن",
+      "11 • VESSEL AGENCY":"11 • وكيل سفن",
+      "ALL ROUTES":"كل المسارات",
+      "OCEAN SEA":"الملاحة البحرية",
+      "AIR CARGO":"الشحن الجوي",
+      "LAND / GCC":"البري / الخليج",
+      "01 — THE COMPANY":"01 — الشركة",
+      "02 — AGENCY & PORTS":"02 — الوكالة والموانئ",
+      "03 — OUR IMPACT":"03 — أثرنا",
+      "04 — CONTROL":"04 — السيطرة",
+      "Estimated Operations Since 2016":"عمليات تقديرية منذ عام 2016",
+      "7 Ports":"7 موانئ",
+      "Alexandria • El Dekheila • Damietta • Port Said • Ain Sokhna • Suez • Safaga":"الإسكندرية • الدخيلة • دمياط • بورسعيد • السخنة • السويس • سفاجا",
+      "Port-Call & Operations Desk":"مكتب زيارات الموانئ والعمليات",
+      "Sea, Air, Land, Customs, Reefer & Project Cargo":"بحري • جوي • بري • جمارك • مبرد • شحن مشروعات",
+      "Carrier & Airline Access":"الناقلات وشركات الطيران",
+      "Tier-1 ocean lines & air freighters":"خطوط ملاحية وشحن جوي",
+      "Vetted origin agents handling factory pickup, export clearance, and LCL consolidation at source.":"وكلاء منشأ يدعمون استلام البضائع والتخليص والتجميع في بلد المصدر.",
+      "CONTAINER LINES (FCL)":"خطوط حاويات (FCL)",
+      "BREAKBULK & RO-RO":"بضائع سائبة وRO-RO",
+      "CARGO AIRLINES":"شركات طيران شحن",
+      "DIRECT LINER & NVOCC ACCESS":"وصول مباشر للخطوط وNVOCC",
+      "Egyptian Trade Authorities":"الجهات المصرية المنظمة للتجارة",
+      "Daily operational fluency across Egypt's mandatory digital trade and inspection frameworks.":"تنسيق تشغيلي عبر المنصات الرقمية والرقابية المصرية.",
+      "Heavy Industrial Plant Deployment":"نشر مصنع صناعي ثقيل",
+      "Flat Rack & Low-Bed multimodal execution for oversized factory turbines to 10th of Ramadan Industrial City.":"تنفيذ متعدد الوسائط بالحاويات المسطحة والمنخفضة لتوربينات مصنع ضخمة إلى مدينة العاشر من رمضان.",
+      "Priority Pharma & Precision Spares":"أدوية أولويات وقطع غيار دقيقة",
+      "Express air consolidation with active thermal monitoring and pre-cleared customs release at Cairo Air Cargo.":"تجميع شحن جوي عاجل بمراقبة حرارية وإفراج جمركي مسبق بمطار القاهرة.",
+      "Multi-Corridor Sea + GCC Land Flow":"تدفق بحري وبري عبر الخليج",
+      "Synchronized European FCL imports and Safaga overland trucking backed by automated NAFEZA/ACID auditing.":"مزامنة واردات FCL أوروبية والنقل البري من سفاجا بدعم تدقيق نافذة وACID.",
+      "RESULT: ZERO DEMURRAGE • DELIVERED ON COMMISSIONING DATE":"النتيجة: صفر غرامات أرضيات • تسليم في موعد التشغيل",
+      "RESULT: 48-HOUR RUNWAY-TO-FACILITY HANDOVER":"النتيجة: تسليم من المدرج للمصنع خلال 48 ساعة",
+      "RESULT: 35% FASTER TERMINAL TURNAROUND":"النتيجة: تعجيل دورات المحطة بنسبة 35%",
+      "Rapid cargo diversion across Alexandria, Sokhna, Damietta, or Safaga when maritime schedules shift unexpectedly.":"تحويل الشحنة سريعاً عبر الإسكندرية وبورسعيد والعين السخنة ودمياط أو سفاجا عند تغير الجداول.",
+      "Detaching critical components onto Cairo Air Cargo express flights to keep industrial assembly lines running.":"تنسيق المكونات الحرجة على رحلات شحن جوي سريع بمطار القاهرة للحفاظ على استمرارية الإنتاج.",
+      "Negotiated container free-time extensions and pre-cleared NAFEZA files to eliminate costly port storage penalties.":"تنسيق أيام السماح وتجهيز ملفات نافذة قبل الوصول لتقليل تكاليف التخزين بالميناء.",
+      "Shipment Status Lookup & Volumetric Estimator":"الاستعلام عن الشحنة وحاسبة الحجم",
+      "LOOK UP STATUS":"الاستعلام عن الحالة",
+      "Request Live Status via WhatsApp":"طلب الحالة المباشرة عبر واتساب",
+      "Tracking / B/L number":"رقم التتبع / بوليصة الشحن"
     };
+    const staticEnglishTexts = new WeakMap();
     function applyArabicStaticText(){
-      document.querySelectorAll('h1,h2,h3,h4,p,strong,small,span,button,label,div.eyebrow').forEach(el=>{
-        if(el.closest('script,style'))return;
-        if(el.hasAttribute('data-i18n'))return;
-        if(el.children.length)return;
-        const text=el.textContent.trim();
-        if(!el.dataset.englishText)el.dataset.englishText=text;
-        if(lang==='ar'&&arabicTextMap[text])el.textContent=arabicTextMap[text];
-        else if(lang==='en')el.textContent=el.dataset.englishText;
+      const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode(node){
+        if(!node.textContent.trim())return NodeFilter.FILTER_REJECT;
+        if(node.parentElement.closest('script,style,[data-i18n]'))return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }});
+      const nodes=[]; while(walker.nextNode())nodes.push(walker.currentNode);
+      nodes.forEach(node=>{
+        if(!staticEnglishTexts.has(node))staticEnglishTexts.set(node,node.textContent);
+        const english=staticEnglishTexts.get(node);
+        const text=english.trim();
+        if(lang==='ar'&&arabicTextMap[text])node.textContent=arabicTextMap[text];
+        else if(lang==='en')node.textContent=english;
       });
     }
     document.getElementById('langBtn').addEventListener('click', () => {
@@ -1713,7 +2198,17 @@
         const k = el.getAttribute('data-i18n');
         if (dict[lang][k]) el.innerHTML = dict[lang][k];
       });
+      document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+        const k = el.getAttribute('data-i18n-placeholder');
+        if (dict[lang][k]) el.placeholder = dict[lang][k];
+      });
+      document.querySelectorAll('[data-i18n-aria]').forEach(el => {
+        const k = el.getAttribute('data-i18n-aria');
+        if (dict[lang][k]) el.setAttribute('aria-label', dict[lang][k]);
+      });
+      document.getElementById('quoteStatus').textContent = '';
       applyArabicStaticText();
+      if (typeof calcCapCBM === 'function') calcCapCBM();
       const syncActive=document.querySelector('.sync-node.active');
       if(syncActive)selectSyncUnit([...document.querySelectorAll('.sync-node')].indexOf(syncActive),syncActive);
       const stageActive=document.querySelector('.stage-node.active');

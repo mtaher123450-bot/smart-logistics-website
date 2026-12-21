@@ -6,6 +6,7 @@ on:
       - main
     paths:
       - "website/**"
+      - "corporate-preview/**"
       - ".github/workflows/deploy-website.yml"
       - ".github/scripts/validate-website.mjs"
   workflow_dispatch:
@@ -29,6 +30,10 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Prepare corporate preview for publishing
+        run: |
+          cp corporate-preview/index.html website/index.html
+          sed -i 's#../website/assets/#./assets/#g' website/index.html
       - name: Validate static website
         run: |
           test -s website/index.html

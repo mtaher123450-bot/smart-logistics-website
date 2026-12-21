@@ -1,0 +1,4 @@
+project_id = "sls-quote-service"
+
+[functions.submit-quote]
+verify_jwt = false
